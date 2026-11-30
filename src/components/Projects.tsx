@@ -1,12 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PROJECTS, type Project, type ProjectCategory } from "@/lib/record";
 import SectionHead from "@/components/SectionHead";
 
 type Filter = "all" | ProjectCategory;
+
+/** Duas linhas da grade de duas colunas: a seção cabe numa rolagem curta. */
+const PER_PAGE = 4;
 
 const host = (url: string) => url.replace(/^https?:\/\//, "");
 const count = (f: Filter) => (f === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === f).length);
@@ -90,8 +93,25 @@ export default function Projects() {
   const { d } = useLanguage();
   const s = d.sProjects;
   const [filter, setFilter] = useState<Filter>("all");
+  const [page, setPage] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
   const filters: Filter[] = ["all", "product", "game"];
   const shown = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const pages = Math.ceil(shown.length / PER_PAGE);
+  const visible = shown.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+
+  const choose = (f: Filter) => {
+    setFilter(f);
+    setPage(0);
+  };
+
+  // Trocar de página com o leitor lá embaixo, no paginador, deixaria a página nova fora
+  // da tela: volta o topo da grade para a vista quando ele saiu dela.
+  const go = (next: number) => {
+    setPage(next);
+    const top = gridRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) gridRef.current?.scrollIntoView({ block: "start" });
+  };
 
   return (
     <section className="sec" id="projetos">
@@ -99,17 +119,40 @@ export default function Projects() {
         <SectionHead className="reveal" id="projetos" headline={s.headline} lead={s.lead} />
         <div className="filters" role="group" aria-label={s.filterLabel}>
           {filters.map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            <button key={f} type="button" aria-pressed={filter === f} onClick={() => choose(f)}>
               {s.filters[f]}
               <sup>{count(f)}</sup>
             </button>
           ))}
         </div>
-        <div className="grid">
-          {shown.map((p) => (
+        <div className="grid" ref={gridRef}>
+          {visible.map((p) => (
             <Card key={p.id} project={p} />
           ))}
         </div>
+        {pages > 1 && (
+          <nav className="pager" aria-label={s.pager.label}>
+            <button type="button" onClick={() => go(page - 1)} disabled={page === 0}>
+              ← {s.pager.prev}
+            </button>
+            <div className="pager-pages">
+              {Array.from({ length: pages }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-current={i === page ? "page" : undefined}
+                  aria-label={`${s.pager.page} ${i + 1} ${s.pager.of} ${pages}`}
+                  onClick={() => go(i)}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={() => go(page + 1)} disabled={page === pages - 1}>
+              {s.pager.next} →
+            </button>
+          </nav>
+        )}
       </div>
     </section>
   );

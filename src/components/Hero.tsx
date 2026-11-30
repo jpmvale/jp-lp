@@ -2,11 +2,18 @@
 
 import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CHANNELS, PROFILE, PROJECTS, ROLES } from "@/lib/record";
+import { CHANNELS, ROLES } from "@/lib/record";
 import OrbitScene from "@/components/OrbitScene";
 
 const NAME_LINES = ["João Pedro", "Vale"];
 const cv = CHANNELS.find((c) => c.id === "cv")!;
+
+/** Anos completos desde o início da primeira posição (ROLES vem da mais nova para a mais antiga). */
+function yearsOfExperience(now = new Date()) {
+  const [y, m] = ROLES[ROLES.length - 1].from.split("-").map(Number);
+  const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+  return Math.floor(months / 12);
+}
 
 export default function Hero() {
   const { d } = useLanguage();
@@ -36,13 +43,8 @@ export default function Hero() {
           </h1>
           <p className="hero-facts">
             <span>
-              <strong>{ROLES.length}</strong> {h.facts.roles}
-            </span>
-            <span>
-              <strong>{PROJECTS.length}</strong> {h.facts.products}
-            </span>
-            <span>
-              {PROFILE.location} · {h.facts.remote}
+              {/* Conta do primeiro trabalho até hoje; o HTML estático pode ter sido gerado num ano anterior. */}
+              <strong suppressHydrationWarning>{yearsOfExperience()}</strong> {h.experience}
             </span>
           </p>
           <div className="hero-cta">

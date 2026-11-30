@@ -140,7 +140,7 @@ export const ROLES: Role[] = [
     rev: "02",
     from: "2018-04",
     to: "2019-01",
-    company: "Senac Maranhão",
+    company: "Senac",
     location: "São Luís, MA",
     tech: ["Unity", "C#", "Blender"],
   },

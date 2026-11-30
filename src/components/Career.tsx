@@ -91,7 +91,7 @@ export default function Career() {
                   onClick={() => toggle(role.id)}
                 >
                   <span className="tl-when">
-                    {month(role.from)} — {role.to ? month(role.to) : s.present} · {role.location}
+                    {month(role.from)} — {role.to ? month(role.to) : s.present}
                   </span>
                   <span className="tl-who">
                     <OrgMark role={role} />

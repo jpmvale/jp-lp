@@ -43,12 +43,12 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
 ## Estrutura
 
 1. **Hero**: cena 3D ([OrbitScene](src/components/OrbitScene.tsx)), nome entrando letra a letra,
-   fatos rápidos (posições, produtos no ar, local) e três CTAs.
-2. **Sobre**: os dois parágrafos, as seis características em grade e o retrato com a luz âmbar que
-   segue o cursor.
+   anos de experiência (contados da primeira posição) e três CTAs.
+2. **Sobre**: os dois parágrafos ao lado das seis características. Sem foto, por decisão do dono.
 3. **Agentes**: fluxo de uma execução com um pulso de luz percorrendo as ligações; as três camadas
    de suporte; as quatro notas, cada uma intitulada pelo bloco do diagrama a que se refere.
-4. **Projetos**: filtro Todos / Produtos / Jogos e todos os projetos em grade de duas colunas.
+4. **Projetos**: filtro Todos / Produtos / Jogos e grade de duas colunas, paginada de 4 em 4
+   para a seção não exigir uma rolagem longa.
    Cada cartão inclina sob o cursor, mostra o "como funciona" sob demanda e leva ao app no ar e ao
    código quando ele é público.
 5. **Stack**: linhas por função, com a linha de idiomas no fim.
@@ -67,6 +67,7 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
 
 ## Regras
 
+- A cidade (São Luís, MA) aparece só no contato, junto da disponibilidade para trabalho remoto.
 - Todo texto vem do dicionário em [LanguageContext](src/contexts/LanguageContext.tsx), nos três
   idiomas; fatos que não se traduzem (datas, stacks, URLs) vivem em `record.ts`.
 - Um acento quente só. Cor nova entra como token, não como valor solto num componente.
