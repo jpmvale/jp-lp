@@ -9,6 +9,10 @@ import { Trail } from "./trail";
  * entra na física e não é iluminado por nada: o cometa e os meteoros da frente não o
  * tocam, e ele não os toca.
  *
+ * Sempre atrás de tudo: as estrelas cadentes respeitam a profundidade e passam por
+ * trás dos cubos. Como cruzam a tela de borda a borda, somem atrás de um cubo só por
+ * um instante e reaparecem do outro lado.
+ *
  * O objetivo é discrição. Nenhuma estrela passa muito do branco (o bloom mal as
  * alcança), a cintilação é lenta e de pouca amplitude, e as estrelas cadentes são
  * finas, rápidas e espaçadas.
@@ -80,7 +84,8 @@ const SHOOTING_KINDS = [
 const SHOOTING_WEIGHTS = [0.35, 0.3, 0.25, 0.1];
 
 const STEP = 1 / 90;
-const FOV_TAN = Math.tan(THREE.MathUtils.degToRad(19)); // metade do campo vertical de 38°
+/** Folga além da borda: a cabeça nasce e morre fora da área renderizada. */
+const EDGE_MARGIN = 1.5;
 
 interface Shooting {
   trail: Trail;
@@ -88,15 +93,13 @@ interface Shooting {
   pos: THREE.Vector3;
   vel: THREE.Vector3;
   age: number;
-  /** Quanto tempo a cabeça brilha antes de se apagar. */
+  /** Tempo para atravessar a área renderizada, de uma borda à outra. */
   life: number;
   /** Instante (0–1 da vida) de um clarão breve; negativo quando não há. */
   flareAt: number;
   peak: number;
   state: "idle" | "burning" | "fading";
   fade: number;
-  /** Opacidade do rastro no instante em que a cabeça apagou; o rastro some a partir dela. */
-  trailLevel: number;
 }
 
 export interface SkyOptions {
@@ -113,6 +116,9 @@ export class Sky {
   private next = 4.5 + Math.random() * 2;
   private acc = 0;
   private readonly eye = new THREE.Vector3();
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  private readonly ndc = new THREE.Vector2();
 
   constructor({ small, rnd, glow }: SkyOptions) {
     // ---------- estrelas ----------
@@ -189,7 +195,7 @@ export class Sky {
     this.shooting = Array.from({ length: 2 }, () => {
       const k = SHOOTING_KINDS[0];
       const trail = new Trail({
-        points: 30,
+        points: 34,
         width: 0.1,
         head: k.head.clone(),
         mid: k.mid.clone(),
@@ -221,7 +227,6 @@ export class Sky {
         peak: 1,
         state: "idle",
         fade: 0,
-        trailLevel: 0,
       };
     });
   }
@@ -230,54 +235,76 @@ export class Sky {
     this.starMaterial.uniforms.uScale.value = heightPx * 0.9;
   }
 
+  /**
+   * Retângulo visível do canvas no plano de profundidade `z`, no espaço do céu. Sai
+   * da própria câmera (inclui o trecho do céu que desce além do hero), então vale em
+   * qualquer resolução e proporção.
+   */
+  private visibleRect(camera: THREE.PerspectiveCamera, z: number) {
+    const world = new THREE.Vector3(0, 0, z);
+    this.group.localToWorld(world);
+    this.plane.set(new THREE.Vector3(0, 0, 1), -world.z);
+    const corner = (x: number, y: number) => {
+      this.raycaster.setFromCamera(this.ndc.set(x, y), camera);
+      const p = new THREE.Vector3();
+      this.raycaster.ray.intersectPlane(this.plane, p);
+      return this.group.worldToLocal(p);
+    };
+    const tl = corner(-1, 1);
+    const br = corner(1, -1);
+    return { xmin: tl.x, xmax: br.x, ymin: br.y, ymax: tl.y };
+  }
+
   /** Lança uma estrela cadente agora (usado também pela inspeção em desenvolvimento). */
   launch(camera: THREE.PerspectiveCamera) {
     const s = this.shooting.find((x) => x.state === "idle");
     if (!s) return;
-    const kindIndex = pickWeighted(SHOOTING_WEIGHTS);
-    const kind = SHOOTING_KINDS[kindIndex];
+    const kind = SHOOTING_KINDS[pickWeighted(SHOOTING_WEIGHTS)];
 
     // Bem ao fundo, numa profundidade que o campo de blocos nunca alcança.
     const z = -36 - Math.random() * 14;
-    const halfH = (camera.position.z - z) * FOV_TAN;
-    const halfW = halfH * camera.aspect;
+    const r = this.visibleRect(camera, z);
 
-    // Direções variadas, mas a maioria caindo: até ±150° em torno de "para baixo".
+    // Direções variadas, a maioria caindo: até ±150° em torno de "para baixo".
     const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.65;
     const dir = new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0);
-    const speed = 22 + Math.random() * 14;
-    s.life = 0.42 + Math.random() * 0.5;
-    const length = speed * s.life;
 
-    // Centro do traço na parte de cima do céu, acima do nome; começa meio traço antes.
-    const center = new THREE.Vector3(
-      (Math.random() * 2 - 1) * halfW * 0.8,
-      (0.1 + Math.random() * 0.8) * halfH * 0.85,
+    // Um ponto por onde ela passa, na parte de cima do céu (acima do nome). Daí volta
+    // até a borda por onde entra e segue até a borda por onde sai: atravessa a área
+    // inteira, qualquer que seja a direção.
+    const through = new THREE.Vector3(
+      r.xmin + (0.1 + Math.random() * 0.8) * (r.xmax - r.xmin),
+      r.ymin + (0.45 + Math.random() * 0.45) * (r.ymax - r.ymin),
       z,
     );
-    s.pos.copy(center).addScaledVector(dir, -length / 2);
-    s.vel.copy(dir).multiplyScalar(speed);
+    const back = exitDistance(through, dir.clone().negate(), r) + EDGE_MARGIN;
+    const ahead = exitDistance(through, dir, r) + EDGE_MARGIN;
+    const length = back + ahead;
+
+    // Atravessar leva de 0,9 a 1,6 s, em qualquer tela: a velocidade se ajusta ao percurso.
+    s.life = 0.9 + Math.random() * 0.7;
+    s.pos.copy(through).addScaledVector(dir, -back);
+    s.vel.copy(dir).multiplyScalar(length / s.life);
     s.age = 0;
-    s.flareAt = Math.random() < 0.22 ? 0.55 + Math.random() * 0.3 : -1;
+    s.flareAt = Math.random() < 0.22 ? 0.35 + Math.random() * 0.4 : -1;
     s.peak = 0.75 + Math.random() * 0.35;
     s.state = "burning";
-    s.trailLevel = 0;
 
     s.trail.width = 0.08 + Math.random() * 0.06;
     s.trail.setColors(kind.head, kind.mid, kind.tail);
     s.trail.reset(s.pos);
-    s.trail.opacity = 0;
+    s.trail.opacity = s.peak * 0.85;
     s.trail.mesh.visible = true;
     (s.head.material as THREE.SpriteMaterial).color.copy(kind.head);
     s.head.visible = true;
   }
 
-  /** Brilho da cabeça ao longo da vida: acende rápido, sustenta, apaga, com clarão eventual. */
+  /** Brilho da cabeça: constante do começo ao fim da travessia, com um clarão eventual. */
   private envelope(s: Shooting) {
     const u = s.age / s.life;
-    let e = THREE.MathUtils.smoothstep(u, 0, 0.12) * (1 - THREE.MathUtils.smoothstep(u, 0.65, 1));
-    if (s.flareAt > 0) e *= 1 + 0.9 * Math.exp(-Math.pow((u - s.flareAt) / 0.05, 2));
-    return e * s.peak;
+    let e = s.peak;
+    if (s.flareAt > 0) e *= 1 + 0.9 * Math.exp(-Math.pow((u - s.flareAt) / 0.04, 2));
+    return e;
   }
 
   private stepShooting(s: Shooting, dt: number) {
@@ -286,12 +313,14 @@ export class Sky {
       s.pos.addScaledVector(s.vel, dt);
       s.trail.push(s.pos);
       if (s.age >= s.life) {
+        // A cabeça já saiu da tela. O rastro continua sendo puxado até ela, então a
+        // cauda também atravessa a borda em vez de desaparecer no meio do céu.
         s.state = "fading";
-        s.fade = 0.35;
+        s.fade = 0.5;
       }
     } else if (s.state === "fading") {
       s.fade -= dt;
-      s.trail.push(s.pos); // a cabeça apagou: o rastro se recolhe e some
+      s.trail.push(s.pos);
       if (s.fade <= 0) s.state = "idle";
     }
   }
@@ -319,14 +348,7 @@ export class Sky {
         continue;
       }
       const e = s.state === "burning" ? this.envelope(s) : 0;
-      if (s.state === "burning") {
-        // O rastro acende com a cabeça mas não apaga com ela: fica um instante no céu.
-        const u = s.age / s.life;
-        s.trailLevel = Math.max(s.trailLevel * 0.97, THREE.MathUtils.smoothstep(u, 0, 0.12) * s.peak * 0.85, e * 0.85);
-        s.trail.opacity = s.trailLevel;
-      } else {
-        s.trail.opacity = s.trailLevel * Math.max(s.fade / 0.35, 0);
-      }
+      s.trail.opacity = s.peak * 0.85 * (s.state === "burning" ? Math.min(e / s.peak, 1.4) : 1);
       s.head.visible = s.state === "burning";
       s.head.position.copy(s.pos);
       const hs = 0.55 + e * 0.5;
@@ -353,4 +375,14 @@ function pickWeighted(weights: number[]) {
     if (r < 0) return i;
   }
   return weights.length - 1;
+}
+
+/** Distância, ao longo de `d`, de `p` até a borda do retângulo. */
+function exitDistance(p: THREE.Vector3, d: THREE.Vector3, r: { xmin: number; xmax: number; ymin: number; ymax: number }) {
+  let t = Infinity;
+  if (d.x > 1e-6) t = Math.min(t, (r.xmax - p.x) / d.x);
+  if (d.x < -1e-6) t = Math.min(t, (r.xmin - p.x) / d.x);
+  if (d.y > 1e-6) t = Math.min(t, (r.ymax - p.y) / d.y);
+  if (d.y < -1e-6) t = Math.min(t, (r.ymin - p.y) / d.y);
+  return Number.isFinite(t) ? Math.max(t, 0) : 0;
 }

@@ -282,12 +282,23 @@ button {
   z-index: 1;
 }
 
+/* Brilho de reserva: aparece antes da cena 3D carregar, ou no lugar dela sem WebGL.
+   Ele termina na borda do hero, então some quando a cena fica pronta; senão apareceria
+   pelo degradê do canvas como uma linha na borda. O próprio degradê dele evita a linha
+   quando a cena não carrega. */
 .hero-glow {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(circle at 64% 36%, rgba(255, 179, 71, 0.32), transparent 17%),
     radial-gradient(circle at 50% 50%, #151a24, var(--bg) 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  transition: opacity 1.2s ease;
+}
+
+.hero:has(.hero-canvas[data-ready="true"]) .hero-glow {
+  opacity: 0;
 }
 
 .hero-canvas {
