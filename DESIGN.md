@@ -77,7 +77,11 @@ blocos, `trail.ts` das caudas e `particles.ts` das faíscas e dos clarões.
   Estrelas com brilho variado (poucas fortes, muitas fracas), cintilação lenta e halo colorido
   (branco, branco-azulado, branco-esverdeado, quente); as mais fortes têm raios finos. A cada 8–10 s
   passa uma estrela cadente bem ao fundo, em direção e cor variadas (azulada, esverdeada, amarelada,
-  rara violácea), às vezes com um clarão breve antes de apagar.
+  rara violácea), às vezes com um clarão breve. Ela sempre atravessa a área renderizada de uma borda
+  à outra (entra e sai fora da tela, em 0,9–1,6 s em qualquer resolução) e fica sempre atrás de
+  tudo: passa por trás dos cubos e reaparece do outro lado.
+  O brilho de reserva em CSS (`.hero-glow`) some quando a cena carrega; se ficasse, apareceria
+  pelo degradê do canvas como uma linha na borda de baixo do hero.
 - **Luz**: a do cometa cai com o quadrado da distância, um estúdio neutro e fraco dá os reflexos, e
   o tone mapping ACES segura os brilhos. O clarão de impacto é uma luz pontual momentânea que acende
   só a face atingida. O bloom pega apenas o que passa do branco (núcleo, faíscas, caudas).
