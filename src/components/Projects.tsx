@@ -56,7 +56,18 @@ function Card({ project }: { project: Project }) {
         )}
       </div>
       <div className="card-body">
-        <h3>{project.name}</h3>
+        <h3>
+          {project.url ? (
+            // O link do título cobre o card inteiro (::after): clicar em qualquer ponto abre o
+            // produto em outra aba. Botões e links de dentro ficam por cima e seguem funcionando.
+            <a className="card-link" href={project.url} target="_blank" rel="noopener">
+              {project.name}
+              <span className="sr"> ({s.newTab})</span>
+            </a>
+          ) : (
+            project.name
+          )}
+        </h3>
         <p>{copy.summary}</p>
         <button className="more" type="button" aria-expanded={open} aria-controls={noteId} onClick={() => setOpen((o) => !o)}>
           {open ? "−" : "+"} {s.howItWorks}

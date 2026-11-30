@@ -59,12 +59,12 @@ export interface Dict {
       observability: string;
       output: string;
     };
-    /** In the order tools, evals, observability, guardrails; each is titled by its block. */
-    notes: string[];
   };
   sProjects: {
     headline: string;
     lead: string;
+    /** Texto para leitores de tela: o card abre o produto em outra aba. */
+    newTab: string;
     filterLabel: string;
     filters: { all: string; product: string; game: string };
     category: Record<ProjectCategory, string>;
@@ -141,10 +141,10 @@ const pt: Dict = {
     ],
   },
   s2: {
-    headline: "O modelo é um componente, não o sistema.",
+    headline: "Agentes de IA em produção",
     lead: [
-      "Uma parte crescente do meu trabalho é engenharia de agentes: sistemas em que o modelo decide o próximo passo e a engenharia garante que ele possa errar sem derrubar nada. Construo e opero agentes em produção no trabalho, e também em projetos próprios e de clientes.",
-      "O diagrama abaixo é como eu monto. O modelo é um componente, não o sistema. O que sustenta um agente é a camada de ferramentas, o loop de avaliação e a observabilidade — a mesma disciplina que se usa para manter uma integração crítica de pé.",
+      "Uma parte crescente do meu trabalho é engenharia de agentes: sistemas em que o modelo decide o próximo passo e a engenharia garante que um erro dele não derrube nada. Construo e opero agentes em produção no trabalho, em projetos próprios e de clientes.",
+      "O diagrama abaixo mostra como eu monto um agente. O que o sustenta é a camada de ferramentas, o ciclo de avaliação e a observabilidade, a mesma disciplina de manter uma integração crítica funcionando.",
     ],
     diagramLabel: "Fluxo de um agente em produção",
     blocks: {
@@ -158,16 +158,11 @@ const pt: Dict = {
       observability: "Observabilidade",
       output: "Resultado",
     },
-    notes: [
-      "A camada de ferramentas é o contrato. Cada ferramenta tem escopo fechado, validação de entrada e um modo de falha previsível — o agente não decide o que pode fazer, a ferramenta decide.",
-      "Sem avaliação, mudar um prompt é mudar sem teste. Cada alteração passa por casos registrados antes de ir para produção.",
-      "Observabilidade por execução: traço de cada chamada, custo por passo e o motivo de cada decisão. Sem isso, depurar um agente é adivinhação.",
-      "Guardrails definem o que é irreversível. Ação destrutiva pede confirmação humana; o resto o agente resolve sozinho.",
-    ],
   },
   sProjects: {
-    headline: "Produtos no ar, do domínio ao deploy.",
-    lead: "Produtos que projetei, construí e opero sozinho, do domínio ao deploy. Não são exercícios: rodam, têm usuário e continuam recebendo commit.",
+    headline: "Produtos que eu mantenho no ar",
+    lead: "Projetei, construí e opero cada um deles sozinho, do modelo de domínio ao deploy. Todos estão no ar, têm usuários e seguem em desenvolvimento.",
+    newTab: "abre em nova aba",
     filterLabel: "Filtrar projetos",
     filters: { all: "Todos", product: "Produtos", game: "Jogos" },
     category: { product: "Produto", game: "Jogo" },
@@ -179,18 +174,18 @@ const pt: Dict = {
     projects: {
       coda: {
         summary:
-          "Rede social de avaliação de mídias — um Letterboxd da música. Notas de 0,0 a 10,0, resenhas e o histórico de como a sua opinião sobre uma obra muda com o tempo, num feed do que quem você segue está avaliando.",
+          "Rede social de avaliação de mídias, um Letterboxd da música. Notas de 0,0 a 10,0, resenhas e o histórico de como a sua opinião sobre uma obra muda com o tempo, num feed do que quem você segue está avaliando.",
         note: "API e worker em NestJS compartilhando os mesmos módulos de domínio, front em Next.js. O catálogo é canônico e cresce guiado por interesse real: importa discografias da MusicBrainz sob demanda e enriquece com capas e biografias. Métricas e logs em Grafana Alloy.",
       },
       kindred: {
         summary:
-          "Cadastro de pessoas e dos vínculos entre elas. A partir de uma pessoa central, calcula sozinho o grau de parentesco de todo mundo — avó, tio, primo em 2º grau —, desenha a árvore genealógica navegável e reúne os aniversários num calendário.",
+          "Cadastro de pessoas e dos vínculos entre elas. A partir de uma pessoa central, calcula sozinho o grau de parentesco de todo mundo (avó, tio, primo em 2º grau), desenha a árvore genealógica navegável e reúne os aniversários num calendário.",
         note: "O cálculo de parentesco é o coração do domínio e roda sobre um grafo de vínculos em PostgreSQL. Monorepo com o schema e o contrato da API isolados em pacotes compartilhados entre a API e o front.",
       },
       expenseAnalyzer: {
         summary:
           "Dashboard de gastos de cartão de crédito: as faturas em CSV viram um banco de compras, a API agrega por mês e por categoria, e o front mostra em tabelas e gráficos como o gasto evolui.",
-        note: "O parser não é acoplado a nenhum emissor — lê qualquer CSV com data, descrição e valor. Extractor, API e front são aplicações separadas no mesmo monorepo, com a infraestrutura versionada junto.",
+        note: "O parser não é acoplado a nenhum emissor: lê qualquer CSV com data, descrição e valor. Extractor, API e front são aplicações separadas no mesmo monorepo, com a infraestrutura versionada junto.",
       },
       veiculos: {
         summary:
@@ -245,8 +240,8 @@ const pt: Dict = {
     languagesValue: ["Português (nativo)", "Inglês (avançado)", "Espanhol (intermediário)"],
   },
   s4: {
-    headline: "De cenários em VR a 30 microsserviços de e-commerce.",
-    lead: "Nove posições desde 2017. Abra uma para ver o que ela envolveu.",
+    headline: "Onde trabalhei",
+    lead: "Nove posições desde 2017, da realidade virtual a plataformas de e-commerce. Abra uma para ver os detalhes.",
     present: "atual",
     roles: {
       trafilea: {
@@ -267,7 +262,7 @@ const pt: Dict = {
       tegra: {
         title: "Desenvolvedor Back End",
         summary:
-          "Software house: projetos do zero, um atrás do outro. Crawlers, APIs, microsserviços, monolitos e aplicações serverless — com front end quando o projeto pedia.",
+          "Software house: projetos do zero, um atrás do outro. Crawlers, APIs, microsserviços, monolitos e aplicações serverless, com front end quando o projeto pedia.",
       },
       jazida: {
         title: "Desenvolvedor Back End",
@@ -290,15 +285,15 @@ const pt: Dict = {
           "Turmas fixas de criação de jogos do zero com Unity 3D, além de palestras sobre carreira e mercado de jogos em escolas, faculdades e shoppings.",
       },
       educvr: {
-        title: "Desenvolvedor de Jogos — freelance",
+        title: "Desenvolvedor de Jogos (freelance)",
         summary:
           "Cenários de realidade virtual em Unity 3D com Google Cardboard, simulando os laboratórios de Física I, II e III para uso educacional.",
       },
     },
   },
   s5: {
-    headline: "Vamos construir alguma coisa?",
-    lead: "Disponível para posições remotas e para projetos. Respondo e-mail em até 24 horas.",
+    headline: "Vamos conversar",
+    lead: "Estou disponível para posições remotas e para projetos. Respondo e-mails em até 24 horas.",
     channels: {
       email: "E-mail",
       whatsapp: "WhatsApp",
@@ -355,10 +350,10 @@ const en: Dict = {
     ],
   },
   s2: {
-    headline: "The model is a component, not the system.",
+    headline: "AI agents in production",
     lead: [
-      "A growing part of my work is agent engineering: systems where the model decides the next step and the engineering makes sure it can be wrong without taking anything down. I build and operate agents in production at work, and in my own and client projects.",
-      "The diagram below is how I assemble them. The model is a component, not the system. What holds an agent up is the tool layer, the evaluation loop and observability — the same discipline you use to keep a critical integration alive.",
+      "A growing part of my work is agent engineering: systems where the model decides the next step and the engineering makes sure a wrong call doesn't take anything down. I build and run agents in production at work, in my own projects and for clients.",
+      "The diagram below shows how I put an agent together. What holds it up is the tool layer, the evaluation loop and observability, the same discipline it takes to keep a critical integration running.",
     ],
     diagramLabel: "Flow of an agent in production",
     blocks: {
@@ -372,16 +367,11 @@ const en: Dict = {
       observability: "Observability",
       output: "Result",
     },
-    notes: [
-      "The tool layer is the contract. Every tool has a closed scope, input validation and a predictable failure mode — the agent does not decide what it may do, the tool does.",
-      "Without evaluation, changing a prompt is changing without a test. Every change runs against recorded cases before it ships.",
-      "Per-run observability: a trace of every call, cost per step and the reason behind each decision. Without it, debugging an agent is guesswork.",
-      "Guardrails define what is irreversible. Destructive actions ask for human confirmation; the agent handles the rest on its own.",
-    ],
   },
   sProjects: {
-    headline: "Products live, from domain model to deploy.",
-    lead: "Products I designed, built and run on my own, from the domain model to the deploy. Not exercises: they run, they have users, and they still get commits.",
+    headline: "Products I keep running",
+    lead: "I designed, built and run each one on my own, from the domain model to the deploy. They are all live, have users and are still being developed.",
+    newTab: "opens in a new tab",
     filterLabel: "Filter projects",
     filters: { all: "All", product: "Products", game: "Games" },
     category: { product: "Product", game: "Game" },
@@ -393,18 +383,18 @@ const en: Dict = {
     projects: {
       coda: {
         summary:
-          "A social network for rating media — a Letterboxd for music. Scores from 0.0 to 10.0, reviews, and the history of how your opinion on a work changes over time, in a feed of what the people you follow are rating.",
+          "A social network for rating media, a Letterboxd for music. Scores from 0.0 to 10.0, reviews, and the history of how your opinion on a work changes over time, in a feed of what the people you follow are rating.",
         note: "A NestJS API and worker sharing the same domain modules, with a Next.js front end. The catalogue is canonical and grows on real demand: it imports discographies from MusicBrainz on request and enriches them with covers and biographies. Metrics and logs through Grafana Alloy.",
       },
       kindred: {
         summary:
-          "A register of people and the ties between them. From one central person it works out everyone's degree of kinship on its own — grandmother, uncle, second cousin — draws the navigable family tree, and gathers every birthday into a calendar.",
+          "A register of people and the ties between them. From one central person it works out everyone's degree of kinship on its own (grandmother, uncle, second cousin), draws the navigable family tree, and gathers every birthday into a calendar.",
         note: "The kinship calculation is the heart of the domain and runs over a graph of relationships in PostgreSQL. A monorepo with the schema and the API contract isolated in packages shared by the API and the front end.",
       },
       expenseAnalyzer: {
         summary:
           "A credit-card spending dashboard: CSV statements become a purchase database, the API aggregates by month and category, and the front end shows in tables and charts how the spending evolves.",
-        note: "The parser is not coupled to any issuer — it reads any CSV with a date, a description and an amount. Extractor, API and front end are separate applications in one monorepo, with the infrastructure versioned alongside them.",
+        note: "The parser is not coupled to any issuer: it reads any CSV with a date, a description and an amount. Extractor, API and front end are separate applications in one monorepo, with the infrastructure versioned alongside them.",
       },
       veiculos: {
         summary:
@@ -459,8 +449,8 @@ const en: Dict = {
     languagesValue: ["Portuguese (native)", "English (advanced)", "Spanish (intermediate)"],
   },
   s4: {
-    headline: "From VR scenes to 30 e-commerce microservices.",
-    lead: "Nine positions since 2017. Open one to see what it involved.",
+    headline: "Where I've worked",
+    lead: "Nine positions since 2017, from virtual reality to e-commerce platforms. Open one to see the details.",
     present: "present",
     roles: {
       trafilea: {
@@ -481,7 +471,7 @@ const en: Dict = {
       tegra: {
         title: "Backend Developer",
         summary:
-          "Software house: projects from scratch, one after another. Crawlers, APIs, microservices, monoliths and serverless applications — with front end whenever the project called for it.",
+          "Software house: projects from scratch, one after another. Crawlers, APIs, microservices, monoliths and serverless applications, with front end whenever the project called for it.",
       },
       jazida: {
         title: "Backend Developer",
@@ -504,15 +494,15 @@ const en: Dict = {
           "Regular classes building games from scratch with Unity 3D, plus talks on careers and the games market at schools, colleges and malls.",
       },
       educvr: {
-        title: "Game Developer — freelance",
+        title: "Game Developer (freelance)",
         summary:
           "Virtual reality scenes in Unity 3D with Google Cardboard, simulating the Physics I, II and III laboratories for educational use.",
       },
     },
   },
   s5: {
-    headline: "Shall we build something?",
-    lead: "Available for remote positions and for project work. I answer email within 24 hours.",
+    headline: "Let's talk",
+    lead: "I'm available for remote positions and project work. I reply to email within 24 hours.",
     channels: {
       email: "Email",
       whatsapp: "WhatsApp",
@@ -569,10 +559,10 @@ const es: Dict = {
     ],
   },
   s2: {
-    headline: "El modelo es un componente, no el sistema.",
+    headline: "Agentes de IA en producción",
     lead: [
-      "Una parte creciente de mi trabajo es la ingeniería de agentes: sistemas en los que el modelo decide el próximo paso y la ingeniería garantiza que pueda equivocarse sin derribar nada. Construyo y opero agentes en producción en el trabajo, y también en proyectos propios y de clientes.",
-      "El diagrama de abajo es cómo los armo. El modelo es un componente, no el sistema. Lo que sostiene a un agente es la capa de herramientas, el ciclo de evaluación y la observabilidad — la misma disciplina que se usa para mantener en pie una integración crítica.",
+      "Una parte creciente de mi trabajo es la ingeniería de agentes: sistemas en los que el modelo decide el próximo paso y la ingeniería garantiza que un error suyo no derribe nada. Construyo y opero agentes en producción en el trabajo, en proyectos propios y de clientes.",
+      "El diagrama de abajo muestra cómo armo un agente. Lo que lo sostiene es la capa de herramientas, el ciclo de evaluación y la observabilidad, la misma disciplina que exige mantener funcionando una integración crítica.",
     ],
     diagramLabel: "Flujo de un agente en producción",
     blocks: {
@@ -586,16 +576,11 @@ const es: Dict = {
       observability: "Observabilidad",
       output: "Resultado",
     },
-    notes: [
-      "La capa de herramientas es el contrato. Cada herramienta tiene alcance cerrado, validación de entrada y un modo de falla previsible — el agente no decide qué puede hacer, lo decide la herramienta.",
-      "Sin evaluación, cambiar un prompt es cambiar sin prueba. Cada modificación pasa por casos registrados antes de llegar a producción.",
-      "Observabilidad por ejecución: traza de cada llamada, costo por paso y el motivo de cada decisión. Sin eso, depurar un agente es adivinar.",
-      "Los guardrails definen lo irreversible. La acción destructiva pide confirmación humana; el resto lo resuelve el agente solo.",
-    ],
   },
   sProjects: {
-    headline: "Productos en línea, del dominio al deploy.",
-    lead: "Productos que diseñé, construí y opero solo, del dominio al deploy. No son ejercicios: funcionan, tienen usuarios y siguen recibiendo commits.",
+    headline: "Productos que mantengo en línea",
+    lead: "Diseñé, construí y opero cada uno por mi cuenta, del modelo de dominio al deploy. Todos están en línea, tienen usuarios y siguen en desarrollo.",
+    newTab: "abre en una pestaña nueva",
     filterLabel: "Filtrar proyectos",
     filters: { all: "Todos", product: "Productos", game: "Juegos" },
     category: { product: "Producto", game: "Juego" },
@@ -607,18 +592,18 @@ const es: Dict = {
     projects: {
       coda: {
         summary:
-          "Red social de evaluación de medios — un Letterboxd de la música. Notas de 0,0 a 10,0, reseñas y el historial de cómo tu opinión sobre una obra cambia con el tiempo, en un feed de lo que evalúa la gente que sigues.",
+          "Red social de evaluación de medios, un Letterboxd de la música. Notas de 0,0 a 10,0, reseñas y el historial de cómo tu opinión sobre una obra cambia con el tiempo, en un feed de lo que evalúa la gente que sigues.",
         note: "API y worker en NestJS compartiendo los mismos módulos de dominio, front en Next.js. El catálogo es canónico y crece guiado por interés real: importa discografías de MusicBrainz bajo demanda y las enriquece con portadas y biografías. Métricas y logs en Grafana Alloy.",
       },
       kindred: {
         summary:
-          "Registro de personas y de los vínculos entre ellas. A partir de una persona central calcula solo el grado de parentesco de todos — abuela, tío, primo en segundo grado —, dibuja el árbol genealógico navegable y reúne los cumpleaños en un calendario.",
+          "Registro de personas y de los vínculos entre ellas. A partir de una persona central calcula solo el grado de parentesco de todos (abuela, tío, primo en segundo grado), dibuja el árbol genealógico navegable y reúne los cumpleaños en un calendario.",
         note: "El cálculo de parentesco es el corazón del dominio y corre sobre un grafo de vínculos en PostgreSQL. Monorepo con el esquema y el contrato de la API aislados en paquetes compartidos entre la API y el front.",
       },
       expenseAnalyzer: {
         summary:
           "Panel de gastos de tarjeta de crédito: las facturas en CSV se convierten en una base de compras, la API agrega por mes y por categoría, y el front muestra en tablas y gráficos cómo evoluciona el gasto.",
-        note: "El parser no está acoplado a ningún emisor — lee cualquier CSV con fecha, descripción e importe. Extractor, API y front son aplicaciones separadas en el mismo monorepo, con la infraestructura versionada junto a ellas.",
+        note: "El parser no está acoplado a ningún emisor: lee cualquier CSV con fecha, descripción e importe. Extractor, API y front son aplicaciones separadas en el mismo monorepo, con la infraestructura versionada junto a ellas.",
       },
       veiculos: {
         summary:
@@ -673,8 +658,8 @@ const es: Dict = {
     languagesValue: ["Portugués (nativo)", "Inglés (avanzado)", "Español (intermedio)"],
   },
   s4: {
-    headline: "De escenarios en VR a 30 microservicios de e-commerce.",
-    lead: "Nueve posiciones desde 2017. Abre una para ver qué implicó.",
+    headline: "Dónde trabajé",
+    lead: "Nueve posiciones desde 2017, de la realidad virtual a plataformas de e-commerce. Abre una para ver los detalles.",
     present: "actual",
     roles: {
       trafilea: {
@@ -695,7 +680,7 @@ const es: Dict = {
       tegra: {
         title: "Desarrollador Back End",
         summary:
-          "Software house: proyectos desde cero, uno tras otro. Crawlers, APIs, microservicios, monolitos y aplicaciones serverless — con front end cuando el proyecto lo pedía.",
+          "Software house: proyectos desde cero, uno tras otro. Crawlers, APIs, microservicios, monolitos y aplicaciones serverless, con front end cuando el proyecto lo pedía.",
       },
       jazida: {
         title: "Desarrollador Back End",
@@ -718,15 +703,15 @@ const es: Dict = {
           "Clases regulares de creación de juegos desde cero con Unity 3D, además de charlas sobre carrera y mercado de juegos en escuelas, universidades y centros comerciales.",
       },
       educvr: {
-        title: "Desarrollador de Juegos — freelance",
+        title: "Desarrollador de Juegos (freelance)",
         summary:
           "Escenarios de realidad virtual en Unity 3D con Google Cardboard, simulando los laboratorios de Física I, II y III para uso educativo.",
       },
     },
   },
   s5: {
-    headline: "¿Construimos algo?",
-    lead: "Disponible para posiciones remotas y para proyectos. Respondo el correo en un máximo de 24 horas.",
+    headline: "Hablemos",
+    lead: "Estoy disponible para posiciones remotas y proyectos. Respondo correos en menos de 24 horas.",
     channels: {
       email: "Correo",
       whatsapp: "WhatsApp",

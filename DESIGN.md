@@ -46,8 +46,8 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
 1. **Hero**: cena 3D ([OrbitScene](src/components/OrbitScene.tsx)), nome entrando letra a letra,
    anos de experiência (contados da primeira posição) e três CTAs.
 2. **Sobre**: os dois parágrafos ao lado das seis características. Sem foto, por decisão do dono.
-3. **Agentes**: fluxo de uma execução com um pulso de luz percorrendo as ligações; as três camadas
-   de suporte; as quatro notas, cada uma intitulada pelo bloco do diagrama a que se refere.
+3. **Agentes**: título, os dois parágrafos e o diagrama: o fluxo de uma execução com um pulso de
+   luz percorrendo as ligações e as três camadas de suporte por baixo. Sem cards de notas.
 4. **Projetos**: filtro Todos / Produtos / Jogos e grade de duas colunas, paginada de 4 em 4
    para a seção não exigir uma rolagem longa.
    Cada cartão inclina sob o cursor, mostra o "como funciona" sob demanda e leva ao app no ar e ao
@@ -71,6 +71,13 @@ blocos, `trail.ts` das caudas e `particles.ts` das faíscas e dos clarões.
 - **Meteoros**: o primeiro aos ~2,6 s, depois um a cada 4,5–9 s (às vezes dois seguidos). Miram um
   bloco grande à vista, um pouco fora do centro. O impacto solta faíscas, estilhaços e um clarão, e
   empurra e gira o bloco conforme a massa dele.
+- **Céu** ([sky.ts](src/lib/orbit/sky.ts)): cenário puro, atrás de tudo, sem física e sem luz.
+  O canvas desce 110 px (72 px no celular) além do hero, com o mesmo enquadramento estendido, e uma
+  máscara em degradê leva tudo ao fundo da página antes do eyebrow da seção 01.
+  Estrelas com brilho variado (poucas fortes, muitas fracas), cintilação lenta e halo colorido
+  (branco, branco-azulado, branco-esverdeado, quente); as mais fortes têm raios finos. A cada 8–10 s
+  passa uma estrela cadente bem ao fundo, em direção e cor variadas (azulada, esverdeada, amarelada,
+  rara violácea), às vezes com um clarão breve antes de apagar.
 - **Luz**: a do cometa cai com o quadrado da distância, um estúdio neutro e fraco dá os reflexos, e
   o tone mapping ACES segura os brilhos. O clarão de impacto é uma luz pontual momentânea que acende
   só a face atingida. O bloom pega apenas o que passa do branco (núcleo, faíscas, caudas).

@@ -18,8 +18,6 @@ export default function Agents() {
     { label: b.systems, hot: false },
     { label: b.output, hot: false },
   ];
-  // As notas vêm na ordem ferramentas, avaliação, observabilidade, guardrails.
-  const noteTitles = [b.tools, b.evals, b.observability, b.guardrails];
 
   return (
     <section className="sec sec-tight" id="agentes">
@@ -43,14 +41,6 @@ export default function Agents() {
               <span key={x}>{x}</span>
             ))}
           </div>
-        </div>
-        <div className="notes">
-          {s.notes.map((note, i) => (
-            <div className="note reveal" key={noteTitles[i]}>
-              <h3>{noteTitles[i]}</h3>
-              <p>{note}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
