@@ -7,6 +7,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { createGlowTexture, hdr } from "./glow";
 import { Trail } from "./trail";
+import { Sky } from "./sky";
 import { Flashes, Particles } from "./particles";
 import { collideAll, integrate, resolve, type Body, type Contact } from "./physics";
 
@@ -120,31 +121,10 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
 
   const glow = createGlowTexture();
 
-  // ---------- estrelas ----------
-  const starCount = small ? 380 : 750;
-  const starPos = new Float32Array(starCount * 3);
-  for (let i = 0; i < starCount; i++) {
-    const r = 32 + rnd() * 30;
-    const a = rnd() * Math.PI * 2;
-    const y = (rnd() * 2 - 1) * 0.7;
-    const q = Math.sqrt(1 - y * y);
-    starPos[i * 3] = Math.cos(a) * q * r;
-    starPos[i * 3 + 1] = y * r;
-    starPos[i * 3 + 2] = -Math.abs(Math.sin(a) * q * r) - 8;
-  }
-  const starGeometry = new THREE.BufferGeometry();
-  starGeometry.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-  const starMaterial = new THREE.PointsMaterial({
-    color: 0x9fb2d8,
-    size: 0.11,
-    sizeAttenuation: true,
-    transparent: true,
-    opacity: 0.75,
-    fog: false,
-    depthWrite: false,
-  });
-  const stars = new THREE.Points(starGeometry, starMaterial);
-  scene.add(stars);
+  // ---------- céu de fundo ----------
+  // Estrelas e estrelas cadentes: cenário puro, sem física e sem luz (ver sky.ts).
+  const sky = new Sky({ small, rnd, glow });
+  scene.add(sky.group);
 
   // ---------- blocos ----------
   // Arestas arredondadas: a luz do cometa desliza de uma face para a outra em vez de
@@ -161,7 +141,7 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
 
   // A composição é decidida com a câmera de repouso: os blocos grandes ficam longe do
   // nome (canto inferior esquerdo), da barra de navegação e da frente da lente.
-  camera.aspect = (canvas.clientWidth || 1440) / (canvas.clientHeight || 900);
+  camera.aspect = (canvas.clientWidth || 1440) / (host.clientHeight || 900);
   camera.lookAt(0, 0.6, 0);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
@@ -489,15 +469,20 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
   const resize = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
+    // O canvas é mais alto que o hero (o céu desce além dele). O enquadramento continua
+    // sendo o do hero: o pedaço de baixo é a mesma projeção, só que estendida.
+    const frameH = Math.min(host.clientHeight || h, h);
     if (!w || !h) return;
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     composer.setPixelRatio(dpr);
     composer.setSize(w, h);
-    camera.aspect = w / h;
+    camera.aspect = w / frameH;
+    camera.setViewOffset(w, frameH, 0, 0, w, h);
     camera.updateProjectionMatrix();
-    heightPx = h * dpr;
+    heightPx = frameH * dpr;
     sparks.setScale(heightPx);
+    sky.setScale(heightPx);
     dust.setScale(heightPx);
   };
   const ro = new ResizeObserver(resize);
@@ -643,7 +628,9 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
     parallax.lerp(t - pointerAt < 2.5 ? pointerNdc : zero2, 1 - Math.exp(-dt * 1.5));
     camera.position.set(parallax.x * 0.55, parallax.y * 0.35, 13);
     camera.lookAt(0, 0.6, 0);
-    stars.position.set(-parallax.x * 0.8, -parallax.y * 0.5, 0);
+    sky.group.position.set(-parallax.x * 0.8, -parallax.y * 0.5, 0);
+    sky.group.updateMatrixWorld();
+    sky.update(dt, t, camera, withMeteors);
 
     // rolagem: o campo sobe e gira um pouco
     const scroll = window.scrollY;
@@ -732,6 +719,7 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
         pointerAt = t;
       },
       launch,
+      shootingStar: () => sky.launch(camera),
       time: () => t,
     };
   }
@@ -767,8 +755,7 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
       sparks.dispose();
       dust.dispose();
       flashes.dispose();
-      starGeometry.dispose();
-      starMaterial.dispose();
+      sky.dispose();
       glow.dispose();
       envTexture.dispose();
       bloom.dispose();

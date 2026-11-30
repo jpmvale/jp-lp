@@ -6,7 +6,7 @@
 
 /** Facts about the person that more than one section states. */
 export const PROFILE = {
-  location: "São Luís, MA — BR",
+  location: "São Luís, MA, BR",
   since: 2017,
   timezone: "UTC−3",
 } as const;
@@ -64,7 +64,7 @@ export const ROLES: Role[] = [
     from: "2026-03",
     to: null,
     company: "Trafilea",
-    location: "Montevidéu, UY — remoto",
+    location: "Montevidéu, UY (remoto)",
     tech: ["Golang", "TypeScript", "gRPC", "AWS", "Terraform", "Terragrunt", "PostgreSQL", "Datadog", "Event-driven"],
   },
   {

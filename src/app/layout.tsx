@@ -26,7 +26,7 @@ const description =
   "Engenheiro e arquiteto de software: sistemas distribuídos, arquitetura orientada a eventos, agentes de IA em produção e dez produtos próprios no ar.";
 
 export const metadata: Metadata = {
-  title: "João Pedro Vale — Engenheiro de Software",
+  title: "João Pedro Vale | Engenheiro de Software",
   description,
   keywords: [
     "engenheiro de software",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   openGraph: {
-    title: "João Pedro Vale — Engenheiro de Software",
+    title: "João Pedro Vale | Engenheiro de Software",
     description,
     type: "website",
     locale: "pt_BR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "João Pedro Vale — Engenheiro de Software",
+    title: "João Pedro Vale | Engenheiro de Software",
     description,
   },
 };

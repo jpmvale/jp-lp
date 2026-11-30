@@ -265,12 +265,21 @@ button {
 
 /* ---------- hero ---------- */
 
+/* O céu desce um pouco além do hero (--sky-ext) e some num degradê até o fundo, que
+   fica puro antes do eyebrow da seção 01. A seção seguinte fica por cima (z-index). */
 .hero {
+  --hero-h: clamp(600px, 94svh, 940px);
+  --sky-ext: 110px;
   position: relative;
+  z-index: 0;
   display: flex;
   align-items: flex-end;
-  height: clamp(600px, 94svh, 940px);
-  overflow: hidden;
+  height: var(--hero-h);
+}
+
+.hero + .sec {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-glow {
@@ -282,26 +291,38 @@ button {
 }
 
 .hero-canvas {
+  /* Comprimento do degradê: a metade de baixo do hero mais a extensão. */
+  --fade: calc(var(--hero-h) * 0.45 + var(--sky-ext));
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + var(--sky-ext));
   display: block;
+  pointer-events: none;
   opacity: 0;
   transition: opacity 1.2s ease;
+  /* Curva suave (perto de um smoothstep), para não se ver onde o degradê começa. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--fade)),
+    rgba(0, 0, 0, 0.82) calc(100% - var(--fade) * 0.75),
+    rgba(0, 0, 0, 0.5) calc(100% - var(--fade) * 0.5),
+    rgba(0, 0, 0, 0.18) calc(100% - var(--fade) * 0.25),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--fade)),
+    rgba(0, 0, 0, 0.82) calc(100% - var(--fade) * 0.75),
+    rgba(0, 0, 0, 0.5) calc(100% - var(--fade) * 0.5),
+    rgba(0, 0, 0, 0.18) calc(100% - var(--fade) * 0.25),
+    transparent 100%
+  );
 }
 
 .hero-canvas[data-ready="true"] {
   opacity: 1;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 45%;
-  background: linear-gradient(transparent, var(--bg));
-  pointer-events: none;
 }
 
 .hero-in {
@@ -598,30 +619,6 @@ button {
   color: var(--cool);
 }
 
-.notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.note {
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--surface), transparent);
-}
-
-.note h3 {
-  margin: 0 0 10px;
-  font: 500 13px var(--mono);
-}
-
-.note p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-}
-
 /* ---------- projetos ---------- */
 
 .filters {
@@ -772,6 +769,42 @@ button {
   margin: 0;
   color: #bac1cc;
   font-size: 15px;
+}
+
+.card:has(.card-link) {
+  cursor: pointer;
+}
+
+.card-link {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card:hover .card-link {
+  color: var(--accent);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card:has(.card-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Controles de dentro do card ficam acima do link que o cobre. */
+.more,
+.card-links a {
+  position: relative;
+  z-index: 2;
 }
 
 .more {
@@ -1185,8 +1218,7 @@ button {
     position: static;
   }
 
-  .grid,
-  .notes {
+  .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1241,6 +1273,10 @@ button {
 
   .hero-in {
     padding-bottom: 40px;
+  }
+
+  .hero {
+    --sky-ext: 72px;
   }
 
   .contact {

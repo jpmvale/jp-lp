@@ -55,7 +55,8 @@ export class Trail {
   private readonly positions: Float32Array;
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.ShaderMaterial;
-  private readonly width: number;
+  /** Largura cheia da fita; pode mudar a cada uso (os meteoros de fundo variam). */
+  width: number;
   private readonly taper: number;
   private readonly flare: number;
   private readonly tangent = new THREE.Vector3();
@@ -118,6 +119,14 @@ export class Trail {
 
   get opacity() {
     return this.material.uniforms.uOpacity.value;
+  }
+
+  /** Troca as três cores do degradê (cabeça, meio e ponta). */
+  setColors(head: THREE.Color, mid: THREE.Color, tail: THREE.Color) {
+    const u = this.material.uniforms;
+    u.uHead.value.copy(head);
+    u.uMid.value.copy(mid);
+    u.uTail.value.copy(tail);
   }
 
   /** Recolhe a fita inteira num ponto (ao nascer um meteoro, por exemplo). */
