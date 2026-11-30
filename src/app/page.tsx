@@ -1,25 +1,27 @@
-import SheetIndex from "@/components/SheetIndex";
-import TitleSheet from "@/components/TitleSheet";
-import AgentDiagram from "@/components/AgentDiagram";
-import Applications from "@/components/Applications";
-import Characteristics from "@/components/Characteristics";
-import RevisionHistory from "@/components/RevisionHistory";
-import Ordering from "@/components/Ordering";
-import SheetFooter from "@/components/SheetFooter";
+import SiteNav from "@/components/SiteNav";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Agents from "@/components/Agents";
+import Projects from "@/components/Projects";
+import Stack from "@/components/Stack";
+import Career from "@/components/Career";
+import Contact from "@/components/Contact";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
   return (
     <>
-      <SheetIndex />
-      <main>
-        <TitleSheet />
-        <AgentDiagram />
-        <Applications />
-        <Characteristics />
-        <RevisionHistory />
-        <Ordering />
+      <SiteNav />
+      <main id="conteudo">
+        <Hero />
+        <About />
+        <Agents />
+        <Projects />
+        <Stack />
+        <Career />
+        <Contact />
       </main>
-      <SheetFooter />
+      <SiteFooter />
     </>
   );
 }

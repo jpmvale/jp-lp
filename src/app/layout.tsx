@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Archivo, Chivo_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
@@ -10,37 +10,24 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const chivoMono = Chivo_Mono({
+const martianMono = Martian_Mono({
   subsets: ["latin"],
-  variable: "--font-chivo-mono",
+  variable: "--font-martian-mono",
   display: "swap",
 });
 
-const DIRECTION_CONTRACT = `<!--
-impeccable direction contract · seed e07f7b84
-THESIS: A recruiter is evaluating a component for their system, so this page is that
-component's data sheet. It refuses the dark-neon developer portfolio and its cream-serif opposite.
-OWN-WORLD: Two plates of one drawing. Whiteprint (#e7e6e0 stock, #23368f diazo line, #a33a26
-stamp); cyanotype under prefers-color-scheme dark (#0e2b4a ground, paper-white line, amber stamp).
-Hairline rules, corner ticks, Archivo with width axis, Chivo Mono for data. No cards, no glow.
-STORY: A senior engineer with nine years of range, agents in production, reachable in one click.
-FIRST VIEWPORT: Ruled title block (part no., rev, sheet 1/6), name at display scale, general
-description beside a features column, portrait as FIG. 1 PACKAGE, contact stamped in the block.
-FORM: Component datasheet, candidate 5 of the grounded list, assigned by seed e07f7b84.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
--->`;
-
-export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e7e6e0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e2b4a" },
-  ],
+export const viewport: Viewport = {
+  themeColor: "#0a0c10",
+  colorScheme: "dark",
+  viewportFit: "cover",
 };
+
+const description =
+  "Engenheiro e arquiteto de software: sistemas distribuídos, arquitetura orientada a eventos, agentes de IA em produção e dez produtos próprios no ar.";
 
 export const metadata: Metadata = {
   title: "João Pedro Vale — Engenheiro de Software",
-  description:
-    "Folha de dados de João Pedro Vale: engenheiro e arquiteto de software com experiência em sistemas distribuídos, arquitetura orientada a eventos e engenharia de agentes de IA.",
+  description,
   keywords: [
     "engenheiro de software",
     "arquiteto de software",
@@ -61,16 +48,14 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   openGraph: {
     title: "João Pedro Vale — Engenheiro de Software",
-    description:
-      "Folha de dados de um engenheiro de software: sistemas distribuídos, arquitetura orientada a eventos e agentes de IA em produção.",
+    description,
     type: "website",
     locale: "pt_BR",
   },
   twitter: {
     card: "summary_large_image",
     title: "João Pedro Vale — Engenheiro de Software",
-    description:
-      "Folha de dados de um engenheiro de software: sistemas distribuídos, arquitetura orientada a eventos e agentes de IA em produção.",
+    description,
   },
 };
 
@@ -81,8 +66,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`${archivo.variable} ${chivoMono.variable} antialiased`}>
-        <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
+      <body className={`${archivo.variable} ${martianMono.variable}`}>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

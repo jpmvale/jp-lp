@@ -4,27 +4,11 @@
  * Every entry is confirmed product truth (see PRODUCT.md).
  */
 
-/**
- * `revision` and `lastRevision` are ONE fact in two fields: the sheet's own
- * revision and the month it was cut. Never move one without the other — a
- * revision number with a stale date is the drawing-office error the whole title
- * block exists to prevent.
- *
- * The revision counts editions of THIS DOCUMENT, not jobs. It used to shadow the
- * newest role (both read 07) and the two drifted apart the moment the sheet was
- * revised without the career changing — which is exactly what happened in
- * 08/2026. Roles keep their own `rev` (01–09) for the history rows; that
- * sequence is unrelated to this one and they are meant to disagree.
- *
- * Bumping: next edit of substance is 10, and `lastRevision` moves to its month.
- */
-export const PART = {
-  designation: "JPMV-01",
-  revision: "09",
-  lastRevision: "2026-11",
-  sheets: 6,
+/** Facts about the person that more than one section states. */
+export const PROFILE = {
   location: "São Luís, MA — BR",
   since: 2017,
+  timezone: "UTC−3",
 } as const;
 
 export type RoleId =
@@ -185,9 +169,14 @@ export type ProjectId =
   | "piano"
   | "gas";
 
+export type ProjectCategory = "product" | "game";
+
 export interface Project {
   id: ProjectId;
-  code: string;
+  /** Drives the filter on the projects section. */
+  category: ProjectCategory;
+  /** Main colour of the product's own logo; tints the card's cover. */
+  color: string;
   name: string;
   /** The product's own favicon, copied from its repository. */
   logo: string;
@@ -199,14 +188,14 @@ export interface Project {
 }
 
 /**
- * Ordered by importance, as ranked by the owner (2026-11-02): the first page of
- * the section shows the top five, the rest are paginated. `code` follows the
- * same order, so APP-01 is always the headline product.
+ * Ordered by importance, as ranked by the owner (2026-11-02): the grid shows them
+ * in this order, so the first card is always the headline product.
  */
 export const PROJECTS: Project[] = [
   {
     id: "coda",
-    code: "APP-01",
+    category: "product",
+    color: "#C96F4A",
     name: "coda",
     logo: "/logos/coda.svg",
     stack: ["TypeScript", "NestJS", "Next.js", "Worker", "Docker", "Grafana Alloy", "MusicBrainz"],
@@ -215,7 +204,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "veiculos",
-    code: "APP-02",
+    category: "product",
+    color: "#C2410C",
     name: "veiculos",
     logo: "/logos/veiculos.svg",
     stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "Redis", "PostgreSQL", "Drizzle"],
@@ -224,7 +214,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "imoveis",
-    code: "APP-03",
+    category: "product",
+    color: "#059669",
     name: "imoveis",
     logo: "/logos/imoveis.svg",
     stack: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Drizzle", "Tailwind"],
@@ -233,7 +224,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "expenseAnalyzer",
-    code: "APP-04",
+    category: "product",
+    color: "#34D399",
     name: "expense-analyzer",
     logo: "/logos/expense-analyzer.svg",
     stack: ["TypeScript", "NestJS", "MongoDB", "React", "Docker"],
@@ -242,7 +234,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "kindred",
-    code: "APP-05",
+    category: "product",
+    color: "#6366F1",
     name: "kindred",
     logo: "/logos/kindred.svg",
     stack: ["TypeScript", "NestJS", "Prisma", "PostgreSQL", "React", "Vite"],
@@ -251,7 +244,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "fdp",
-    code: "APP-06",
+    category: "game",
+    color: "#E0A33A",
     name: "fdp",
     logo: "/logos/fdp.svg",
     stack: ["TypeScript", "Node.js", "WebSocket", "React", "Vite", "Redis", "PostgreSQL"],
@@ -260,7 +254,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "domino",
-    code: "APP-07",
+    category: "game",
+    color: "#9184D9",
     name: "domino",
     logo: "/logos/domino.svg",
     stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Redis"],
@@ -269,7 +264,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "omiBomba",
-    code: "APP-08",
+    category: "game",
+    color: "#E2574C",
     name: "omi-bomba",
     logo: "/logos/omi-bomba.svg",
     stack: ["TypeScript", "Node.js", "WebSocket", "React", "Vite", "Redis"],
@@ -278,7 +274,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "piano",
-    code: "APP-09",
+    category: "game",
+    color: "#5BB7E5",
     name: "piano",
     logo: "/logos/piano.svg",
     stack: ["TypeScript", "Vite", "Canvas 2D", "Web MIDI", "Python", "Transkun"],
@@ -287,7 +284,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "gas",
-    code: "APP-10",
+    category: "product",
+    color: "#4F86F0",
     name: "gas-individualizado",
     logo: "/logos/gas.svg",
     stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "PostgreSQL", "Drizzle"],
@@ -297,7 +295,6 @@ export const PROJECTS: Project[] = [
 ];
 
 /** Products per page in the section; the first page is the owner's top five. */
-export const PROJECTS_PER_PAGE = 5;
 
 export type CharacteristicId =
   | "backend"
@@ -387,20 +384,7 @@ export const CHANNELS: { id: ChannelId; code: string; value: string; href: strin
   },
 ];
 
-/**
- * The sheet's section index. There are no sub-sections, so the numbers are
- * plain integers; both the index rail and every heading read from here.
- */
-export const SECTIONS = [
-  { n: "1", id: "descricao" },
-  { n: "2", id: "agentes" },
-  { n: "3", id: "aplicacoes" },
-  { n: "4", id: "caracteristicas" },
-  { n: "5", id: "historico" },
-  { n: "6", id: "contato" },
-] as const;
+/** Page sections, in reading order. The nav numbers them from this list. */
+export const SECTIONS = ["sobre", "agentes", "projetos", "stack", "trajetoria", "contato"] as const;
 
-export type SectionId = (typeof SECTIONS)[number]["id"];
-
-export const sectionNumber = (id: SectionId) =>
-  SECTIONS.find((section) => section.id === id)?.n ?? "";
+export type SectionId = (typeof SECTIONS)[number];
