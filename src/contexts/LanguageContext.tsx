@@ -35,7 +35,7 @@ export interface Dict {
   };
   hero: {
     kicker: string;
-    facts: { roles: string; products: string; remote: string };
+    experience: string;
     contact: string;
     downloadCv: string;
     seeProjects: string;
@@ -43,8 +43,6 @@ export interface Dict {
   s1: {
     body: string[];
     features: string[];
-    photoAlt: string;
-    photoNote: string;
   };
   s2: {
     headline: string;
@@ -74,6 +72,7 @@ export interface Dict {
     live: string;
     source: string;
     privateSource: string;
+    pager: { label: string; prev: string; next: string; page: string; of: string };
     projects: Record<ProjectId, { summary: string; note: string }>;
   };
   s3: {
@@ -122,15 +121,15 @@ const pt: Dict = {
   },
   hero: {
     kicker: "Engenheiro e arquiteto de software",
-    facts: { roles: "posições desde 2017", products: "produtos no ar", remote: "remoto" },
+    experience: "anos de experiência",
     contact: "Falar comigo",
     downloadCv: "Baixar CV",
     seeProjects: "Ver projetos",
   },
   s1: {
     body: [
-      "Construo software profissionalmente desde 2017. Comecei montando cenários de realidade virtual no Maranhão e hoje trabalho numa plataforma SaaS multi-tenant de e-commerce: infraestrutura isolada provisionada automaticamente para cada loja, microsserviços em Go e TypeScript sobre AWS e a disciplina chata de manter tudo isso de pé, do ambiente de desenvolvimento até a produção.",
-      "Passei por software house, produto de dados públicos, mineradora, logística e e-commerce. Isso me deu repertório em diferentes camadas da stack — o back end é minha especialidade, o front end é terreno familiar, e a arquitetura vem antes de escrever qualquer um dos dois.",
+      "Construo software profissionalmente desde 2017. Hoje sou engenheiro de software sênior na Trafilea, um grupo internacional de e-commerce com marcas nos Estados Unidos. Lá trabalho numa plataforma SaaS multi-tenant: infraestrutura isolada provisionada automaticamente para cada loja, microsserviços em Go e TypeScript sobre AWS e a disciplina de manter tudo isso de pé, do ambiente de desenvolvimento até a produção.",
+      "Comecei com realidade virtual e jogos e, desde então, passei por software house, produto de dados públicos, mineradora, logística e e-commerce. Meu foco é back end e arquitetura: desenho sistemas distribuídos e orientados a eventos, e assumo o front end quando o produto pede.",
     ],
     features: [
       "Arquitetura orientada a eventos em escala de dezenas de milhões de eventos por mês",
@@ -140,8 +139,6 @@ const pt: Dict = {
       "Nove posições em oito organizações desde 2017",
       "Português nativo, inglês avançado, espanhol intermediário",
     ],
-    photoAlt: "Retrato de João Pedro Vale",
-    photoNote: "São Luís, MA. Trabalho remoto desde 2021.",
   },
   s2: {
     headline: "O modelo é um componente, não o sistema.",
@@ -178,6 +175,7 @@ const pt: Dict = {
     live: "no ar",
     source: "código",
     privateSource: "código fechado",
+    pager: { label: "Páginas de projetos", prev: "Anterior", next: "Próxima", page: "Página", of: "de" },
     projects: {
       coda: {
         summary:
@@ -201,7 +199,7 @@ const pt: Dict = {
       },
       imoveis: {
         summary:
-          "Centralizador de imóveis à venda em São Luís: cadastro, tabela com busca e ordenação, e um mapa com cada imóvel plotado pela sua coordenada.",
+          "Centralizador de imóveis à venda: cadastro, tabela com busca e ordenação, e um mapa com cada imóvel plotado pela sua coordenada.",
         note: "API em NestJS e front em Next.js sobre Postgres com Drizzle, no mesmo formato de monorepo dos projetos irmãos. O cadastro é manual hoje e o modelo de dados já foi desenhado para receber um crawler depois.",
       },
       fdp: {
@@ -232,8 +230,8 @@ const pt: Dict = {
     },
   },
   s3: {
-    headline: "O que eu abro sem consultar documentação.",
-    lead: "Ferramentas que uso em produção, agrupadas por função. A lista é o que eu abriria hoje sem consultar documentação.",
+    headline: "Tecnologias",
+    lead: "O que uso em produção, agrupado por função.",
     rows: {
       backend: "Back end",
       frontend: "Front end",
@@ -337,15 +335,15 @@ const en: Dict = {
   },
   hero: {
     kicker: "Software engineer and architect",
-    facts: { roles: "positions since 2017", products: "products live", remote: "remote" },
+    experience: "years of experience",
     contact: "Get in touch",
     downloadCv: "Download CV",
     seeProjects: "See projects",
   },
   s1: {
     body: [
-      "I have been building software professionally since 2017. I started assembling virtual reality scenes in Maranhão and today I work on a multi-tenant e-commerce SaaS platform: isolated infrastructure provisioned automatically for every store, Go and TypeScript microservices on AWS, and the unglamorous discipline of keeping all of it standing, from the development environment to production.",
-      "I have worked in a software house, a public-data product, a mining company, logistics and e-commerce. That gave me range across the stack — the back end is my specialism, the front end is familiar ground, and the architecture comes before writing either.",
+      "I have been building software professionally since 2017. Today I am a senior software engineer at Trafilea, an international e-commerce group with brands in the United States. There I work on a multi-tenant SaaS platform: isolated infrastructure provisioned automatically for every store, Go and TypeScript microservices on AWS, and the discipline of keeping all of it standing, from the development environment to production.",
+      "I started out in virtual reality and games, and since then I have worked in a software house, a public-data product, a mining company, logistics and e-commerce. My focus is back end and architecture: I design distributed, event-driven systems, and I take on the front end when the product calls for it.",
     ],
     features: [
       "Event-driven architecture at a scale of tens of millions of events a month",
@@ -355,8 +353,6 @@ const en: Dict = {
       "Nine positions across eight organisations since 2017",
       "Native Portuguese, advanced English, intermediate Spanish",
     ],
-    photoAlt: "Portrait of João Pedro Vale",
-    photoNote: "São Luís, Brazil. Working remotely since 2021.",
   },
   s2: {
     headline: "The model is a component, not the system.",
@@ -393,6 +389,7 @@ const en: Dict = {
     live: "live",
     source: "source",
     privateSource: "closed source",
+    pager: { label: "Project pages", prev: "Previous", next: "Next", page: "Page", of: "of" },
     projects: {
       coda: {
         summary:
@@ -416,7 +413,7 @@ const en: Dict = {
       },
       imoveis: {
         summary:
-          "A hub for properties for sale in São Luís: listings, a table with search and sorting, and a map with every property plotted at its coordinates.",
+          "A hub for properties for sale: listings, a table with search and sorting, and a map with every property plotted at its coordinates.",
         note: "NestJS API and Next.js front end over Postgres with Drizzle, in the same monorepo shape as its sibling projects. Listings are entered by hand today, and the data model was designed to take a crawler later.",
       },
       fdp: {
@@ -447,8 +444,8 @@ const en: Dict = {
     },
   },
   s3: {
-    headline: "What I open without checking the docs.",
-    lead: "Tools I use in production, grouped by function. This is what I would open today without checking the documentation.",
+    headline: "Technologies",
+    lead: "What I use in production, grouped by function.",
     rows: {
       backend: "Back end",
       frontend: "Front end",
@@ -552,15 +549,15 @@ const es: Dict = {
   },
   hero: {
     kicker: "Ingeniero y arquitecto de software",
-    facts: { roles: "posiciones desde 2017", products: "productos en línea", remote: "remoto" },
+    experience: "años de experiencia",
     contact: "Hablemos",
     downloadCv: "Descargar CV",
     seeProjects: "Ver proyectos",
   },
   s1: {
     body: [
-      "Construyo software profesionalmente desde 2017. Empecé montando escenarios de realidad virtual en Maranhão y hoy trabajo en una plataforma SaaS multi-tenant de e-commerce: infraestructura aislada aprovisionada automáticamente para cada tienda, microservicios en Go y TypeScript sobre AWS y la disciplina poco glamorosa de mantener todo eso en pie, del entorno de desarrollo hasta producción.",
-      "Pasé por una software house, un producto de datos públicos, una minera, logística y e-commerce. Eso me dio recorrido en distintas capas del stack — el back end es mi especialidad, el front end es terreno conocido, y la arquitectura viene antes de escribir cualquiera de los dos.",
+      "Construyo software profesionalmente desde 2017. Hoy soy ingeniero de software senior en Trafilea, un grupo internacional de e-commerce con marcas en Estados Unidos. Allí trabajo en una plataforma SaaS multi-tenant: infraestructura aislada aprovisionada automáticamente para cada tienda, microservicios en Go y TypeScript sobre AWS y la disciplina de mantener todo eso en pie, del entorno de desarrollo hasta producción.",
+      "Empecé con realidad virtual y juegos y, desde entonces, pasé por una software house, un producto de datos públicos, una minera, logística y e-commerce. Mi foco es el back end y la arquitectura: diseño sistemas distribuidos y orientados a eventos, y asumo el front end cuando el producto lo pide.",
     ],
     features: [
       "Arquitectura orientada a eventos a escala de decenas de millones de eventos al mes",
@@ -570,8 +567,6 @@ const es: Dict = {
       "Nueve posiciones en ocho organizaciones desde 2017",
       "Portugués nativo, inglés avanzado, español intermedio",
     ],
-    photoAlt: "Retrato de João Pedro Vale",
-    photoNote: "São Luís, Brasil. Trabajo remoto desde 2021.",
   },
   s2: {
     headline: "El modelo es un componente, no el sistema.",
@@ -608,6 +603,7 @@ const es: Dict = {
     live: "en línea",
     source: "código",
     privateSource: "código cerrado",
+    pager: { label: "Páginas de proyectos", prev: "Anterior", next: "Siguiente", page: "Página", of: "de" },
     projects: {
       coda: {
         summary:
@@ -631,7 +627,7 @@ const es: Dict = {
       },
       imoveis: {
         summary:
-          "Centralizador de inmuebles en venta en São Luís: registro, tabla con búsqueda y orden, y un mapa con cada inmueble ubicado por su coordenada.",
+          "Centralizador de inmuebles en venta: registro, tabla con búsqueda y orden, y un mapa con cada inmueble ubicado por su coordenada.",
         note: "API en NestJS y front en Next.js sobre Postgres con Drizzle, con el mismo formato de monorepo que sus proyectos hermanos. El registro hoy es manual y el modelo de datos ya está pensado para recibir un crawler más adelante.",
       },
       fdp: {
@@ -662,8 +658,8 @@ const es: Dict = {
     },
   },
   s3: {
-    headline: "Lo que abro sin consultar la documentación.",
-    lead: "Herramientas que uso en producción, agrupadas por función. Es lo que abriría hoy sin consultar la documentación.",
+    headline: "Tecnologías",
+    lead: "Lo que uso en producción, agrupado por función.",
     rows: {
       backend: "Back end",
       frontend: "Front end",
