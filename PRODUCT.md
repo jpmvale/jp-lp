@@ -28,18 +28,18 @@ Visitors read the page on desktop and mobile, often between other tabs, sometime
 
 ## Capabilities and Constraints
 
-- Next.js 15 (App Router) + React 19 + Tailwind CSS v4 + shadcn/ui, framer-motion, lucide-react. Deployed on Vercel.
+- Next.js 15 (App Router) + React 19 + Tailwind CSS v4, with three.js (loaded on demand) for the hero scene. Deployed on Vercel.
 - Trilingual: Portuguese (default), English, Spanish, via a custom `LanguageContext` with a flat key/value dictionary. All three languages must be kept.
 - Static site: no backend, no database, no contact form submission endpoint. Contact happens through mailto/tel/external links.
 - The owner asked for an aggressive content cut: fewer sections, condensed timeline, no soft-skills section, no percentage skill bars.
-- The page carries a projects section (§3, "Typical applications") covering the owner's **own products only**. Client work is deliberately excluded from it.
+- The page carries a projects section ("Projetos") covering the owner's **own products only**. Client work is deliberately excluded from it.
 - **Client naming is not permitted.** Where client work is ever described, it is described by sector ("a management system for an allergy clinic"), never by the client's name. Confirmed by the owner on 2026-08-07.
 
 ## Brand Commitments
 
 - Name: João Pedro Vale.
 - Existing owner-supplied assets: `public/profile.jpg`, `public/profile_2.jpg`, `public/favicon.svg`.
-- Binding visual constraint stated by the owner for this redesign: the current look is too bright, too colorful, and feels like information dumped on the screen. Restraint and clarity are requirements, not preferences.
+- Visual direction chosen by the owner on 2026-11-30: "Órbita", a dark page opened by an animated 3D scene, in the spirit of tamalsen.dev (see DESIGN.md). It replaced the datasheet design. Every piece of content stays; only the layout changed.
 
 ## Evidence on Hand
 
@@ -80,7 +80,7 @@ All three run on the owner's own infrastructure under `imp-software.cloud` (see 
 - Email jpmvale@gmail.com · Phone/WhatsApp +55 (98) 99245-1236 · São Luís, MA, available for remote.
 - GitHub github.com/jpmvale · LinkedIn linkedin.com/in/joao-pedro-vale · Twitter twitter.com/jpmvale.
 
-**Absences future work must not fabricate:** no testimonials, no client logos, no case studies, no published open-source showcase, no CV file currently in `public/`, no percentage-based skill proficiencies that mean anything (the existing 79–96% numbers are invented and should not be carried forward).
+**Absences future work must not fabricate:** no testimonials, no client logos, no case studies, no published open-source showcase, no percentage-based skill proficiencies that mean anything (the existing 79–96% numbers are invented and should not be carried forward).
 
 ## Product Principles
 

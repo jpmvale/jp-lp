@@ -1,7 +1,14 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import type { CharacteristicId, ChannelId, ProjectId, RoleId } from "@/lib/record";
+import type {
+  CharacteristicId,
+  ChannelId,
+  ProjectCategory,
+  ProjectId,
+  RoleId,
+  SectionId,
+} from "@/lib/record";
 
 export type Language = "pt" | "en" | "es";
 
@@ -16,37 +23,33 @@ interface RoleCopy {
   summary: string;
 }
 
+/** Every string the page prints. Facts that do not translate live in record.ts. */
 export interface Dict {
   nav: {
     label: string;
     skip: string;
     languageLabel: string;
-    sections: Record<string, string>;
+    menu: string;
+    close: string;
+    sections: Record<SectionId, string>;
   };
-  titleBlock: {
-    designation: string;
-    revision: string;
-    sheet: string;
-    sheetValue: string;
-    location: string;
-    lastRevision: string;
-    lastRevisionValue: string;
-    role: string;
+  hero: {
+    kicker: string;
+    facts: { roles: string; products: string; remote: string };
     contact: string;
     downloadCv: string;
-    figCaption: string;
-    figNote: string;
+    seeProjects: string;
   };
   s1: {
-    title: string;
     body: string[];
-    featuresTitle: string;
     features: string[];
+    photoAlt: string;
+    photoNote: string;
   };
   s2: {
-    title: string;
+    headline: string;
     lead: string[];
-    diagramCaption: string;
+    diagramLabel: string;
     blocks: {
       input: string;
       orchestrator: string;
@@ -58,49 +61,44 @@ export interface Dict {
       observability: string;
       output: string;
     };
-    notesTitle: string;
+    /** In the order tools, evals, observability, guardrails; each is titled by its block. */
     notes: string[];
   };
   sProjects: {
-    title: string;
+    headline: string;
     lead: string;
-    status: string;
-    stackLabel: string;
-    sourceLabel: string;
-    liveLabel: string;
+    filterLabel: string;
+    filters: { all: string; product: string; game: string };
+    category: Record<ProjectCategory, string>;
+    howItWorks: string;
+    live: string;
+    source: string;
     privateSource: string;
-    pager: { label: string; prev: string; next: string; page: string; of: string };
     projects: Record<ProjectId, { summary: string; note: string }>;
   };
   s3: {
-    title: string;
+    headline: string;
     lead: string;
-    columns: { parameter: string; symbol: string; values: string };
     rows: Record<CharacteristicId, string>;
     languagesRow: string;
     languagesValue: string[];
   };
   s4: {
-    title: string;
+    headline: string;
     lead: string;
-    columns: { rev: string; period: string; company: string; role: string };
     present: string;
-    expand: string;
-    collapse: string;
-    techLabel: string;
     roles: Record<RoleId, RoleCopy>;
   };
   s5: {
-    title: string;
+    headline: string;
     lead: string;
-    columns: { code: string; channel: string; address: string };
     channels: Record<ChannelId, string>;
-    availability: string;
     availabilityNote: string;
-    cvPending: string;
+    copy: string;
+    copied: string;
+    copyFallback: string;
   };
   footer: {
-    end: string;
     madeBy: string;
     top: string;
   };
@@ -108,39 +106,32 @@ export interface Dict {
 
 const pt: Dict = {
   nav: {
-    label: "Índice do documento",
+    label: "Navegação principal",
     skip: "Ir para o conteúdo",
-    languageLabel: "Idioma do documento",
+    languageLabel: "Idioma",
+    menu: "menu",
+    close: "fechar",
     sections: {
-      descricao: "Descrição",
-      agentes: "Agentes",
-      aplicacoes: "Projetos",
-      caracteristicas: "Características",
-      historico: "Histórico",
-      contato: "Contato",
+      sobre: "sobre",
+      agentes: "agentes",
+      projetos: "projetos",
+      stack: "stack",
+      trajetoria: "trajetória",
+      contato: "contato",
     },
   },
-  titleBlock: {
-    designation: "Designação",
-    revision: "Revisão",
-    sheet: "Folha",
-    sheetValue: "1 de 6",
-    location: "Local",
-    lastRevision: "Últ. revisão",
-    lastRevisionValue: "Nov 2026",
-    role: "Engenheiro e arquiteto de software",
+  hero: {
+    kicker: "Engenheiro e arquiteto de software",
+    facts: { roles: "posições desde 2017", products: "produtos no ar", remote: "remoto" },
     contact: "Falar comigo",
     downloadCv: "Baixar CV",
-    figCaption: "Fig. 1 — Encapsulamento",
-    figNote: "São Luís, MA. Trabalho remoto desde 2021.",
+    seeProjects: "Ver projetos",
   },
   s1: {
-    title: "Descrição geral",
     body: [
       "Construo software profissionalmente desde 2017. Comecei montando cenários de realidade virtual no Maranhão e hoje trabalho numa plataforma SaaS multi-tenant de e-commerce: infraestrutura isolada provisionada automaticamente para cada loja, microsserviços em Go e TypeScript sobre AWS e a disciplina chata de manter tudo isso de pé, do ambiente de desenvolvimento até a produção.",
       "Passei por software house, produto de dados públicos, mineradora, logística e e-commerce. Isso me deu repertório em diferentes camadas da stack — o back end é minha especialidade, o front end é terreno familiar, e a arquitetura vem antes de escrever qualquer um dos dois.",
     ],
-    featuresTitle: "Características",
     features: [
       "Arquitetura orientada a eventos em escala de dezenas de milhões de eventos por mês",
       "Agentes de IA em produção: MCP, tool calling e orquestração",
@@ -149,14 +140,16 @@ const pt: Dict = {
       "Nove posições em oito organizações desde 2017",
       "Português nativo, inglês avançado, espanhol intermediário",
     ],
+    photoAlt: "Retrato de João Pedro Vale",
+    photoNote: "São Luís, MA. Trabalho remoto desde 2021.",
   },
   s2: {
-    title: "Diagrama funcional — engenharia de agentes",
+    headline: "O modelo é um componente, não o sistema.",
     lead: [
       "Uma parte crescente do meu trabalho é engenharia de agentes: sistemas em que o modelo decide o próximo passo e a engenharia garante que ele possa errar sem derrubar nada. Construo e opero agentes em produção no trabalho, e também em projetos próprios e de clientes.",
       "O diagrama abaixo é como eu monto. O modelo é um componente, não o sistema. O que sustenta um agente é a camada de ferramentas, o loop de avaliação e a observabilidade — a mesma disciplina que se usa para manter uma integração crítica de pé.",
     ],
-    diagramCaption: "Fig. 2 — Topologia típica de um agente em produção",
+    diagramLabel: "Fluxo de um agente em produção",
     blocks: {
       input: "Intenção",
       orchestrator: "Orquestrador",
@@ -168,7 +161,6 @@ const pt: Dict = {
       observability: "Observabilidade",
       output: "Resultado",
     },
-    notesTitle: "Notas de aplicação",
     notes: [
       "A camada de ferramentas é o contrato. Cada ferramenta tem escopo fechado, validação de entrada e um modo de falha previsível — o agente não decide o que pode fazer, a ferramenta decide.",
       "Sem avaliação, mudar um prompt é mudar sem teste. Cada alteração passa por casos registrados antes de ir para produção.",
@@ -177,20 +169,15 @@ const pt: Dict = {
     ],
   },
   sProjects: {
-    title: "Aplicações típicas",
+    headline: "Produtos no ar, do domínio ao deploy.",
     lead: "Produtos que projetei, construí e opero sozinho, do domínio ao deploy. Não são exercícios: rodam, têm usuário e continuam recebendo commit.",
-    status: "Em operação",
-    stackLabel: "Stack",
-    sourceLabel: "Código",
-    liveLabel: "No ar",
-    privateSource: "Fechado",
-    pager: {
-      label: "Páginas de projetos",
-      prev: "Anterior",
-      next: "Próxima",
-      page: "Página",
-      of: "de",
-    },
+    filterLabel: "Filtrar projetos",
+    filters: { all: "Todos", product: "Produtos", game: "Jogos" },
+    category: { product: "Produto", game: "Jogo" },
+    howItWorks: "como funciona",
+    live: "no ar",
+    source: "código",
+    privateSource: "código fechado",
     projects: {
       coda: {
         summary:
@@ -245,9 +232,8 @@ const pt: Dict = {
     },
   },
   s3: {
-    title: "Características técnicas",
+    headline: "O que eu abro sem consultar documentação.",
     lead: "Ferramentas que uso em produção, agrupadas por função. A lista é o que eu abriria hoje sem consultar documentação.",
-    columns: { parameter: "Parâmetro", symbol: "Símb.", values: "Valores" },
     rows: {
       backend: "Back end",
       frontend: "Front end",
@@ -261,13 +247,9 @@ const pt: Dict = {
     languagesValue: ["Português (nativo)", "Inglês (avançado)", "Espanhol (intermediário)"],
   },
   s4: {
-    title: "Histórico de revisões",
-    lead: "Nove posições desde 2017. Abra uma linha para ver o que ela envolveu.",
-    columns: { rev: "Rev.", period: "Período", company: "Organização", role: "Posição" },
+    headline: "De cenários em VR a 30 microsserviços de e-commerce.",
+    lead: "Nove posições desde 2017. Abra uma para ver o que ela envolveu.",
     present: "atual",
-    expand: "Abrir detalhes",
-    collapse: "Fechar detalhes",
-    techLabel: "Stack",
     roles: {
       trafilea: {
         title: "Engenheiro de Software Sênior",
@@ -317,9 +299,8 @@ const pt: Dict = {
     },
   },
   s5: {
-    title: "Informações de contato",
+    headline: "Vamos construir alguma coisa?",
     lead: "Disponível para posições remotas e para projetos. Respondo e-mail em até 24 horas.",
-    columns: { code: "Código", channel: "Canal", address: "Endereço" },
     channels: {
       email: "E-mail",
       whatsapp: "WhatsApp",
@@ -327,12 +308,12 @@ const pt: Dict = {
       github: "GitHub",
       cv: "Currículo",
     },
-    availability: "Disponibilidade",
     availabilityNote: "Remoto, fuso do Brasil (UTC−3). Aberto a realocação para projetos.",
-    cvPending: "PDF",
+    copy: "copiar",
+    copied: "copiado",
+    copyFallback: "selecionado",
   },
   footer: {
-    end: "Fim do documento",
     madeBy: "Escrito e construído por João Pedro Vale",
     top: "Voltar ao topo",
   },
@@ -340,39 +321,32 @@ const pt: Dict = {
 
 const en: Dict = {
   nav: {
-    label: "Document index",
+    label: "Main navigation",
     skip: "Skip to content",
-    languageLabel: "Document language",
+    languageLabel: "Language",
+    menu: "menu",
+    close: "close",
     sections: {
-      descricao: "Description",
-      agentes: "Agents",
-      aplicacoes: "Projects",
-      caracteristicas: "Characteristics",
-      historico: "History",
-      contato: "Contact",
+      sobre: "about",
+      agentes: "agents",
+      projetos: "projects",
+      stack: "stack",
+      trajetoria: "career",
+      contato: "contact",
     },
   },
-  titleBlock: {
-    designation: "Designation",
-    revision: "Revision",
-    sheet: "Sheet",
-    sheetValue: "1 of 6",
-    location: "Location",
-    lastRevision: "Last revision",
-    lastRevisionValue: "Nov 2026",
-    role: "Software engineer and architect",
+  hero: {
+    kicker: "Software engineer and architect",
+    facts: { roles: "positions since 2017", products: "products live", remote: "remote" },
     contact: "Get in touch",
     downloadCv: "Download CV",
-    figCaption: "Fig. 1 — Package",
-    figNote: "São Luís, Brazil. Working remotely since 2021.",
+    seeProjects: "See projects",
   },
   s1: {
-    title: "General description",
     body: [
       "I have been building software professionally since 2017. I started assembling virtual reality scenes in Maranhão and today I work on a multi-tenant e-commerce SaaS platform: isolated infrastructure provisioned automatically for every store, Go and TypeScript microservices on AWS, and the unglamorous discipline of keeping all of it standing, from the development environment to production.",
       "I have worked in a software house, a public-data product, a mining company, logistics and e-commerce. That gave me range across the stack — the back end is my specialism, the front end is familiar ground, and the architecture comes before writing either.",
     ],
-    featuresTitle: "Features",
     features: [
       "Event-driven architecture at a scale of tens of millions of events a month",
       "AI agents in production: MCP, tool calling and orchestration",
@@ -381,14 +355,16 @@ const en: Dict = {
       "Nine positions across eight organisations since 2017",
       "Native Portuguese, advanced English, intermediate Spanish",
     ],
+    photoAlt: "Portrait of João Pedro Vale",
+    photoNote: "São Luís, Brazil. Working remotely since 2021.",
   },
   s2: {
-    title: "Functional diagram — agent engineering",
+    headline: "The model is a component, not the system.",
     lead: [
       "A growing part of my work is agent engineering: systems where the model decides the next step and the engineering makes sure it can be wrong without taking anything down. I build and operate agents in production at work, and in my own and client projects.",
       "The diagram below is how I assemble them. The model is a component, not the system. What holds an agent up is the tool layer, the evaluation loop and observability — the same discipline you use to keep a critical integration alive.",
     ],
-    diagramCaption: "Fig. 2 — Typical topology of an agent in production",
+    diagramLabel: "Flow of an agent in production",
     blocks: {
       input: "Intent",
       orchestrator: "Orchestrator",
@@ -400,7 +376,6 @@ const en: Dict = {
       observability: "Observability",
       output: "Result",
     },
-    notesTitle: "Application notes",
     notes: [
       "The tool layer is the contract. Every tool has a closed scope, input validation and a predictable failure mode — the agent does not decide what it may do, the tool does.",
       "Without evaluation, changing a prompt is changing without a test. Every change runs against recorded cases before it ships.",
@@ -409,20 +384,15 @@ const en: Dict = {
     ],
   },
   sProjects: {
-    title: "Typical applications",
+    headline: "Products live, from domain model to deploy.",
     lead: "Products I designed, built and run on my own, from the domain model to the deploy. Not exercises: they run, they have users, and they still get commits.",
-    status: "In operation",
-    stackLabel: "Stack",
-    sourceLabel: "Source",
-    liveLabel: "Live",
-    privateSource: "Closed",
-    pager: {
-      label: "Project pages",
-      prev: "Previous",
-      next: "Next",
-      page: "Page",
-      of: "of",
-    },
+    filterLabel: "Filter projects",
+    filters: { all: "All", product: "Products", game: "Games" },
+    category: { product: "Product", game: "Game" },
+    howItWorks: "how it works",
+    live: "live",
+    source: "source",
+    privateSource: "closed source",
     projects: {
       coda: {
         summary:
@@ -477,9 +447,8 @@ const en: Dict = {
     },
   },
   s3: {
-    title: "Technical characteristics",
+    headline: "What I open without checking the docs.",
     lead: "Tools I use in production, grouped by function. This is what I would open today without checking the documentation.",
-    columns: { parameter: "Parameter", symbol: "Sym.", values: "Values" },
     rows: {
       backend: "Back end",
       frontend: "Front end",
@@ -493,13 +462,9 @@ const en: Dict = {
     languagesValue: ["Portuguese (native)", "English (advanced)", "Spanish (intermediate)"],
   },
   s4: {
-    title: "Revision history",
-    lead: "Nine positions since 2017. Open a row to see what it involved.",
-    columns: { rev: "Rev.", period: "Period", company: "Organisation", role: "Position" },
+    headline: "From VR scenes to 30 e-commerce microservices.",
+    lead: "Nine positions since 2017. Open one to see what it involved.",
     present: "present",
-    expand: "Open details",
-    collapse: "Close details",
-    techLabel: "Stack",
     roles: {
       trafilea: {
         title: "Senior Software Engineer",
@@ -549,9 +514,8 @@ const en: Dict = {
     },
   },
   s5: {
-    title: "Ordering information",
+    headline: "Shall we build something?",
     lead: "Available for remote positions and for project work. I answer email within 24 hours.",
-    columns: { code: "Code", channel: "Channel", address: "Address" },
     channels: {
       email: "Email",
       whatsapp: "WhatsApp",
@@ -559,12 +523,12 @@ const en: Dict = {
       github: "GitHub",
       cv: "Résumé",
     },
-    availability: "Availability",
     availabilityNote: "Remote, Brazil time (UTC−3). Open to relocation for the right project.",
-    cvPending: "PDF",
+    copy: "copy",
+    copied: "copied",
+    copyFallback: "selected",
   },
   footer: {
-    end: "End of document",
     madeBy: "Written and built by João Pedro Vale",
     top: "Back to top",
   },
@@ -572,39 +536,32 @@ const en: Dict = {
 
 const es: Dict = {
   nav: {
-    label: "Índice del documento",
+    label: "Navegación principal",
     skip: "Ir al contenido",
-    languageLabel: "Idioma del documento",
+    languageLabel: "Idioma",
+    menu: "menú",
+    close: "cerrar",
     sections: {
-      descricao: "Descripción",
-      agentes: "Agentes",
-      aplicacoes: "Proyectos",
-      caracteristicas: "Características",
-      historico: "Historial",
-      contato: "Contacto",
+      sobre: "sobre mí",
+      agentes: "agentes",
+      projetos: "proyectos",
+      stack: "stack",
+      trajetoria: "trayectoria",
+      contato: "contacto",
     },
   },
-  titleBlock: {
-    designation: "Designación",
-    revision: "Revisión",
-    sheet: "Hoja",
-    sheetValue: "1 de 6",
-    location: "Ubicación",
-    lastRevision: "Últ. revisión",
-    lastRevisionValue: "Nov 2026",
-    role: "Ingeniero y arquitecto de software",
+  hero: {
+    kicker: "Ingeniero y arquitecto de software",
+    facts: { roles: "posiciones desde 2017", products: "productos en línea", remote: "remoto" },
     contact: "Hablemos",
     downloadCv: "Descargar CV",
-    figCaption: "Fig. 1 — Encapsulado",
-    figNote: "São Luís, Brasil. Trabajo remoto desde 2021.",
+    seeProjects: "Ver proyectos",
   },
   s1: {
-    title: "Descripción general",
     body: [
       "Construyo software profesionalmente desde 2017. Empecé montando escenarios de realidad virtual en Maranhão y hoy trabajo en una plataforma SaaS multi-tenant de e-commerce: infraestructura aislada aprovisionada automáticamente para cada tienda, microservicios en Go y TypeScript sobre AWS y la disciplina poco glamorosa de mantener todo eso en pie, del entorno de desarrollo hasta producción.",
       "Pasé por una software house, un producto de datos públicos, una minera, logística y e-commerce. Eso me dio recorrido en distintas capas del stack — el back end es mi especialidad, el front end es terreno conocido, y la arquitectura viene antes de escribir cualquiera de los dos.",
     ],
-    featuresTitle: "Características",
     features: [
       "Arquitectura orientada a eventos a escala de decenas de millones de eventos al mes",
       "Agentes de IA en producción: MCP, tool calling y orquestación",
@@ -613,14 +570,16 @@ const es: Dict = {
       "Nueve posiciones en ocho organizaciones desde 2017",
       "Portugués nativo, inglés avanzado, español intermedio",
     ],
+    photoAlt: "Retrato de João Pedro Vale",
+    photoNote: "São Luís, Brasil. Trabajo remoto desde 2021.",
   },
   s2: {
-    title: "Diagrama funcional — ingeniería de agentes",
+    headline: "El modelo es un componente, no el sistema.",
     lead: [
       "Una parte creciente de mi trabajo es la ingeniería de agentes: sistemas en los que el modelo decide el próximo paso y la ingeniería garantiza que pueda equivocarse sin derribar nada. Construyo y opero agentes en producción en el trabajo, y también en proyectos propios y de clientes.",
       "El diagrama de abajo es cómo los armo. El modelo es un componente, no el sistema. Lo que sostiene a un agente es la capa de herramientas, el ciclo de evaluación y la observabilidad — la misma disciplina que se usa para mantener en pie una integración crítica.",
     ],
-    diagramCaption: "Fig. 2 — Topología típica de un agente en producción",
+    diagramLabel: "Flujo de un agente en producción",
     blocks: {
       input: "Intención",
       orchestrator: "Orquestador",
@@ -632,7 +591,6 @@ const es: Dict = {
       observability: "Observabilidad",
       output: "Resultado",
     },
-    notesTitle: "Notas de aplicación",
     notes: [
       "La capa de herramientas es el contrato. Cada herramienta tiene alcance cerrado, validación de entrada y un modo de falla previsible — el agente no decide qué puede hacer, lo decide la herramienta.",
       "Sin evaluación, cambiar un prompt es cambiar sin prueba. Cada modificación pasa por casos registrados antes de llegar a producción.",
@@ -641,20 +599,15 @@ const es: Dict = {
     ],
   },
   sProjects: {
-    title: "Aplicaciones típicas",
+    headline: "Productos en línea, del dominio al deploy.",
     lead: "Productos que diseñé, construí y opero solo, del dominio al deploy. No son ejercicios: funcionan, tienen usuarios y siguen recibiendo commits.",
-    status: "En operación",
-    stackLabel: "Stack",
-    sourceLabel: "Código",
-    liveLabel: "En línea",
-    privateSource: "Cerrado",
-    pager: {
-      label: "Páginas de proyectos",
-      prev: "Anterior",
-      next: "Siguiente",
-      page: "Página",
-      of: "de",
-    },
+    filterLabel: "Filtrar proyectos",
+    filters: { all: "Todos", product: "Productos", game: "Juegos" },
+    category: { product: "Producto", game: "Juego" },
+    howItWorks: "cómo funciona",
+    live: "en línea",
+    source: "código",
+    privateSource: "código cerrado",
     projects: {
       coda: {
         summary:
@@ -709,9 +662,8 @@ const es: Dict = {
     },
   },
   s3: {
-    title: "Características técnicas",
+    headline: "Lo que abro sin consultar la documentación.",
     lead: "Herramientas que uso en producción, agrupadas por función. Es lo que abriría hoy sin consultar la documentación.",
-    columns: { parameter: "Parámetro", symbol: "Símb.", values: "Valores" },
     rows: {
       backend: "Back end",
       frontend: "Front end",
@@ -725,13 +677,9 @@ const es: Dict = {
     languagesValue: ["Portugués (nativo)", "Inglés (avanzado)", "Español (intermedio)"],
   },
   s4: {
-    title: "Historial de revisiones",
-    lead: "Nueve posiciones desde 2017. Abre una fila para ver qué implicó.",
-    columns: { rev: "Rev.", period: "Período", company: "Organización", role: "Posición" },
+    headline: "De escenarios en VR a 30 microservicios de e-commerce.",
+    lead: "Nueve posiciones desde 2017. Abre una para ver qué implicó.",
     present: "actual",
-    expand: "Abrir detalles",
-    collapse: "Cerrar detalles",
-    techLabel: "Stack",
     roles: {
       trafilea: {
         title: "Ingeniero de Software Senior",
@@ -781,9 +729,8 @@ const es: Dict = {
     },
   },
   s5: {
-    title: "Información de contacto",
+    headline: "¿Construimos algo?",
     lead: "Disponible para posiciones remotas y para proyectos. Respondo el correo en un máximo de 24 horas.",
-    columns: { code: "Código", channel: "Canal", address: "Dirección" },
     channels: {
       email: "Correo",
       whatsapp: "WhatsApp",
@@ -791,12 +738,12 @@ const es: Dict = {
       github: "GitHub",
       cv: "Currículum",
     },
-    availability: "Disponibilidad",
     availabilityNote: "Remoto, huso de Brasil (UTC−3). Abierto a reubicación para el proyecto adecuado.",
-    cvPending: "PDF",
+    copy: "copiar",
+    copied: "copiado",
+    copyFallback: "seleccionado",
   },
   footer: {
-    end: "Fin del documento",
     madeBy: "Escrito y construido por João Pedro Vale",
     top: "Volver arriba",
   },
