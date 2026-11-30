@@ -7,8 +7,9 @@ projetos.
 
 ## Ideia
 
-Uma cena 3D escura abre a página: blocos flutuando (os serviços) em volta de um orbe de luz âmbar
-que segue o cursor (quem passa por eles). Depois do hero, a página fica calma: tipografia larga,
+Uma cena 3D escura abre a página: blocos arredondados flutuando (os serviços), atravessados por um
+cometa, a única luz quente, que segue o cursor e empurra os blocos em que encosta. De vez em quando
+um meteoro pequeno acerta um bloco grande. Depois do hero, a página fica calma: tipografia larga,
 cartões discretos e a mesma luz âmbar como único acento quente. O movimento se concentra no hero e
 em poucos detalhes que reagem ao leitor; o resto só entra com a rolagem.
 
@@ -54,6 +55,29 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
 5. **Stack**: linhas por função, com a linha de idiomas no fim.
 6. **Trajetória**: linha do tempo que se preenche com a rolagem; a posição atual começa aberta.
 7. **Contato**: chamada grande, e-mail com botão de copiar e os outros canais.
+
+## A cena do hero
+
+O código vive em [src/lib/orbit](src/lib/orbit): `scene.ts` monta tudo, `physics.ts` cuida dos
+blocos, `trail.ts` das caudas e `particles.ts` das faíscas e dos clarões.
+
+- **Blocos**: cubos de arestas arredondadas, tamanhos de 0,3 a 2,2 (muitos pequenos, poucos
+  grandes). Cada um fica preso a uma mola no seu lugar e vagueia; vizinhos próximos se tocam de vez
+  em quando. Colidem como esferas com massa proporcional ao volume, e um choque de raspão vira giro.
+  Os grandes ficam longe do nome, do menu, das bordas e da frente da lente.
+- **Cometa**: núcleo, coma, cauda de poeira (larga, âmbar) e cauda de íons (fina, quente), mais a
+  poeira que ele solta. Faz um caminho próprio e é puxado pelo cursor; empurra os blocos sem ser
+  empurrado.
+- **Meteoros**: o primeiro aos ~2,6 s, depois um a cada 4,5–9 s (às vezes dois seguidos). Miram um
+  bloco grande à vista, um pouco fora do centro. O impacto solta faíscas, estilhaços e um clarão, e
+  empurra e gira o bloco conforme a massa dele.
+- **Luz**: a do cometa cai com o quadrado da distância, um estúdio neutro e fraco dá os reflexos, e
+  o tone mapping ACES segura os brilhos. O clarão de impacto é uma luz pontual momentânea que acende
+  só a face atingida. O bloom pega apenas o que passa do branco (núcleo, faíscas, caudas).
+- **Desempenho**: física em passo fixo de 1/90 s. Se o aparelho não sustenta ~35 fps, o bloom
+  desliga; se ainda não der, a resolução cai.
+- **Inspeção**: em desenvolvimento, `window.__orbit` pausa a cena, avança o tempo em passos fixos e
+  lança um meteoro, para capturar um momento exato. Não existe no build de produção.
 
 ## Movimento
 
