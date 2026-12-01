@@ -41,9 +41,13 @@ export const metadata: Metadata = {
   authors: [{ name: "João Pedro Vale" }],
   creator: "João Pedro Vale",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+    ],
+    shortcut: "/favicon-32.png",
+    // O iOS não aceita SVG como ícone da tela inicial.
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
   manifest: "/manifest.json",
   openGraph: {

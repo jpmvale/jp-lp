@@ -1,33 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!--
-    JPMV-01 — a component block with its input and output leads: the page's own
-    premise reduced to one glyph. The sheet is a component data sheet and the
-    block diagram is its signature figure; this is that figure at one block.
+    "j com ponto": a inicial do "jpvale._" da navegação, com o pingo do j trocado
+    por um ponto âmbar aceso, a mesma luz do cometa do hero.
 
-    It reprints like the sheet does. The two plates are the same tokens the page
-    uses — whiteprint stock with ink line, cyanotype ground with paper-white
-    line — so the tab icon follows the reader's system alongside the page itself.
-
-    Square, hairline, flat. No gradient, no radius, no bracket glyph: those three
-    are what the redesign removed, and this file was the last place they survived.
-
-    Drawn on the 32-unit grid at stroke 2.5 so the leads still read at 16px. Do
-    not thin them for elegance at 32px — the tab is the 16px case.
+    Desenhado para a aba de 16 px, que é o caso que manda: haste grossa (7,5 de 64)
+    e ponto com halo curto. Fundo escuro em qualquer tema, como o site.
   -->
-  <style>
-    :root { --stock: #e7e6e0; --ink: #16181a; }
-    @media (prefers-color-scheme: dark) {
-      :root { --stock: #0e2b4a; --ink: #e9eef4; }
-    }
-  </style>
-
-  <rect width="32" height="32" fill="var(--stock, #e7e6e0)"/>
-
-  <g fill="none" stroke="var(--ink, #16181a)" stroke-width="2.5">
-    <!-- the block -->
-    <rect x="9.25" y="9.25" width="13.5" height="13.5"/>
-    <!-- leads: in from the left, out to the right -->
-    <path d="M1.5 16 H9.25"/>
-    <path d="M22.75 16 H30.5"/>
-  </g>
+  <defs>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd9a0"/>
+      <stop offset=".4" stop-color="#ffb347" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0c10"/>
+  <path d="M36 27 V44 Q36 54 26 54 H22" fill="none" stroke="#e9ecf1" stroke-width="7.5" stroke-linecap="round"/>
+  <circle cx="36" cy="14" r="12" fill="url(#halo)"/>
+  <circle cx="36" cy="14" r="5" fill="#ffb347"/>
 </svg>
