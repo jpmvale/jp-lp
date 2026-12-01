@@ -1,17 +1,15 @@
 {
-  "name": "João Pedro Vale - Desenvolvedor Full Stack",
-  "short_name": "JP Vale Dev",
-  "description": "Portfólio de João Pedro Vale - Desenvolvedor Full Stack",
+  "name": "João Pedro Vale | Engenheiro de Software",
+  "short_name": "JP Vale",
+  "description": "Engenheiro e arquiteto de software: sistemas distribuídos, arquitetura orientada a eventos e agentes de IA em produção.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#22c55e",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
-} 
+}
