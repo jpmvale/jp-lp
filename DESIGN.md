@@ -46,8 +46,14 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
 1. **Hero**: cena 3D ([OrbitScene](src/components/OrbitScene.tsx)), nome entrando letra a letra,
    anos de experiência (contados da primeira posição) e três CTAs.
 2. **Sobre**: os dois parágrafos ao lado das seis características. Sem foto, por decisão do dono.
-3. **Agentes**: título, os dois parágrafos e o diagrama: o fluxo de uma execução com um pulso de
-   luz percorrendo as ligações e as três camadas de suporte por baixo. Sem cards de notas.
+3. **Agentes**: título, os dois parágrafos e o Enxame ([swarm.ts](src/lib/orbit/swarm.ts)):
+   centenas de partículas atravessam seis portais (intenção, orquestrador, modelo, ferramentas,
+   sistemas, resultado) e mudam de forma a cada etapa: nuvem, fila, espiral, três ramos, faíscas e
+   um feixe único. As camadas de suporte aparecem como comportamento: algumas partículas batem no
+   portal das ferramentas e voltam (guardrails), as que chegam ao fim ficam verdes (avaliação) e uma
+   linha azul varre o enxame (observabilidade). Os rótulos são HTML presos aos portais, traduzidos.
+   No celular o fluxo corre de cima para baixo e o suporte vira legenda. A cena só carrega perto da
+   seção; sem WebGL volta o diagrama em HTML.
 4. **Projetos**: filtro Todos / Produtos / Jogos e grade de duas colunas, paginada de 4 em 4
    para a seção não exigir uma rolagem longa.
    Cada cartão inclina sob o cursor, mostra o "como funciona" sob demanda e leva ao app no ar e ao
@@ -99,6 +105,13 @@ blocos, `trail.ts` das caudas e `particles.ts` das faíscas e dos clarões.
   e visível.
 - `prefers-reduced-motion`: a cena desenha um quadro parado, a inclinação dos cartões desliga e as
   animações de CSS ficam instantâneas.
+
+## Favicon
+
+"j com ponto" ([favicon.svg](public/favicon.svg)): a inicial do "jpvale._" com o pingo do j
+trocado por um ponto âmbar aceso, em fundo escuro. Desenhado para a aba de 16 px. Os PNGs
+(`favicon-32`, `apple-touch-icon` 180, `icon-192`, `icon-512` e `icon-maskable-512`, este com
+margem de segurança para o Android) saem do SVG; regerar todos quando ele mudar.
 
 ## Regras
 
