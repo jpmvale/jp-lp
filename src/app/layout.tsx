@@ -13,6 +13,8 @@ const archivo = Archivo({
 const martianMono = Martian_Mono({
   subsets: ["latin"],
   variable: "--font-martian-mono",
+  // a largura variável deixa os rótulos do Enxame condensarem quando falta espaço
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -69,8 +71,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body className={`${archivo.variable} ${martianMono.variable}`}>
+    // As variáveis das fontes ficam no <html>: o :root de globals.css monta --display e
+    // --mono a partir delas, e um var() só enxerga o que está no próprio elemento ou acima.
+    <html lang="pt-BR" className={`${archivo.variable} ${martianMono.variable}`}>
+      <body>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

@@ -361,9 +361,9 @@ button {
   margin: 0;
   font-weight: 800;
   font-stretch: 125%;
-  /* "JOÃO PEDRO" mede 7,46em nessa largura: a linha mais longa ocupa a tela toda,
+  /* "JOÃO PEDRO" mede 8,25em na Archivo a 125%: a linha mais longa ocupa a tela toda,
      menos o respiro, até o teto do desktop. */
-  font-size: clamp(2.5rem, calc((100vw - 56px) / 7.6), 8.6rem);
+  font-size: clamp(2rem, calc((100vw - 56px) / 8.4), 8.6rem);
   line-height: 0.86;
   letter-spacing: -0.035em;
   text-transform: uppercase;
@@ -373,6 +373,8 @@ button {
    mudar o entrelinhamento, e o overflow continua escondendo a letra antes de subir. */
 .hero-name .ln {
   display: block;
+  /* cada letra é um span: sem isto a linha pode quebrar no meio de uma palavra */
+  white-space: nowrap;
   overflow: hidden;
   padding: 0.16em 0 0.04em;
   margin-top: -0.16em;
