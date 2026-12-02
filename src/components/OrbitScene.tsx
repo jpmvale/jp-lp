@@ -20,8 +20,19 @@ export default function OrbitScene({ hostRef }: { hostRef: React.RefObject<HTMLE
     let disposed = false;
     let orbit: import("@/lib/orbit/scene").Orbit | null = null;
 
+    // A cena nasce depois que o hero já foi pintado e o navegador ficou ocioso: o nome e os
+    // botões aparecem e respondem primeiro, e montar a cena num aparelho lento não atrasa
+    // a primeira leitura da página.
+    const idle =
+      window.requestIdleCallback?.bind(window) ?? ((cb: () => void) => window.setTimeout(cb, 200));
+    const cancelIdle = window.cancelIdleCallback?.bind(window) ?? window.clearTimeout;
+    let handle = 0;
+
     (async () => {
       const { createOrbit } = await import("@/lib/orbit/scene");
+      await new Promise<void>((resolve) => {
+        handle = idle(() => resolve(), { timeout: 1500 });
+      });
       if (disposed) return;
       try {
         orbit = createOrbit(canvas, host, {
@@ -30,12 +41,13 @@ export default function OrbitScene({ hostRef }: { hostRef: React.RefObject<HTMLE
       } catch {
         return; // sem WebGL
       }
-      orbit.start();
-      setReady(true);
+      await orbit.start();
+      if (!disposed) setReady(true);
     })();
 
     return () => {
       disposed = true;
+      cancelIdle(handle);
       orbit?.dispose();
     };
   }, [hostRef]);

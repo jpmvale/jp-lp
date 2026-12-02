@@ -10,21 +10,24 @@
     "cv": "cd cv && xelatex -interaction=nonstopmode -halt-on-error cv.tex && cp cv.pdf ../public/cv.pdf"
   },
   "dependencies": {
-    "next": "^15.5.23",
+    "next": "^15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.23",
-    "tailwindcss": "^4",
+    "eslint-config-next": "^15.5.29",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
   }
 }

@@ -10,6 +10,7 @@ import { Trail } from "./trail";
 import { Sky } from "./sky";
 import { Flashes, Particles } from "./particles";
 import { collideAll, integrate, resolve, type Body, type Contact } from "./physics";
+import { Governor, detectTier, wantsAntialias } from "./device";
 
 /*
  * A cena do hero.
@@ -32,7 +33,8 @@ export interface OrbitOptions {
 }
 
 export interface Orbit {
-  start(): void;
+  /** Começa a animar depois que os shaders compilam (sem travar a página). */
+  start(): Promise<void>;
   stop(): void;
   dispose(): void;
 }
@@ -86,8 +88,21 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
   const rnd = seeded(7);
 
   // ---------- renderer, cor e luz ambiente ----------
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  let dpr = Math.min(window.devicePixelRatio, small ? 1.5 : 1.75);
+  // Em aparelho fraco (ver device.ts): resolução 1x, sem mapa de ambiente, material mais
+  // simples e sem bloom desde o início. O resto da cena é o mesmo.
+  // Sem GPU (WebGL por software) a cena não chega a 20 fps e só criar o contexto trava a
+  // página por segundos: o navegador recusa na hora e o hero fica com o brilho em CSS, como
+  // quem não tem WebGL. O Chrome atual nem oferece WebGL por software; o Firefox no Linux
+  // sem aceleração, sim.
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: wantsAntialias(),
+    powerPreference: "high-performance",
+    failIfMajorPerformanceCaveat: true,
+  });
+  const tier = detectTier(renderer.getContext());
+  const low = tier === "low";
+  let dpr = low ? 1 : Math.min(window.devicePixelRatio, small ? 1.5 : 1.75);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(BG, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -100,17 +115,22 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
 
   // Um estúdio neutro só para os reflexos: dá aos blocos um gradiente suave em vez de
   // uma face acesa e outra apagada. Fica fraco para não clarear o fundo.
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = envTexture;
-  scene.environmentIntensity = 0.2;
-  pmrem.dispose();
+  // No aparelho fraco o estúdio sai (gerá-lo trava a página por segundos numa GPU lenta) e
+  // a luz de preenchimento sobe para compensar.
+  let envTexture: THREE.Texture | null = null;
+  if (!low) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTexture;
+    scene.environmentIntensity = 0.2;
+    pmrem.dispose();
+  }
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
   camera.position.set(0, 0, 13);
 
   // Preenchimento frio por cima e um pouco de calor refletido por baixo.
-  scene.add(new THREE.HemisphereLight(0x4a5f8f, 0x1a1208, 0.55));
+  scene.add(new THREE.HemisphereLight(0x4a5f8f, 0x1a1208, low ? 0.95 : 0.55));
   const rim = new THREE.DirectionalLight(0x7aa2ff, 1.25);
   rim.position.set(-6, 7, -4);
   scene.add(rim);
@@ -167,15 +187,17 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
       if (fits(home, r) && bodies.every((b) => b.home.distanceTo(home) > b.r + r + 0.25)) break;
     }
     const spec = palette[bodies.length % palette.length];
-    const material = new THREE.MeshPhysicalMaterial({
+    const shared = {
       color: spec.color,
       metalness: spec.metalness,
       roughness: spec.roughness,
-      clearcoat: spec.clearcoat,
-      clearcoatRoughness: 0.36,
       emissive: new THREE.Color(AMBER),
       emissiveIntensity: 0,
-    });
+    };
+    // O verniz (clearcoat) é uma segunda camada de reflexo: bonito, e o dobro do custo por pixel.
+    const material = low
+      ? new THREE.MeshStandardMaterial(shared)
+      : new THREE.MeshPhysicalMaterial({ ...shared, clearcoat: spec.clearcoat, clearcoatRoughness: 0.36 });
     const mesh = new THREE.Mesh(boxGeometry, material);
     mesh.scale.setScalar(size);
     mesh.quaternion.setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, rnd() * 3));
@@ -448,7 +470,7 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), small ? 0.55 : 0.65, 0.5, 0.88);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
-  let useBloom = true;
+  let useBloom = !low;
 
   // ---------- entrada do usuário ----------
   const raycaster = new THREE.Raycaster();
@@ -650,19 +672,25 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
   const zero2 = new THREE.Vector2();
 
   // ---------- qualidade adaptativa ----------
-  // Se o aparelho não sustenta ~35 fps, desliga o bloom; se ainda assim não der, baixa a resolução.
-  let slow = 0;
-  const watch = (dtReal: number) => {
-    if (dtReal > 0.2) return; // aba voltou de segundo plano: não conta
-    slow = dtReal > 1 / 35 ? slow + 1 : Math.max(0, slow - 2);
-    if (slow < 120) return;
-    slow = 0;
-    if (useBloom) useBloom = false;
-    else if (dpr > 1) {
-      dpr = 1;
-      resize();
-    }
+  // Degraus, do mais barato de perder ao mais caro: o bloom, a nitidez em tela retina, um
+  // pouco de resolução e, por último, a animação (fica o quadro parado, como no movimento
+  // reduzido). O estado vai para data-quality do canvas, para diagnóstico.
+  let frozen = false;
+  const setDpr = (value: number) => {
+    if (dpr <= value) return;
+    dpr = value;
+    resize();
   };
+  const governor = new Governor(
+    [
+      { below: 45, apply: () => (useBloom = false) },
+      { below: 45, apply: () => setDpr(1) },
+      { below: 38, apply: () => setDpr(0.75) },
+      { below: 18, windows: 3, apply: () => (frozen = true) },
+    ],
+    (level) => (canvas.dataset.quality = `${tier}:${level}`),
+  );
+  canvas.dataset.quality = `${tier}:0`;
 
   // ---------- laço ----------
   let raf = 0;
@@ -672,13 +700,14 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
   const loop = (now: number) => {
     const dt = last ? (now - last) / 1000 : 1 / 60;
     last = now;
-    watch(dt);
+    governor.sample(dt);
     frame(dt);
+    if (frozen) return;
     raf = requestAnimationFrame(loop);
   };
   const run = () => {
     cancelAnimationFrame(raf);
-    if (!running || !visible || document.hidden || opts.reducedMotion) return;
+    if (!running || frozen || !visible || document.hidden || opts.reducedMotion) return;
     last = 0;
     raf = requestAnimationFrame(loop);
   };
@@ -699,9 +728,11 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
     ionTail.reset(cometPos);
     for (let i = 0; i < 260; i++) step(STEP, false);
     frame(0, false);
-  } else {
-    frame(1 / 60);
   }
+  // Compila os shaders em paralelo (KHR_parallel_shader_compile, quando existe) antes do
+  // primeiro quadro: sem isso a compilação acontece dentro do primeiro render e trava a
+  // página inteira por segundos numa GPU lenta.
+  const compiled = renderer.compileAsync(scene, camera).catch(() => undefined);
 
   // Só em desenvolvimento: avança a simulação em passos fixos, para inspecionar um
   // momento exato (a entrada do cometa, um impacto) sem depender da taxa de quadros.
@@ -725,7 +756,9 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
   }
 
   return {
-    start() {
+    async start() {
+      await compiled;
+      if (!opts.reducedMotion) frame(1 / 60);
       running = true;
       run();
     },
@@ -757,7 +790,7 @@ export function createOrbit(canvas: HTMLCanvasElement, host: HTMLElement, opts: 
       flashes.dispose();
       sky.dispose();
       glow.dispose();
-      envTexture.dispose();
+      envTexture?.dispose();
       bloom.dispose();
       composer.dispose();
       renderer.dispose();
