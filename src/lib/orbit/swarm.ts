@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { createGlowTexture, hdr } from "./glow";
 import { Particles } from "./particles";
+import { Governor, detectTier, wantsAntialias } from "./device";
 
 /*
  * O diagrama da seção de agentes: um enxame atravessando seis portais.
@@ -59,8 +60,14 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts: { reducedMotion: boolean }): Swarm {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
+export function createSwarm(
+  canvas: HTMLCanvasElement,
+  labels: SwarmLabels,
+  opts: { reducedMotion: boolean },
+): Swarm {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: wantsAntialias(), powerPreference: "low-power" });
+  const tier = detectTier(renderer.getContext());
+  const low = tier === "low";
   renderer.setClearColor(BG, 1); // sem tone mapping: o fundo sai idêntico ao da página
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -120,7 +127,9 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
 
   // ---------- o enxame ----------
   const small = canvas.clientWidth < 700;
-  const N = small ? 620 : 900;
+  const N = low ? (small ? 380 : 520) : small ? 620 : 900;
+  // quantas partículas são calculadas e desenhadas; o regulador pode cortar pela metade
+  let live = N;
   const pos = new Float32Array(N * 3);
   const col = new Float32Array(N * 3);
   const seedA = new Float32Array(N);
@@ -231,6 +240,7 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
   const px = (n: number) => `${n.toFixed(1)}px`;
 
   // ---------- tamanho e orientação ----------
+  let maxDpr = low ? 1 : 1.75;
   let w = 1;
   let h = 1;
   let vertical = false;
@@ -238,7 +248,7 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     vertical = w / h < 1.1;
@@ -341,7 +351,7 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
   const tick = (dt: number) => {
     t += dt;
     const sysHit = [0, 0, 0];
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < live; i++) {
       let s = progress[i];
       if (bounce[i] > 0) {
         // barrada pelo guardrail: recua e some; depois renasce do começo
@@ -442,17 +452,43 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
   let raf = 0;
   let last = 0;
   let visible = false;
+  // Mesmos degraus do hero (ver device.ts): nitidez, metade do enxame, quadro parado.
+  let frozen = false;
+  const governor = new Governor(
+    [
+      {
+        below: 45,
+        apply: () => {
+          maxDpr = 1;
+          resize();
+        },
+      },
+      {
+        below: 40,
+        apply: () => {
+          live = N >> 1;
+          geometry.setDrawRange(0, live);
+        },
+      },
+      { below: 18, windows: 3, apply: () => (frozen = true) },
+    ],
+    (level) => (canvas.dataset.quality = `${tier}:${level}`),
+  );
+  canvas.dataset.quality = `${tier}:0`;
+
   const loop = (now: number) => {
-    const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+    const real = last ? (now - last) / 1000 : 1 / 60;
     last = now;
-    tick(dt);
+    governor.sample(real);
+    tick(Math.min(real, 0.05));
     render();
+    if (frozen) return;
     raf = requestAnimationFrame(loop);
   };
   const run = () => {
     cancelAnimationFrame(raf);
     last = 0;
-    if (visible && !document.hidden && !opts.reducedMotion) raf = requestAnimationFrame(loop);
+    if (visible && !frozen && !document.hidden && !opts.reducedMotion) raf = requestAnimationFrame(loop);
   };
   const io = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

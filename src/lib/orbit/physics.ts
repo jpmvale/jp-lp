@@ -6,7 +6,7 @@ import * as THREE from "three";
  */
 export interface Body {
   mesh: THREE.Mesh;
-  material: THREE.MeshPhysicalMaterial;
+  material: THREE.MeshStandardMaterial;
   pos: THREE.Vector3;
   vel: THREE.Vector3;
   /** Velocidade angular em rad/s, eixos do mundo. */

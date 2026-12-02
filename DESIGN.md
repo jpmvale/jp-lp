@@ -97,8 +97,20 @@ blocos, `trail.ts` das caudas e `particles.ts` das faíscas e dos clarões.
 - **Luz**: a do cometa cai com o quadrado da distância, um estúdio neutro e fraco dá os reflexos, e
   o tone mapping ACES segura os brilhos. O clarão de impacto é uma luz pontual momentânea que acende
   só a face atingida. O bloom pega apenas o que passa do branco (núcleo, faíscas, caudas).
-- **Desempenho**: física em passo fixo de 1/90 s. Se o aparelho não sustenta ~35 fps, o bloom
-  desliga; se ainda não der, a resolução cai.
+- **Desempenho** ([device.ts](src/lib/orbit/device.ts)), o mesmo nas duas cenas:
+  - A cena só nasce depois que o hero foi pintado e o navegador ficou ocioso, e os shaders compilam
+    em paralelo antes do primeiro quadro: montar a cena não trava a página.
+  - Logo depois de criar o renderer, o aparelho é classificado pela GPU do próprio contexto
+    (WebGL por software, Mali/Adreno antigos, Intel HD antiga), pela memória, pelos núcleos e pela
+    economia de dados. O fraco começa sem mapa de ambiente, com material sem verniz, sem bloom e em
+    1x. No celular de tela densa o antialias sai.
+  - Depois, um regulador mede a mediana dos quadros em janelas de 1 s e desce um degrau por vez:
+    bloom, resolução 1x, 0,75x e, abaixo de 18 fps por 3 s, o quadro parado. Nunca sobe de volta,
+    e um aparelho preso a 30 Hz (iPhone em economia de energia) não conta como lento. O degrau
+    atual fica em `data-quality` do canvas (`high:0`, `low:2`...).
+  - Sem GPU, o hero recusa o WebGL por software e fica com o brilho em CSS; o Enxame, que é leve,
+    roda mesmo assim. Sem WebGL nenhum, o Enxame volta ao diagrama em HTML.
+  - Física em passo fixo de 1/90 s, no máximo 0,05 s de simulação por quadro.
 - **Inspeção**: em desenvolvimento, `window.__orbit` pausa a cena, avança o tempo em passos fixos e
   lança um meteoro, para capturar um momento exato. Não existe no build de produção.
 
