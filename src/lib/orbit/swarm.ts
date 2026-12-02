@@ -9,12 +9,17 @@ import { Particles } from "./particles";
  * Cada partícula é um pedaço de uma execução. O enxame muda de forma em cada etapa:
  * nuvem difusa na intenção, fila no orquestrador, espiral no modelo, três ramos nas
  * ferramentas, faíscas nos sistemas e um feixe único no resultado. As três camadas
- * de suporte aparecem como comportamento: algumas partículas batem no portal das
- * ferramentas e voltam (guardrails), as que chegam ao fim ficam esverdeadas
- * (avaliação) e uma linha azul varre o enxame (observabilidade).
+ * de suporte aparecem como comportamento, e cada rótulo fica preso ao lugar onde ela
+ * age: algumas partículas batem no portal das ferramentas e voltam (guardrails, no
+ * rótulo desse portal), as que chegam ao fim ficam esverdeadas (avaliação, no rótulo
+ * do resultado) e um portal azul varre o fluxo de ponta a ponta, marcando o trilho
+ * que corre por baixo de tudo (observabilidade).
  *
  * A posição de cada partícula é uma função do seu progresso `s` (0 a 1) e de três
  * sementes, não uma simulação: barato, estável e igual a cada volta.
+ *
+ * Os rótulos são HTML, ligados aos portais por linhas-guia. A câmera não se move, então
+ * eles só são posicionados quando o tamanho muda.
  *
  * Em telas estreitas o fluxo gira 90° e corre de cima para baixo, com os rótulos ao lado.
  */
@@ -32,12 +37,17 @@ const TOOLS_GATE = 2.8;
 const SYSTEMS_GATE = 5.4;
 const REJECT_RATE = 0.05;
 const BRIGHTNESS = 2.4;
+/** Altura do trilho de observabilidade, logo abaixo dos portais. */
+const RAIL_Y = -HALF - 0.6;
+const RAIL_X0 = X0 + 0.3;
 
 export interface SwarmLabels {
   /** Um rótulo por portal, na ordem de GATES. */
   gates: HTMLElement[];
-  /** Guardrails, avaliação e observabilidade. */
-  support: HTMLElement[];
+  /** O rótulo do trilho de observabilidade. */
+  rail: HTMLElement | null;
+  /** O ponto do guardrail, que pulsa quando uma partícula é barrada. */
+  guard: HTMLElement | null;
 }
 
 export interface Swarm {
@@ -151,17 +161,54 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
   const rejectHot = hdr(0xff8a5a, 1.1);
   const sparkAt = new THREE.Vector3();
 
-  // observabilidade: uma linha fria que varre o fluxo
-  const scanMaterial = new THREE.MeshBasicMaterial({
+  // ---------- observabilidade: um portal azul que varre o fluxo e risca o trilho ----------
+  const coolLine = (opacity: number) =>
+    new THREE.LineBasicMaterial({ color: COOL, transparent: true, opacity, depthWrite: false });
+  const railMaterial = coolLine(0.22);
+  const railGeometry = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(RAIL_X0, RAIL_Y, 0),
+    new THREE.Vector3(X1, RAIL_Y, 0),
+    // uma marca por portal: o trilho é a régua do fluxo
+    ...GATES.flatMap((x) => [new THREE.Vector3(x, RAIL_Y - 0.09, 0), new THREE.Vector3(x, RAIL_Y + 0.09, 0)]),
+  ]);
+  const rail = new THREE.LineSegments(railGeometry, railMaterial);
+  flow.add(rail);
+  // o trecho já varrido nesta volta fica mais aceso
+  const tracedMaterial = coolLine(0.6);
+  const tracedGeometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 0, 0)]);
+  const traced = new THREE.Line(tracedGeometry, tracedMaterial);
+  traced.position.set(RAIL_X0, RAIL_Y, 0);
+  flow.add(traced);
+
+  const scan = new THREE.Group();
+  const scanEdge = coolLine(0.5);
+  scan.add(new THREE.LineLoop(gateGeometry, scanEdge));
+  const scanFillMaterial = new THREE.MeshBasicMaterial({
     color: COOL,
     transparent: true,
-    opacity: 0.32,
+    opacity: 0.05,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
   });
-  const scan = new THREE.Mesh(new THREE.PlaneGeometry(0.06, HALF * 2.1), scanMaterial);
-  scan.rotation.y = Math.PI / 2;
+  const scanFill = new THREE.Mesh(new THREE.PlaneGeometry(HALF * 2, HALF * 2), scanFillMaterial);
+  scanFill.rotation.y = Math.PI / 2;
+  scan.add(scanFill);
+  // a haste que liga o portal ao trilho, e o cursor no trilho
+  const dropMaterial = coolLine(0.45);
+  const dropGeometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -HALF, 0), new THREE.Vector3(0, RAIL_Y, 0)]);
+  scan.add(new THREE.Line(dropGeometry, dropMaterial));
+  const cursorMaterial = new THREE.SpriteMaterial({
+    map: glow,
+    color: hdr(COOL, 1.6),
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const cursor = new THREE.Sprite(cursorMaterial);
+  cursor.scale.setScalar(0.42);
+  cursor.position.y = RAIL_Y;
+  scan.add(cursor);
   flow.add(scan);
 
   // cores de cada etapa
@@ -172,16 +219,16 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
   const cReject = new THREE.Color(0xff7a4a);
   const tmp = new THREE.Color();
 
-  // ---------- rótulos HTML presos aos portais ----------
-  const anchors = [
-    ...GATES.map((x, i) => ({ el: labels.gates[i], at: new THREE.Vector3(x, HALF + 0.65, 0), support: false })),
-    ...[TOOLS_GATE, X1 - 1, GATES[0]].map((x, i) => ({
-      el: labels.support[i],
-      at: new THREE.Vector3(x, -HALF - 0.75, 0),
-      support: true,
-    })),
-  ].filter((a) => a.el);
+  // ---------- rótulos HTML ----------
+  const layer = labels.gates[0]?.parentElement ?? null;
   const projected = new THREE.Vector3();
+  /** Ponto do fluxo (coordenadas locais) em pixels do canvas. */
+  const toScreen = (x: number, y: number) => {
+    projected.set(x, y, 0);
+    flow.localToWorld(projected).project(camera);
+    return { x: (projected.x * 0.5 + 0.5) * w, y: (-projected.y * 0.5 + 0.5) * h };
+  };
+  const px = (n: number) => `${n.toFixed(1)}px`;
 
   // ---------- tamanho e orientação ----------
   let w = 1;
@@ -207,35 +254,90 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
     } else {
       flow.rotation.set(0, 0, 0);
       camera.fov = 32;
-      camera.position.set(0, 1.3, 15.5);
-      camera.lookAt(0, 0.3, 0);
+      // Um pouco acima do centro: sobra a faixa de cima para os rótulos.
+      camera.position.set(0, 1.6, 15.5);
+      camera.lookAt(0, 0.6, 0);
     }
     camera.updateProjectionMatrix();
     flow.updateMatrixWorld(true);
     sparks.setScale(h * renderer.getPixelRatio());
+    placeLabels();
   };
+  /*
+   * Cada rótulo de portal tem uma linha-guia (--lead) que termina num ponto encostado
+   * no portal. No desktop os rótulos ficam numa faixa acima, e a guia desce até o meio
+   * da aresta de cima; a largura de cada um vai até o portal seguinte. No fluxo vertical
+   * eles formam uma coluna à direita, e a guia é horizontal.
+   */
+  function placeLabels() {
+    if (!layer || !w || !h) return;
+    layer.dataset.dir = vertical ? "v" : "h";
+    layer.style.fontSize = "";
+    layer.style.fontStretch = "";
+    // No fluxo girado, o y local positivo é o lado direito da tela.
+    const tops = GATES.map((x) => toScreen(x, HALF));
+    if (vertical) {
+      const column = Math.max(...tops.map((p) => p.x)) + 22;
+      labels.gates.forEach((el, i) => {
+        const p = tops[i];
+        el.style.transform = `translate(${px(column)}, ${px(p.y)})`;
+        el.style.setProperty("--lead", px(column - p.x));
+        el.style.maxWidth = px(w - column - 4);
+      });
+    } else {
+      // a faixa fica perto dos portais, para a guia ser curta
+      const row = Math.max(4, tops[0].y - 84);
+      const room = tops.map((p, i) => (i < tops.length - 1 ? tops[i + 1].x : w) - p.x - 12);
+      labels.gates.forEach((el, i) => {
+        const p = tops[i];
+        el.style.transform = `translate(${px(p.x)}, ${px(row)})`;
+        el.style.setProperty("--lead", px(p.y - row));
+        el.style.maxWidth = "none";
+      });
+      // Cada nome precisa caber até o portal seguinte. Quando não cabe, a fonte primeiro
+      // condensa (eixo de largura da Martian Mono) e só depois diminui.
+      const size = Math.min(12.5, Math.max(10, w / 94));
+      layer.style.fontSize = px(size);
+      const fit = () => Math.min(...labels.gates.map((el, i) => room[i] / el.getBoundingClientRect().width));
+      let ratio = fit();
+      if (ratio < 1) {
+        layer.style.fontStretch = `${Math.max(75, Math.floor(100 * ratio))}%`;
+        ratio = fit();
+        if (ratio < 1) layer.style.fontSize = px(Math.max(9, size * ratio));
+      }
+      labels.gates.forEach((el, i) => (el.style.maxWidth = px(Math.max(48, room[i]))));
+    }
+    if (labels.rail) {
+      // o rótulo encosta no começo do trilho, como o nome de um eixo
+      const p = toScreen(RAIL_X0, RAIL_Y);
+      labels.rail.style.transform = `translate(${px(p.x)}, ${px(p.y)})`;
+    }
+  }
+
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   resize();
-
-  const placeLabels = () => {
-    for (const a of anchors) {
-      projected.copy(a.at);
-      if (vertical) {
-        // No fluxo vertical todos os rótulos ficam à direita (à esquerda não cabem).
-        // Os de suporte descem para o vão entre dois portais, sem encostar nos outros.
-        projected.y = HALF + 0.5;
-        if (a.support) projected.x += a.at.x > X1 - 1.5 ? -0.45 : 1.3;
-      }
-      flow.localToWorld(projected).project(camera);
-      const x = (projected.x * 0.5 + 0.5) * w;
-      const y = (-projected.y * 0.5 + 0.5) * h;
-      a.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(${vertical ? "0" : "-50%"}, -50%)`;
-    }
-  };
+  // A fonte do rótulo pode chegar depois do primeiro posicionamento, e a troca de idioma
+  // muda o texto sem mudar o tamanho do canvas: nos dois casos os rótulos são refeitos.
+  document.fonts?.ready.then(() => placeLabels());
+  const mo = new MutationObserver(() => placeLabels());
+  if (layer) mo.observe(layer, { childList: true, subtree: true, characterData: true });
 
   // ---------- simulação ----------
   let t = 0;
+  let lastPulse = -10;
+  const pulseGuard = () => {
+    if (!labels.guard || t - lastPulse < 1.2 || !labels.guard.animate) return;
+    lastPulse = t;
+    labels.guard.animate(
+      [
+        { transform: "scale(1)", opacity: 0.85 },
+        { transform: "scale(1.7)", opacity: 1, offset: 0.2 },
+        { transform: "scale(1)", opacity: 0.85 },
+      ],
+      { duration: 650, easing: "ease-out" },
+    );
+  };
   const tick = (dt: number) => {
     t += dt;
     const sysHit = [0, 0, 0];
@@ -256,6 +358,7 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
           bounce[i] = 0.9;
           sparkAt.set(TOOLS_GATE, pos[i * 3 + 1], pos[i * 3 + 2]);
           sparks.emit(sparkAt, { count: 3, speed: [0.6, 1.8], life: [0.25, 0.5], size: [0.05, 0.1], color: rejectHot, cool: sparkCool });
+          pulseGuard();
         }
         if (s > 1) {
           s -= 1;
@@ -319,14 +422,21 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
         sparks.emit(blk.mesh.position, { count: 2, speed: [0.8, 2.2], life: [0.3, 0.55], size: [0.05, 0.1], color: sparkHot, cool: sparkCool });
       }
     });
-    scan.position.x = X0 + (X1 - X0) * ((t * 0.12) % 1);
+    const sweep = (t * 0.1) % 1;
+    const sx = RAIL_X0 + (X1 - RAIL_X0) * sweep;
+    scan.position.x = sx;
+    // aparece e some nas pontas, sem saltar de um lado para o outro
+    const sf = smooth(0, 0.06, sweep) * (1 - smooth(0.92, 1, sweep));
+    scanEdge.opacity = 0.5 * sf;
+    scanFillMaterial.opacity = 0.05 * sf;
+    dropMaterial.opacity = 0.45 * sf;
+    cursorMaterial.opacity = sf;
+    traced.scale.x = Math.max(0.001, sx - RAIL_X0);
+    tracedMaterial.opacity = 0.6 * (1 - smooth(0.9, 1, sweep));
     sparks.update(dt);
   };
 
-  const render = () => {
-    renderer.render(scene, camera);
-    placeLabels();
-  };
+  const render = () => renderer.render(scene, camera);
 
   // ---------- laço: só com a seção na tela ----------
   let raf = 0;
@@ -374,6 +484,7 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      mo.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       gateGeometry.dispose();
       for (const m of gateMaterials) m.dispose();
@@ -383,8 +494,16 @@ export function createSwarm(canvas: HTMLCanvasElement, labels: SwarmLabels, opts
       pointsMaterial.dispose();
       glow.dispose();
       sparks.dispose();
-      scan.geometry.dispose();
-      scanMaterial.dispose();
+      railGeometry.dispose();
+      railMaterial.dispose();
+      tracedGeometry.dispose();
+      tracedMaterial.dispose();
+      scanEdge.dispose();
+      scanFill.geometry.dispose();
+      scanFillMaterial.dispose();
+      dropGeometry.dispose();
+      dropMaterial.dispose();
+      cursorMaterial.dispose();
       renderer.dispose();
     },
   };
