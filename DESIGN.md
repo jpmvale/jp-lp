@@ -50,9 +50,15 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
    centenas de partículas atravessam seis portais (intenção, orquestrador, modelo, ferramentas,
    sistemas, resultado) e mudam de forma a cada etapa: nuvem, fila, espiral, três ramos, faíscas e
    um feixe único. As camadas de suporte aparecem como comportamento: algumas partículas batem no
-   portal das ferramentas e voltam (guardrails), as que chegam ao fim ficam verdes (avaliação) e uma
-   linha azul varre o enxame (observabilidade). Os rótulos são HTML presos aos portais, traduzidos.
-   No celular o fluxo corre de cima para baixo e o suporte vira legenda. A cena só carrega perto da
+   portal das ferramentas e voltam (guardrails), as que chegam ao fim ficam verdes (avaliação) e um
+   portal azul varre o fluxo e risca o trilho que corre por baixo de tudo (observabilidade).
+   Os rótulos são anotações, não caixas: número da etapa, nome e uma linha-guia que termina num
+   ponto encostado no portal. Guardrails e avaliação aparecem dentro do rótulo do portal onde agem,
+   nas cores das partículas barradas e aprovadas (o ponto do guardrail pulsa a cada partícula
+   barrada); observabilidade é o nome do trilho. No celular o fluxo corre de cima para baixo, os
+   rótulos formam uma coluna à direita e o trilho corre à esquerda. Quando um nome não cabe até o
+   portal seguinte, a Martian Mono condensa pelo eixo de largura e só depois diminui (mínimo 9 px).
+   A cena só carrega perto da
    seção; sem WebGL volta o diagrama em HTML.
 4. **Projetos**: filtro Todos / Produtos / Jogos e grade de duas colunas, paginada de 4 em 4
    para a seção não exigir uma rolagem longa.

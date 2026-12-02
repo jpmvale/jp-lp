@@ -20,14 +20,20 @@ export default function Agents() {
     { label: b.systems, hot: false },
     { label: b.output, hot: false },
   ];
-  // Guardrails, avaliação e observabilidade, na ordem que swarm.ts espera.
+  // Guardrails, avaliação e observabilidade.
   const support = [b.guardrails, b.evals, b.observability];
+  // No enxame, guardrails e avaliação ficam presos ao portal onde agem.
+  const subs: Record<number, { kind: "guard" | "eval"; label: string }> = {
+    3: { kind: "guard", label: b.guardrails },
+    5: { kind: "eval", label: b.evals },
+  };
   const aria = `${s.diagramLabel}: ${flow.map((n) => n.label).join(" → ")}. ${support.join(", ")}.`;
 
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gateRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const supportRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const railRef = useRef<HTMLSpanElement>(null);
+  const guardRef = useRef<HTMLElement>(null);
   const [state, setState] = useState<SceneState>("waiting");
 
   // A cena (e o three.js) só carrega quando a seção se aproxima da tela.
@@ -49,7 +55,8 @@ export default function Agents() {
             canvas,
             {
               gates: gateRefs.current.filter((el): el is HTMLSpanElement => !!el),
-              support: supportRefs.current.filter((el): el is HTMLSpanElement => !!el),
+              rail: railRef.current,
+              guard: guardRef.current,
             },
             { reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches },
           );
@@ -107,27 +114,22 @@ export default function Agents() {
                     gateRefs.current[i] = el;
                   }}
                 >
-                  {n.label}
+                  <span className="swarm-n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="swarm-name">
+                    {n.label.split(" · ")[0]}
+                    {n.label.includes(" · ") && <span className="swarm-q">{n.label.split(" · ").slice(1).join(" · ")}</span>}
+                  </span>
+                  {subs[i] && (
+                    <span className="swarm-sub" data-kind={subs[i].kind}>
+                      <i ref={subs[i].kind === "guard" ? guardRef : undefined} />
+                      {subs[i].label}
+                    </span>
+                  )}
                 </span>
               ))}
-              {support.map((x, i) => (
-                <span
-                  key={`s${i}`}
-                  className="swarm-lbl"
-                  data-support="true"
-                  ref={(el) => {
-                    supportRefs.current[i] = el;
-                  }}
-                >
-                  {x}
-                </span>
-              ))}
-            </div>
-            {/* No celular os rótulos de suporte não cabem ao lado do fluxo: viram legenda. */}
-            <div className="swarm-legend">
-              {support.map((x) => (
-                <span key={x}>{x}</span>
-              ))}
+              <span className="swarm-rail" ref={railRef}>
+                {b.observability}
+              </span>
             </div>
           </div>
         )}

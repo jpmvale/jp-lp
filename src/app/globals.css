@@ -644,63 +644,163 @@ button {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  font-size: 12px;
 }
 
+/*
+ * Rótulo de portal: número, nome e, nos portais onde agem, guardrails ou avaliação.
+ * A linha-guia (::before) termina num ponto (::after) encostado no portal; swarm.ts
+ * mede o comprimento dela em --lead.
+ */
 .swarm-lbl {
+  --guide: var(--line-strong);
   position: absolute;
   left: 0;
   top: 0;
-  padding: 4px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: rgba(10, 12, 16, 0.62);
-  font: 400 11px var(--mono);
-  white-space: nowrap;
-  will-change: transform;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding-left: 11px;
+  /* Propriedades separadas: o tamanho vale mesmo se a família não resolver. */
+  font-family: var(--mono);
+  font-size: inherit;
+  line-height: 1.35;
+  color: var(--fg-2);
+  text-wrap: balance;
 }
 
 .swarm-lbl[data-hot="true"] {
+  --guide: rgba(255, 179, 71, 0.5);
+}
+
+.swarm-lbl::before,
+.swarm-lbl::after {
+  content: "";
+  position: absolute;
+}
+
+.swarm-lbl::after {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--guide);
+}
+
+.swarm-n {
+  font-size: 0.84em;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.swarm-name {
+  color: var(--fg);
+}
+
+.swarm-lbl[data-hot="true"] .swarm-name {
   color: var(--accent);
-  border-color: rgba(255, 179, 71, 0.45);
 }
 
-.swarm-lbl[data-support="true"] {
+.swarm-sub {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  font-size: 0.92em;
+}
+
+/* O complemento do nome ("MCP"), na linha de baixo e mais apagado. */
+.swarm-q {
+  display: block;
+  color: var(--muted);
+}
+
+.swarm-sub i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  opacity: 0.85;
+}
+
+/* As mesmas cores das partículas barradas e das aprovadas. */
+.swarm-sub[data-kind="guard"] {
+  color: #ff8a5a;
+}
+
+.swarm-sub[data-kind="eval"] {
+  color: #9be8b8;
+}
+
+/* Desktop: rótulos numa faixa acima, guia vertical descendo até a aresta do portal. */
+[data-dir="h"] .swarm-lbl::before {
+  left: 0;
+  top: 4px;
+  width: 1px;
+  height: calc(var(--lead) - 6px);
+  background: linear-gradient(to bottom, transparent, var(--guide) 24px);
+}
+
+[data-dir="h"] .swarm-lbl::after {
+  left: -2px;
+  top: calc(var(--lead) - 3px);
+}
+
+/* Fluxo vertical: coluna à direita, guia horizontal na altura do nome. */
+[data-dir="v"] .swarm-lbl {
+  grid-template-columns: auto 1fr;
+  column-gap: 9px;
+  padding-left: 0;
+  margin-top: -8px;
+}
+
+[data-dir="v"] .swarm-n {
+  line-height: 15px;
+}
+
+[data-dir="v"] .swarm-sub {
+  grid-column: 2;
+}
+
+[data-dir="v"] .swarm-lbl::before {
+  right: calc(100% + 6px);
+  top: 8px;
+  width: calc(var(--lead) - 8px);
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--guide) 14px);
+}
+
+[data-dir="v"] .swarm-lbl::after {
+  left: calc(-1 * var(--lead) - 2px);
+  top: 6px;
+}
+
+/* O trilho de observabilidade: o rótulo encosta no começo dele, como o nome de um eixo. */
+.swarm-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--mono);
+  line-height: 1;
   color: var(--cool);
-  border-color: rgba(122, 162, 255, 0.35);
-  background: rgba(10, 12, 16, 0.4);
+  white-space: nowrap;
 }
 
-.swarm-legend {
-  display: none;
+[data-dir="h"] .swarm-rail {
+  translate: calc(-100% - 10px) -50%;
+}
+
+/* No fluxo vertical o trilho corre à esquerda, e o rótulo desce junto dele. */
+[data-dir="v"] .swarm-rail {
+  writing-mode: vertical-rl;
+  translate: calc(-100% - 8px) 0;
 }
 
 @media (max-width: 760px) {
   .swarm {
     aspect-ratio: 4 / 5.4;
-    margin-bottom: 56px;
-  }
-
-  .swarm-lbl[data-support="true"] {
-    display: none;
-  }
-
-  .swarm-legend {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 8px;
-    font: 400 11px var(--mono);
-  }
-
-  .swarm-legend span {
-    padding: 6px 10px;
-    border: 1px dashed rgba(122, 162, 255, 0.35);
-    border-radius: 8px;
-    color: var(--cool);
   }
 }
 
