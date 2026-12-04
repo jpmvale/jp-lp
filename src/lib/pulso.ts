@@ -14,10 +14,10 @@ export const PULSO_HOST = process.env.NEXT_PUBLIC_PULSO_HOST ?? "https://pulso.i
 export const PULSO_SCRIPT = `${PULSO_HOST}/p.js`;
 export const PULSO_WEBSITE = "0f0c31be-fe3a-4f80-a928-10f6dcc11800";
 /**
- * Só conta visita destes domínios: o `next dev` e as prévias da Vercel ficam de fora. Os dois
- * porque a Vercel serve o site nos dois, sem redirecionar o www.
+ * Só conta visita deste domínio: o `next dev` e as prévias da Vercel ficam de fora. O www
+ * redireciona para cá (next.config.ts), então não chega a carregar a página.
  */
-export const PULSO_DOMAINS = process.env.NEXT_PUBLIC_PULSO_DOMAINS ?? "jp-vale.dev,www.jp-vale.dev";
+export const PULSO_DOMAINS = process.env.NEXT_PUBLIC_PULSO_DOMAINS ?? "jp-vale.dev";
 
 type Props = Record<string, string>;
 

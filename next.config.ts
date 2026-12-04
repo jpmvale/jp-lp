@@ -56,6 +56,19 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Um endereço só: o www servia o mesmo site com 200, o que divide a reputação nos buscadores
+  // e as contas nas métricas. 308 permanente, mantendo caminho e query. Na Vercel isto vira
+  // regra de roteamento na borda, sem executar função.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.jp-vale.dev" }],
+        destination: "https://jp-vale.dev/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
