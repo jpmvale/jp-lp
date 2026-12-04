@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PULSO_HOST } from "./src/lib/pulso";
 
 /*
  * Cabeçalhos de segurança. Os mesmos que o Caddy da VPS põe nos outros projetos
@@ -11,16 +12,19 @@ import type { NextConfig } from "next";
  * formulário. O resto da política continua fechado: nada de origem externa, de eval, de
  * <object>, de <base> trocado ou de o site ser embutido em iframe.
  *
+ * A única origem de fora é o Umami da VPS (src/lib/pulso.ts): o script vem de lá e a
+ * coleta vai para lá, daí ele em script-src e connect-src.
+ *
  * Em desenvolvimento o Next precisa de eval e de websocket para o recarregamento, então a
  * CSP só vale no build de produção.
  */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${PULSO_HOST}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${PULSO_HOST}`,
   "manifest-src 'self'",
   "worker-src 'self' blob:",
   "object-src 'none'",

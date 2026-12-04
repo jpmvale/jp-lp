@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { LANGUAGES, useLanguage } from "@/contexts/LanguageContext";
 import { SECTIONS } from "@/lib/record";
 import { sectionIndex } from "@/components/SectionHead";
+import { evento } from "@/lib/pulso";
 
 export default function SiteNav() {
   const { d, language, setLanguage } = useLanguage();
@@ -45,7 +46,13 @@ export default function SiteNav() {
           </button>
           <nav className="nav-links" id="nav-links" aria-label={d.nav.label} data-open={open}>
             {SECTIONS.map((id) => (
-              <a key={id} className="nav-link" href={`#${id}`} onClick={() => setOpen(false)}>
+              <a
+                key={id}
+                className="nav-link"
+                href={`#${id}`}
+                onClick={() => setOpen(false)}
+                {...evento("menu", { secao: id })}
+              >
                 {"// "}
                 {d.nav.sections[id]}
                 <sup>{sectionIndex(id)}</sup>
@@ -59,6 +66,7 @@ export default function SiteNav() {
                   lang={l.htmlLang}
                   aria-pressed={language === l.code}
                   onClick={() => setLanguage(l.code)}
+                  {...(language !== l.code && evento("idioma", { idioma: l.code }))}
                 >
                   {l.label}
                 </button>

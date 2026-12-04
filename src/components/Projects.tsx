@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { PROJECTS, type Project, type ProjectCategory } from "@/lib/record";
 import SectionHead from "@/components/SectionHead";
+import { evento } from "@/lib/pulso";
 
 type Filter = "all" | ProjectCategory;
 
@@ -60,7 +61,13 @@ function Card({ project }: { project: Project }) {
           {project.url ? (
             // O link do título cobre o card inteiro (::after): clicar em qualquer ponto abre o
             // produto em outra aba. Botões e links de dentro ficam por cima e seguem funcionando.
-            <a className="card-link" href={project.url} target="_blank" rel="noopener">
+            <a
+              className="card-link"
+              href={project.url}
+              target="_blank"
+              rel="noopener"
+              {...evento("projeto", { projeto: project.id, alvo: "card" })}
+            >
               {project.name}
               <span className="sr"> ({s.newTab})</span>
             </a>
@@ -69,7 +76,15 @@ function Card({ project }: { project: Project }) {
           )}
         </h3>
         <p>{copy.summary}</p>
-        <button className="more" type="button" aria-expanded={open} aria-controls={noteId} onClick={() => setOpen((o) => !o)}>
+        <button
+          className="more"
+          type="button"
+          aria-expanded={open}
+          aria-controls={noteId}
+          onClick={() => setOpen((o) => !o)}
+          // Só ao abrir: o atributo é lido no clique, antes de o estado mudar.
+          {...(!open && evento("projeto", { projeto: project.id, alvo: "detalhes" }))}
+        >
           {open ? "−" : "+"} {s.howItWorks}
         </button>
         <p className="card-note" id={noteId} hidden={!open}>
@@ -82,12 +97,12 @@ function Card({ project }: { project: Project }) {
         </div>
         <div className="card-links">
           {project.url && (
-            <a href={project.url} target="_blank" rel="noopener">
+            <a href={project.url} target="_blank" rel="noopener" {...evento("projeto", { projeto: project.id, alvo: "site" })}>
               {host(project.url)} ↗
             </a>
           )}
           {project.repo ? (
-            <a href={project.repo} target="_blank" rel="noopener">
+            <a href={project.repo} target="_blank" rel="noopener" {...evento("projeto", { projeto: project.id, alvo: "codigo" })}>
               {s.source} ↗
             </a>
           ) : (
@@ -130,7 +145,13 @@ export default function Projects() {
         <SectionHead className="reveal" id="projetos" headline={s.headline} lead={s.lead} />
         <div className="filters" role="group" aria-label={s.filterLabel}>
           {filters.map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => choose(f)}>
+            <button
+              key={f}
+              type="button"
+              aria-pressed={filter === f}
+              onClick={() => choose(f)}
+              {...evento("filtro", { filtro: f })}
+            >
               {s.filters[f]}
               <sup>{count(f)}</sup>
             </button>

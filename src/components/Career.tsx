@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ROLES, type Role } from "@/lib/record";
 import SectionHead from "@/components/SectionHead";
+import { evento } from "@/lib/pulso";
 
 /** "2024-05" → "05/2024" */
 const month = (ym: string) => {
@@ -89,6 +90,7 @@ export default function Career() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggle(role.id)}
+                  {...(!isOpen && evento("cargo", { cargo: role.id }))}
                 >
                   <span className="tl-when">
                     {month(role.from)} – {role.to ? month(role.to) : s.present}

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CHANNELS, ROLES } from "@/lib/record";
 import OrbitScene from "@/components/OrbitScene";
+import { evento } from "@/lib/pulso";
 
 const NAME_LINES = ["João Pedro", "Vale"];
 const cv = CHANNELS.find((c) => c.id === "cv")!;
@@ -48,13 +49,13 @@ export default function Hero() {
             </span>
           </p>
           <div className="hero-cta">
-            <a className="btn btn-primary" href="#contato">
+            <a className="btn btn-primary" href="#contato" {...evento("cta", { alvo: "contato" })}>
               {h.contact} →
             </a>
-            <a className="btn btn-ghost" href={cv.href} target="_blank" rel="noopener">
+            <a className="btn btn-ghost" href={cv.href} target="_blank" rel="noopener" {...evento("cta", { alvo: "cv" })}>
               {h.downloadCv} ↓
             </a>
-            <a className="btn btn-ghost" href="#projetos">
+            <a className="btn btn-ghost" href="#projetos" {...evento("cta", { alvo: "projetos" })}>
               {h.seeProjects}
             </a>
           </div>

@@ -140,3 +140,24 @@ margem de segurança para o Android) saem do SVG; regerar todos quando ele mudar
 - Números na página são contados dos dados (`ROLES.length`, `PROJECTS.length`), não escritos à mão.
 - Logo de organização que já é o nome escrito (proporção ≥ 2,5) aparece sem o nome ao lado; o nome
   continua no texto para leitores de tela.
+
+## Métricas
+
+Visitas, seções vistas e cliques vão para o Umami da VPS (`pulso.imp-software.cloud`, configurado
+no `vps-infra`), sem cookie. O site só carrega o script (`src/components/Pulso.tsx`) e marca o que
+interessa com `evento()` (`src/lib/pulso.ts`). Eventos:
+
+| evento | propriedades | quando |
+|---|---|---|
+| `secao` | `secao` | a seção entra nos dois terços de cima da tela, uma vez por visita |
+| `cta` | `alvo`: `contato`, `cv`, `projetos` | botões da hero |
+| `menu` | `secao` | link do menu |
+| `projeto` | `projeto` (id), `alvo`: `card`, `site`, `codigo`, `detalhes` | card e links de cada produto |
+| `filtro` | `filtro` | filtro da grade de projetos |
+| `cargo` | `cargo` (id) | abrir um cargo na trajetória |
+| `contato` | `canal`: `email`, `copiar-email`, `whatsapp`, `linkedin`, `github`, `cv` | canais de contato |
+| `idioma` | `idioma` | troca de idioma |
+
+O script e a coleta têm nomes neutros (`/p.js`, `/api/p`); `script.js` e `/api/send` estão nas
+listas dos bloqueadores. Para o dono não contar a si mesmo: no console do navegador, em
+`jp-vale.dev`, `localStorage.setItem("umami.disabled", "1")`.
