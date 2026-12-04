@@ -182,6 +182,11 @@ const pt: Dict = {
           "Cadastro de pessoas e dos vínculos entre elas. A partir de uma pessoa central, calcula sozinho o grau de parentesco de todo mundo (avó, tio, primo em 2º grau), desenha a árvore genealógica navegável e reúne os aniversários num calendário.",
         note: "O cálculo de parentesco é o coração do domínio e roda sobre um grafo de vínculos em PostgreSQL. Monorepo com o schema e o contrato da API isolados em pacotes compartilhados entre a API e o front.",
       },
+      steamMetrics: {
+        summary:
+          "Analytics dos jogos da Steam além do que a loja mostra: satisfação por horas jogadas e por idioma, funil de abandono pelas conquistas, impacto de cada patch em jogadores e reviews, e rankings com histórico, dos em alta aos mais vendidos no Brasil.",
+        note: "Só APIs públicas da Steam, coletadas sob demanda: a página responde sempre do banco, e um worker em BullMQ atualiza cada fonte quando ela vence, por um cliente único que respeita o limite da loja e a cota das chaves. De hora em hora, uma amostra de jogadores forma a série histórica que a própria Steam não guarda.",
+      },
       expenseAnalyzer: {
         summary:
           "Dashboard de gastos de cartão de crédito: as faturas em CSV viram um banco de compras, a API agrega por mês e por categoria, e o front mostra em tabelas e gráficos como o gasto evolui.",
@@ -211,6 +216,11 @@ const pt: Dict = {
         summary:
           "Jogo de bombas em arena para 2 a 5 pessoas no navegador: solte bombas, quebre caixas, pegue itens e seja o último em pé. Oito personagens próprios, arena nova a cada rodada e controle por teclado ou toque.",
         note: "O servidor simula a arena a 20 quadros por segundo e transmite pelo WebSocket. O motor é puro e determinístico, e os bots enxergam exatamente o que a pessoa enxerga.",
+      },
+      fronteiras: {
+        summary:
+          "Jogo de estratégia por turnos no navegador, de 2 a 6 generais: o mapa-múndi repartido em 43 territórios, objetivos secretos ou dominação, e bots completando a mesa, numa sala com link de convite.",
+        note: "Mesma arquitetura do FDP e do dominó. Cada pessoa recebe a sala já projetada para ela, então o objetivo e as cartas dos outros nunca saem do servidor, e os bots decidem sobre essa mesma visão. O mapa é desenhado em SVG, e um teste confere que as fronteiras do desenho batem com as do motor.",
       },
       piano: {
         summary:
@@ -391,6 +401,11 @@ const en: Dict = {
           "A register of people and the ties between them. From one central person it works out everyone's degree of kinship on its own (grandmother, uncle, second cousin), draws the navigable family tree, and gathers every birthday into a calendar.",
         note: "The kinship calculation is the heart of the domain and runs over a graph of relationships in PostgreSQL. A monorepo with the schema and the API contract isolated in packages shared by the API and the front end.",
       },
+      steamMetrics: {
+        summary:
+          "Analytics for Steam games beyond what the store shows: satisfaction by hours played and by language, the drop-off funnel through achievements, the impact of each patch on players and reviews, and rankings with history, from trending games to Brazil's best sellers.",
+        note: "Only Steam's public APIs, collected on demand: the page always answers from the database, and a BullMQ worker refreshes each source when it expires, through a single client that respects the store's rate limit and the keys' quota. Every hour, a sample of player counts builds the history Steam itself doesn't keep.",
+      },
       expenseAnalyzer: {
         summary:
           "A credit-card spending dashboard: CSV statements become a purchase database, the API aggregates by month and category, and the front end shows in tables and charts how the spending evolves.",
@@ -420,6 +435,11 @@ const en: Dict = {
         summary:
           "A bomb arena game for 2 to 5 players in the browser: drop bombs, break crates, grab power-ups and be the last one standing. Eight original characters, a fresh arena every round, keyboard or touch controls.",
         note: "The server simulates the arena at 20 ticks a second and streams it over WebSocket. The engine is pure and deterministic, and the bots see exactly what a person sees.",
+      },
+      fronteiras: {
+        summary:
+          "A turn-based strategy game in the browser for 2 to 6 generals: the world map split into 43 territories, secret objectives or domination, and bots filling the table, in a room joined by invite link.",
+        note: "The same architecture as FDP and domino. Each player receives the room already projected for them, so other players' objectives and cards never leave the server, and the bots decide from that same view. The map is drawn in SVG, and a test checks that the borders in the drawing match the engine's.",
       },
       piano: {
         summary:
@@ -600,6 +620,11 @@ const es: Dict = {
           "Registro de personas y de los vínculos entre ellas. A partir de una persona central calcula solo el grado de parentesco de todos (abuela, tío, primo en segundo grado), dibuja el árbol genealógico navegable y reúne los cumpleaños en un calendario.",
         note: "El cálculo de parentesco es el corazón del dominio y corre sobre un grafo de vínculos en PostgreSQL. Monorepo con el esquema y el contrato de la API aislados en paquetes compartidos entre la API y el front.",
       },
+      steamMetrics: {
+        summary:
+          "Analítica de los juegos de Steam más allá de lo que muestra la tienda: satisfacción por horas jugadas y por idioma, embudo de abandono por logros, impacto de cada parche en jugadores y reseñas, y rankings con historial, de los que están en alza a los más vendidos en Brasil.",
+        note: "Solo APIs públicas de Steam, recolectadas bajo demanda: la página responde siempre desde la base, y un worker en BullMQ actualiza cada fuente cuando vence, mediante un cliente único que respeta el límite de la tienda y la cuota de las claves. Cada hora, una muestra de jugadores forma el historial que la propia Steam no guarda.",
+      },
       expenseAnalyzer: {
         summary:
           "Panel de gastos de tarjeta de crédito: las facturas en CSV se convierten en una base de compras, la API agrega por mes y por categoría, y el front muestra en tablas y gráficos cómo evoluciona el gasto.",
@@ -629,6 +654,11 @@ const es: Dict = {
         summary:
           "Juego de bombas en arena para 2 a 5 personas en el navegador: suelta bombas, rompe cajas, toma ítems y sé el último en pie. Ocho personajes propios, arena nueva en cada ronda y control por teclado o táctil.",
         note: "El servidor simula la arena a 20 ciclos por segundo y la transmite por WebSocket. El motor es puro y determinista, y los bots ven exactamente lo que ve la persona.",
+      },
+      fronteiras: {
+        summary:
+          "Juego de estrategia por turnos en el navegador, de 2 a 6 generales: el mapamundi repartido en 43 territorios, objetivos secretos o dominación, y bots que completan la mesa, en una sala con enlace de invitación.",
+        note: "La misma arquitectura que FDP y dominó. Cada persona recibe la sala ya proyectada para ella, así que los objetivos y las cartas de los demás nunca salen del servidor, y los bots deciden con esa misma vista. El mapa se dibuja en SVG, y una prueba verifica que las fronteras del dibujo coinciden con las del motor.",
       },
       piano: {
         summary:

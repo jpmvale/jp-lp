@@ -163,9 +163,11 @@ export type ProjectId =
   | "imoveis"
   | "expenseAnalyzer"
   | "kindred"
+  | "steamMetrics"
   | "fdp"
   | "domino"
   | "omiBomba"
+  | "fronteiras"
   | "piano"
   | "gas";
 
@@ -189,7 +191,9 @@ export interface Project {
 
 /**
  * Ordered by importance, as ranked by the owner (2026-11-02): the grid shows them
- * in this order, so the first card is always the headline product.
+ * in this order, so the first card is always the headline product. The two added
+ * on 2026-12-04 sit next to their siblings, by the owner's choice: steam-metrics
+ * closes the products block, fronteiras follows the other room games.
  */
 export const PROJECTS: Project[] = [
   {
@@ -243,6 +247,16 @@ export const PROJECTS: Project[] = [
     url: "https://kindred.imp-software.cloud",
   },
   {
+    id: "steamMetrics",
+    category: "product",
+    color: "#C4EE3A",
+    name: "steam-metrics",
+    logo: "/logos/steam-metrics.svg",
+    stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "Redis", "PostgreSQL", "Drizzle", "Recharts"],
+    repo: null,
+    url: "https://steam-metrics.imp-software.cloud",
+  },
+  {
     id: "fdp",
     category: "game",
     color: "#E0A33A",
@@ -271,6 +285,21 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Node.js", "WebSocket", "React", "Vite", "Redis"],
     repo: "https://github.com/jpmvale/omi-bomba",
     url: "https://omi-bomba.imp-software.cloud",
+  },
+  {
+    // The repository and the subdomain say `guerra`; the game calls itself Fronteiras,
+    // and that is the name a visitor meets on arrival.
+    id: "fronteiras",
+    category: "game",
+    // The logo splits its map three ways (blue, red, yellow). Red would sit beside
+    // omi-bomba's and blue on the same page as gas and piano; yellow only meets fdp's
+    // amber, and only under the games filter.
+    color: "#D9B42B",
+    name: "fronteiras",
+    logo: "/logos/fronteiras.svg",
+    stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Redis", "SVG"],
+    repo: null,
+    url: "https://guerra.imp-software.cloud",
   },
   {
     id: "piano",

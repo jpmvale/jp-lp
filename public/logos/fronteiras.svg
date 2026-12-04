@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="terra"><path d="M10 22C12 11 25 7 35 9S55 12 57 24 55 41 47 48 34 58 23 55 7 46 8 36 8 30 10 22Z"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#0b1f33"/>
+  <g clip-path="url(#terra)" stroke="#0b1f33" stroke-width="3" stroke-linejoin="round">
+    <path d="M0 0H38L33 24 40 33 0 38Z" fill="#3d7be0"/>
+    <path d="M38 0H64V36L40 33 33 24Z" fill="#d8434d"/>
+    <path d="M0 38 40 33 64 36V64H0Z" fill="#d9b42b"/>
+  </g>
+  <g stroke="#0b1f33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#0b1f33">
+    <path d="M27 47V13"/><path d="M29 13 46 19.5 29 26Z"/>
+  </g>
+  <g stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
+    <path d="M27 47V13"/><path d="M29 13 46 19.5 29 26Z"/>
+  </g>
+</svg>
