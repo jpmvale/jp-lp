@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CHANNELS, PROFILE } from "@/lib/record";
 import { sectionIndex } from "@/components/SectionHead";
+import { evento } from "@/lib/pulso";
 
 const email = CHANNELS.find((c) => c.id === "email")!;
 
@@ -39,16 +40,16 @@ export default function Contact() {
         <h2 className="big">{s.headline}</h2>
         <p className="lead">{s.lead}</p>
         <div className="mail">
-          <a href={email.href} ref={mailRef}>
+          <a href={email.href} ref={mailRef} {...evento("contato", { canal: "email" })}>
             {email.value}
           </a>
-          <button className="copy" type="button" onClick={copy} aria-live="polite">
+          <button className="copy" type="button" onClick={copy} aria-live="polite" {...evento("contato", { canal: "copiar-email" })}>
             {state === "copied" ? s.copied : state === "selected" ? s.copyFallback : s.copy}
           </button>
         </div>
         <div className="channels">
           {CHANNELS.filter((c) => c.id !== "email").map((c) => (
-            <a key={c.id} href={c.href} target="_blank" rel="noopener">
+            <a key={c.id} href={c.href} target="_blank" rel="noopener" {...evento("contato", { canal: c.id })}>
               <small>{s.channels[c.id]}</small>
               <span>{c.value} ↗</span>
             </a>

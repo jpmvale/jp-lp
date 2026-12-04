@@ -7,6 +7,7 @@ import Stack from "@/components/Stack";
 import Career from "@/components/Career";
 import Contact from "@/components/Contact";
 import SiteFooter from "@/components/SiteFooter";
+import Pulso from "@/components/Pulso";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <Pulso />
     </>
   );
 }
