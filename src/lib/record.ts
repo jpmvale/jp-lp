@@ -159,15 +159,18 @@ export const ROLES: Role[] = [
 
 export type ProjectId =
   | "coda"
+  | "impDaw"
   | "veiculos"
   | "imoveis"
   | "expenseAnalyzer"
   | "kindred"
   | "steamMetrics"
+  | "tiro"
   | "fdp"
   | "domino"
   | "omiBomba"
   | "fronteiras"
+  | "blefe"
   | "piano"
   | "gas";
 
@@ -193,7 +196,9 @@ export interface Project {
  * Ordered by importance, as ranked by the owner (2026-11-02): the grid shows them
  * in this order, so the first card is always the headline product. The two added
  * on 2026-12-04 sit next to their siblings, by the owner's choice: steam-metrics
- * closes the products block, fronteiras follows the other room games.
+ * closes the products block, fronteiras follows the other room games. On 2026-12-06
+ * the owner put the newest ones up front, each at the head of its group: imp-daw
+ * right after coda, tiro opening the games; blefe joins its room-game siblings.
  */
 export const PROJECTS: Project[] = [
   {
@@ -205,6 +210,23 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "NestJS", "Next.js", "Worker", "Docker", "Grafana Alloy", "MusicBrainz"],
     repo: null,
     url: "https://coda.imp-software.cloud",
+  },
+  {
+    // A desktop DAW, so it is the one product that does not run on the VPS: the link
+    // opens Imp LITE, its browser version on GitHub Pages, and the full app ships
+    // as releases on the repository.
+    id: "impDaw",
+    category: "product",
+    // The app's theme has two accents, orange and blue. Orange would put three warm
+    // covers in a row on the first page, between coda's and veiculos's.
+    color: "#4FC3F7",
+    name: "imp-daw",
+    // No icon in the repository and the favicon is a plain square, so the logo is the
+    // wordmark the app itself draws: "imp", bold, in its accent orange.
+    logo: "/logos/imp-daw.svg",
+    stack: ["C++20", "JUCE", "Tracktion Engine", "CMake", "TypeScript", "Vite", "Web Audio", "GitHub Actions"],
+    repo: "https://github.com/jpmvale/imp-daw",
+    url: "https://jpmvale.github.io/imp-daw/",
   },
   {
     id: "veiculos",
@@ -257,6 +279,19 @@ export const PROJECTS: Project[] = [
     url: "https://steam-metrics.imp-software.cloud",
   },
   {
+    id: "tiro",
+    category: "game",
+    // The logo is an orange crosshair, but the game is Orange × Blue, and at the head
+    // of the games filter orange would sit beside fdp's amber, with omi-bomba's red on
+    // the same page.
+    color: "#4CC3FF",
+    name: "tiro",
+    logo: "/logos/tiro.svg",
+    stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "Web Audio", "SQLite", "Docker"],
+    repo: null,
+    url: "https://tiro.imp-software.cloud",
+  },
+  {
     id: "fdp",
     category: "game",
     color: "#E0A33A",
@@ -300,6 +335,18 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Redis", "SVG"],
     repo: null,
     url: "https://guerra.imp-software.cloud",
+  },
+  {
+    id: "blefe",
+    category: "game",
+    // The same amber as fdp: both use the Nocturne design system. They never share a
+    // page, under any filter.
+    color: "#E0A33A",
+    name: "blefe",
+    logo: "/logos/blefe.svg",
+    stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Redis", "Zod"],
+    repo: "https://github.com/jpmvale/blefe",
+    url: "https://blefe.imp-software.cloud",
   },
   {
     id: "piano",

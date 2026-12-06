@@ -177,6 +177,11 @@ const pt: Dict = {
           "Rede social de avaliação de mídias, um Letterboxd da música. Notas de 0,0 a 10,0, resenhas e o histórico de como a sua opinião sobre uma obra muda com o tempo, num feed do que quem você segue está avaliando.",
         note: "API e worker em NestJS compartilhando os mesmos módulos de domínio, front em Next.js. O catálogo é canônico e cresce guiado por interesse real: importa discografias da MusicBrainz sob demanda e enriquece com capas e biografias. Métricas e logs em Grafana Alloy.",
       },
+      impDaw: {
+        summary:
+          "DAW de código aberto para macOS, Windows e Linux, com o essencial do FL Studio e do Ableton num app gratuito: piano roll, step sequencer, sintetizadores, efeitos, plugins VST3 e AU, gravação e exportação. Uma versão leve roda no navegador e abre os mesmos projetos.",
+        note: "Feito em C++ sobre o JUCE e o Tracktion Engine. Os instrumentos e os kits de bateria são gerados pelo próprio app, sem amostras de terceiros, e os testes renderizam áudio de verdade e conferem o resultado. A cada push, o CI compila os três sistemas e publica a versão web, em TypeScript sobre Web Audio, no GitHub Pages.",
+      },
       kindred: {
         summary:
           "Cadastro de pessoas e dos vínculos entre elas. A partir de uma pessoa central, calcula sozinho o grau de parentesco de todo mundo (avó, tio, primo em 2º grau), desenha a árvore genealógica navegável e reúne os aniversários num calendário.",
@@ -202,6 +207,11 @@ const pt: Dict = {
           "Centralizador de imóveis à venda: cadastro, tabela com busca e ordenação, e um mapa com cada imóvel plotado pela sua coordenada.",
         note: "API em NestJS e front em Next.js sobre Postgres com Drizzle, no mesmo formato de monorepo dos projetos irmãos. O cadastro é manual hoje e o modelo de dados já foi desenhado para receber um crawler depois.",
       },
+      tiro: {
+        summary:
+          "FPS multiplayer no navegador, rápido e low-poly: oito mapas, modos como captura de bandeira, dominação e corrida armamentista, bots completando as salas e controle por toque no celular.",
+        note: "O servidor é autoritativo e roda a 60 Hz: posição, munição e dano são calculados nele, com compensação de lag nos tiros, enquanto o cliente prevê o próprio movimento e se corrige pelo servidor. Física, armas e mapas são o mesmo código nos dois lados, todo o som é sintetizado na hora, e um deploy devolve cada jogador à mesma sala.",
+      },
       fdp: {
         summary:
           "Jogo de cartas de vazas, aposta e blefe para 2 a 8 pessoas, cada uma no próprio aparelho, numa sala com código de convite. Da família do Fodinha: a soma das apostas nunca fecha com as vazas, então alguém sempre se dá mal.",
@@ -221,6 +231,11 @@ const pt: Dict = {
         summary:
           "Jogo de estratégia por turnos no navegador, de 2 a 6 generais: o mapa-múndi repartido em 43 territórios, objetivos secretos ou dominação, e bots completando a mesa, numa sala com link de convite.",
         note: "Mesma arquitetura do FDP e do dominó. Cada pessoa recebe a sala já projetada para ela, então o objetivo e as cartas dos outros nunca saem do servidor, e os bots decidem sobre essa mesma visão. O mapa é desenhado em SVG, e um teste confere que as fronteiras do desenho batem com as do motor.",
+      },
+      blefe: {
+        summary:
+          "Jogo de cartas de blefe no navegador, de 2 a 6 pessoas: cada um tem duas cartas viradas e diz ser o personagem que quiser. Quem duvida errado perde, e quem é pego no blefe também. Sala com link de convite, chat e bots.",
+        note: "Mesma arquitetura do dominó e do fronteiras. A vez é uma máquina de estados com janelas de resposta simultâneas, em que todos podem duvidar ou bloquear ao mesmo tempo, e toda decisão tem prazo, então a partida nunca trava. Os testes jogam mil partidas aleatórias conferindo que nenhuma carta oculta vaza para a visão de outro jogador.",
       },
       piano: {
         summary:
@@ -396,6 +411,11 @@ const en: Dict = {
           "A social network for rating media, a Letterboxd for music. Scores from 0.0 to 10.0, reviews, and the history of how your opinion on a work changes over time, in a feed of what the people you follow are rating.",
         note: "A NestJS API and worker sharing the same domain modules, with a Next.js front end. The catalogue is canonical and grows on real demand: it imports discographies from MusicBrainz on request and enriches them with covers and biographies. Metrics and logs through Grafana Alloy.",
       },
+      impDaw: {
+        summary:
+          "An open-source DAW for macOS, Windows and Linux, with the essentials of FL Studio and Ableton in a free app: piano roll, step sequencer, synths, effects, VST3 and AU plugins, recording and export. A lighter version runs in the browser and opens the same projects.",
+        note: "Written in C++ on JUCE and Tracktion Engine. The instruments and drum kits are generated by the app itself, with no third-party samples, and the tests render real audio and check the result. On every push, CI builds all three platforms and publishes the web version, TypeScript on Web Audio, to GitHub Pages.",
+      },
       kindred: {
         summary:
           "A register of people and the ties between them. From one central person it works out everyone's degree of kinship on its own (grandmother, uncle, second cousin), draws the navigable family tree, and gathers every birthday into a calendar.",
@@ -421,6 +441,11 @@ const en: Dict = {
           "A hub for properties for sale: listings, a table with search and sorting, and a map with every property plotted at its coordinates.",
         note: "NestJS API and Next.js front end over Postgres with Drizzle, in the same monorepo shape as its sibling projects. Listings are entered by hand today, and the data model was designed to take a crawler later.",
       },
+      tiro: {
+        summary:
+          "A fast, low-poly multiplayer FPS in the browser: eight maps, modes such as capture the flag, domination and gun game, bots filling the rooms, and touch controls on phones.",
+        note: "The server is authoritative and runs at 60 Hz: position, ammo and damage are computed there, with lag compensation on shots, while the client predicts its own movement and reconciles with the server. Physics, weapons and maps are the same code on both sides, every sound is synthesized on the fly, and a deploy puts each player back in the same room.",
+      },
       fdp: {
         summary:
           "A trick-taking card game of bidding and bluffing for 2 to 8 players, each on their own device, in a room joined by invite code. From the Fodinha family: the bids can never add up to the tricks, so someone always loses.",
@@ -440,6 +465,11 @@ const en: Dict = {
         summary:
           "A turn-based strategy game in the browser for 2 to 6 generals: the world map split into 43 territories, secret objectives or domination, and bots filling the table, in a room joined by invite link.",
         note: "The same architecture as FDP and domino. Each player receives the room already projected for them, so other players' objectives and cards never leave the server, and the bots decide from that same view. The map is drawn in SVG, and a test checks that the borders in the drawing match the engine's.",
+      },
+      blefe: {
+        summary:
+          "A bluffing card game in the browser for 2 to 6 people: everyone holds two face-down cards and claims to be whichever character they like. Call a bluff wrongly and you lose; get caught bluffing and you lose too. Invite-link rooms, chat and bots.",
+        note: "The same architecture as domino and fronteiras. Each turn is a state machine with simultaneous response windows, where anyone can challenge or block at once, and every decision has a deadline, so a match never stalls. The tests play a thousand random matches, checking that no hidden card leaks into another player's view.",
       },
       piano: {
         summary:
@@ -615,6 +645,11 @@ const es: Dict = {
           "Red social de evaluación de medios, un Letterboxd de la música. Notas de 0,0 a 10,0, reseñas y el historial de cómo tu opinión sobre una obra cambia con el tiempo, en un feed de lo que evalúa la gente que sigues.",
         note: "API y worker en NestJS compartiendo los mismos módulos de dominio, front en Next.js. El catálogo es canónico y crece guiado por interés real: importa discografías de MusicBrainz bajo demanda y las enriquece con portadas y biografías. Métricas y logs en Grafana Alloy.",
       },
+      impDaw: {
+        summary:
+          "DAW de código abierto para macOS, Windows y Linux, con lo esencial de FL Studio y Ableton en una app gratuita: piano roll, step sequencer, sintetizadores, efectos, plugins VST3 y AU, grabación y exportación. Una versión ligera corre en el navegador y abre los mismos proyectos.",
+        note: "Hecho en C++ sobre JUCE y Tracktion Engine. Los instrumentos y los kits de batería los genera la propia app, sin muestras de terceros, y las pruebas renderizan audio real y verifican el resultado. En cada push, el CI compila los tres sistemas y publica la versión web, en TypeScript sobre Web Audio, en GitHub Pages.",
+      },
       kindred: {
         summary:
           "Registro de personas y de los vínculos entre ellas. A partir de una persona central calcula solo el grado de parentesco de todos (abuela, tío, primo en segundo grado), dibuja el árbol genealógico navegable y reúne los cumpleaños en un calendario.",
@@ -640,6 +675,11 @@ const es: Dict = {
           "Centralizador de inmuebles en venta: registro, tabla con búsqueda y orden, y un mapa con cada inmueble ubicado por su coordenada.",
         note: "API en NestJS y front en Next.js sobre Postgres con Drizzle, con el mismo formato de monorepo que sus proyectos hermanos. El registro hoy es manual y el modelo de datos ya está pensado para recibir un crawler más adelante.",
       },
+      tiro: {
+        summary:
+          "FPS multijugador en el navegador, rápido y low-poly: ocho mapas, modos como captura la bandera, dominación y carrera de armas, bots que completan las salas y controles táctiles en el móvil.",
+        note: "El servidor es autoritativo y corre a 60 Hz: posición, munición y daño se calculan en él, con compensación de lag en los disparos, mientras el cliente predice su propio movimiento y se corrige con el servidor. Física, armas y mapas son el mismo código en ambos lados, todo el sonido se sintetiza al momento y un deploy devuelve a cada jugador a la misma sala.",
+      },
       fdp: {
         summary:
           "Juego de cartas de bazas, apuestas y blufeo para 2 a 8 personas, cada una en su propio dispositivo, en una sala con código de invitación. De la familia del Fodinha: la suma de las apuestas nunca cierra con las bazas, así que siempre alguien pierde.",
@@ -659,6 +699,11 @@ const es: Dict = {
         summary:
           "Juego de estrategia por turnos en el navegador, de 2 a 6 generales: el mapamundi repartido en 43 territorios, objetivos secretos o dominación, y bots que completan la mesa, en una sala con enlace de invitación.",
         note: "La misma arquitectura que FDP y dominó. Cada persona recibe la sala ya proyectada para ella, así que los objetivos y las cartas de los demás nunca salen del servidor, y los bots deciden con esa misma vista. El mapa se dibuja en SVG, y una prueba verifica que las fronteras del dibujo coinciden con las del motor.",
+      },
+      blefe: {
+        summary:
+          "Juego de cartas de farol en el navegador, de 2 a 6 personas: cada uno tiene dos cartas boca abajo y dice ser el personaje que quiera. Quien duda sin razón pierde, y quien es descubierto en un farol, también. Sala con enlace de invitación, chat y bots.",
+        note: "La misma arquitectura que el dominó y fronteiras. Cada turno es una máquina de estados con ventanas de respuesta simultáneas, en las que todos pueden dudar o bloquear a la vez, y cada decisión tiene un plazo, así que la partida nunca se traba. Las pruebas juegan mil partidas aleatorias verificando que ninguna carta oculta se filtre a la vista de otro jugador.",
       },
       piano: {
         summary:
