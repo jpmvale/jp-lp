@@ -212,6 +212,16 @@ const pt: Dict = {
           "FPS multiplayer no navegador, rápido e low-poly: oito mapas, modos como captura de bandeira, dominação e corrida armamentista, bots completando as salas e controle por toque no celular.",
         note: "O servidor é autoritativo e roda a 60 Hz: posição, munição e dano são calculados nele, com compensação de lag nos tiros, enquanto o cliente prevê o próprio movimento e se corrige pelo servidor. Física, armas e mapas são o mesmo código nos dois lados, todo o som é sintetizado na hora, e um deploy devolve cada jogador à mesma sala.",
       },
+      brasa: {
+        summary:
+          "Jogo de sobrevivência noturna no navegador, sozinho ou com até 6 pessoas: manter a fogueira acesa noite após noite numa mata brasileira com folclore próprio, chefes a cada dez noites e o Vulto, que aprende a cada fuga.",
+        note: "A simulação é o mesmo código no servidor e no cliente: a partida cooperativa roda no servidor, e o cliente prevê o próprio movimento. Tudo é gerado no código, sem nenhum arquivo de imagem ou de som, da mata e dos bonecos animados à trilha de viola e zabumba, que muda de clima sozinha quando o perigo chega.",
+      },
+      assassino: {
+        summary:
+          "Jogo de dedução em primeira pessoa no navegador: inocentes, policiais e assassinos numa fazenda à noite ou num subúrbio. Cada rodada sorteia papéis e codinomes, então ninguém sabe quem é quem, e quem morre vira fantasma.",
+        note: "Mesma base do tiro, com outra divisão de autoridade: o movimento vem do cliente, e o servidor confere a velocidade e corrige teleportes, enquanto facadas, arremessos, tiros e itens são decididos no servidor. A voz por proximidade é WebRTC direto entre os navegadores, com o volume caindo com a distância e vindo do lado de quem fala.",
+      },
       fdp: {
         summary:
           "Jogo de cartas de vazas, aposta e blefe para 2 a 8 pessoas, cada uma no próprio aparelho, numa sala com código de convite. Da família do Fodinha: a soma das apostas nunca fecha com as vazas, então alguém sempre se dá mal.",
@@ -446,6 +456,16 @@ const en: Dict = {
           "A fast, low-poly multiplayer FPS in the browser: eight maps, modes such as capture the flag, domination and gun game, bots filling the rooms, and touch controls on phones.",
         note: "The server is authoritative and runs at 60 Hz: position, ammo and damage are computed there, with lag compensation on shots, while the client predicts its own movement and reconciles with the server. Physics, weapons and maps are the same code on both sides, every sound is synthesized on the fly, and a deploy puts each player back in the same room.",
       },
+      brasa: {
+        summary:
+          "A night-survival game in the browser, solo or with up to 6 people: keep the campfire burning night after night in a Brazilian forest with its own folklore, a boss every ten nights, and the Vulto, a shadow that learns from every retreat.",
+        note: "The simulation is the same code on server and client: the co-op match runs on the server, and the client predicts its own movement. Everything is generated in code, with no image or sound files, from the forest and the animated characters to a viola-and-zabumba soundtrack that changes mood on its own when danger comes near.",
+      },
+      assassino: {
+        summary:
+          "A first-person deduction game in the browser: innocents, police and murderers on a farm at night or in a suburb. Each round draws roles and code names, so nobody knows who is who, and the dead become ghosts.",
+        note: "Built on tiro's base with a different split of authority: movement comes from the client, with the server checking speed and correcting teleports, while stabs, throws, shots and items are decided on the server. Proximity voice is WebRTC directly between browsers, with volume falling off with distance and coming from the speaker's side.",
+      },
       fdp: {
         summary:
           "A trick-taking card game of bidding and bluffing for 2 to 8 players, each on their own device, in a room joined by invite code. From the Fodinha family: the bids can never add up to the tricks, so someone always loses.",
@@ -679,6 +699,16 @@ const es: Dict = {
         summary:
           "FPS multijugador en el navegador, rápido y low-poly: ocho mapas, modos como captura la bandera, dominación y carrera de armas, bots que completan las salas y controles táctiles en el móvil.",
         note: "El servidor es autoritativo y corre a 60 Hz: posición, munición y daño se calculan en él, con compensación de lag en los disparos, mientras el cliente predice su propio movimiento y se corrige con el servidor. Física, armas y mapas son el mismo código en ambos lados, todo el sonido se sintetiza al momento y un deploy devuelve a cada jugador a la misma sala.",
+      },
+      brasa: {
+        summary:
+          "Juego de supervivencia nocturna en el navegador, en solitario o con hasta 6 personas: mantener la hoguera encendida noche tras noche en un bosque brasileño con folclore propio, jefes cada diez noches y el Vulto, una sombra que aprende de cada huida.",
+        note: "La simulación es el mismo código en el servidor y en el cliente: la partida cooperativa corre en el servidor, y el cliente predice su propio movimiento. Todo se genera en el código, sin ningún archivo de imagen ni de sonido, desde el bosque y los personajes animados hasta la banda sonora de viola y zabumba, que cambia de clima sola cuando llega el peligro.",
+      },
+      assassino: {
+        summary:
+          "Juego de deducción en primera persona en el navegador: inocentes, policías y asesinos en una hacienda de noche o en un suburbio. Cada ronda sortea papeles y nombres en clave, así que nadie sabe quién es quién, y quien muere se vuelve fantasma.",
+        note: "La misma base que tiro, con otro reparto de autoridad: el movimiento viene del cliente y el servidor verifica la velocidad y corrige teletransportes, mientras que puñaladas, lanzamientos, disparos e ítems se deciden en el servidor. La voz por proximidad es WebRTC directo entre los navegadores, con el volumen cayendo con la distancia y llegando desde el lado de quien habla.",
       },
       fdp: {
         summary:

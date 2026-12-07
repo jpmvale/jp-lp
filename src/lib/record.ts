@@ -166,6 +166,8 @@ export type ProjectId =
   | "kindred"
   | "steamMetrics"
   | "tiro"
+  | "brasa"
+  | "assassino"
   | "fdp"
   | "domino"
   | "omiBomba"
@@ -199,6 +201,7 @@ export interface Project {
  * closes the products block, fronteiras follows the other room games. On 2026-12-06
  * the owner put the newest ones up front, each at the head of its group: imp-daw
  * right after coda, tiro opening the games; blefe joins its room-game siblings.
+ * brasa and assassino (2026-12-07) follow tiro, the game whose base they share.
  */
 export const PROJECTS: Project[] = [
   {
@@ -290,6 +293,29 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "Web Audio", "SQLite", "Docker"],
     repo: null,
     url: "https://tiro.imp-software.cloud",
+  },
+  {
+    id: "brasa",
+    category: "game",
+    color: "#E2582A",
+    name: "brasa",
+    logo: "/logos/brasa.svg",
+    stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "Web Audio", "Docker"],
+    repo: null,
+    url: "https://brasa.imp-software.cloud",
+  },
+  {
+    id: "assassino",
+    category: "game",
+    // The logo is a red knife, but the game paints its three roles: innocents green,
+    // police blue, murderers red. Red would sit beside brasa's flame and blue beside
+    // tiro, so the cover takes the innocents' green.
+    color: "#7FD17F",
+    name: "assassino",
+    logo: "/logos/assassino.svg",
+    stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "WebRTC", "Web Audio", "Docker"],
+    repo: null,
+    url: "https://assassino.imp-software.cloud",
   },
   {
     id: "fdp",
