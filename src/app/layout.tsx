@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 const description =
-  "Engenheiro e arquiteto de software: sistemas distribuídos, arquitetura orientada a eventos, agentes de IA em produção e dez produtos próprios no ar.";
+  "Engenheiro e arquiteto de software: sistemas distribuídos, arquitetura orientada a eventos, agentes de IA em produção e produtos e jogos próprios no ar.";
 
 export const metadata: Metadata = {
   title: "João Pedro Vale | Engenheiro de Software",

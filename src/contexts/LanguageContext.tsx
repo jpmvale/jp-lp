@@ -128,13 +128,14 @@ const pt: Dict = {
   },
   s1: {
     body: [
-      "Construo software profissionalmente desde 2017. Hoje sou engenheiro de software sênior na Trafilea, um grupo internacional de e-commerce com marcas nos Estados Unidos. Lá trabalho numa plataforma SaaS multi-tenant: infraestrutura isolada provisionada automaticamente para cada loja, microsserviços em Go e TypeScript sobre AWS e a disciplina de manter tudo isso de pé, do ambiente de desenvolvimento até a produção.",
-      "Comecei com realidade virtual e jogos e, desde então, passei por software house, produto de dados públicos, mineradora, logística e e-commerce. Meu foco é back end e arquitetura: desenho sistemas distribuídos e orientados a eventos, e assumo o front end quando o produto pede.",
+      "Construo software profissionalmente desde 2017. Hoje sou engenheiro de software sênior na Trafilea, um grupo internacional de e-commerce dono de marcas como a Shapermint. Lá trabalho na infraestrutura e no core do Trafiflow, uma plataforma SaaS multi-tenant de e-commerce: infraestrutura isolada provisionada automaticamente para cada loja e microsserviços em Go e TypeScript sobre AWS e Terraform.",
+      "Meu foco é back end e arquitetura: sistemas distribuídos e orientados a eventos, infraestrutura como código e a parte menos visível de manter tudo estável em produção. Na LWSA, cuidei do motor de rastreio da Melhor Envio, com mais de 25 milhões de atualizações por mês e integrações com 8 transportadoras.",
+      "Comecei com realidade virtual e jogos e, desde então, passei por software house, consultoria, um produto de dados públicos de mineração e o setor ferroviário da Vale. Sou formado em Engenharia da Computação pela UEMA e cursei parte do mestrado em Informática da PUC-Rio, com foco em machine learning.",
     ],
     features: [
       "Arquitetura orientada a eventos em escala de dezenas de milhões de eventos por mês",
       "Agentes de IA em produção: MCP, tool calling e orquestração",
-      "Back end em Node.js/NestJS, Golang, Python, PHP e C#",
+      "Back end em Node.js/NestJS, Go, Python, PHP e C#",
       "Coleta e extração de dados de fontes públicas em larga escala",
       "Nove posições em oito organizações desde 2017",
       "Português nativo, inglês avançado, espanhol intermediário",
@@ -282,47 +283,47 @@ const pt: Dict = {
       trafilea: {
         title: "Engenheiro de Software Sênior",
         summary:
-          "Trafiflow, a plataforma SaaS multi-tenant de e-commerce da Trafilea, em fase final antes do lançamento. Provisionamento automatizado de lojas em infraestrutura isolada via Terraform, que levou o onboarding de 2 horas para 25 minutos, e mais de 30 microsserviços do core, de produtos e checkout a frete e cupons.",
-      },
-      alergocenter: {
-        title: "Consultor de Software Sênior",
-        summary:
-          "Consultoria para uma clínica: três sistemas full stack projetados do zero para automatizar os fluxos administrativos que o software legado não cobria, incluindo uma ferramenta de geração e gestão de orçamentos em PDF. Ciclo completo, do levantamento com os usuários internos até o deploy.",
+          "Trafiflow, a plataforma SaaS multi-tenant de e-commerce da Trafilea, em fase final antes do lançamento. Provisionamento automatizado de lojas em infraestrutura isolada via Terraform/Terragrunt, que levou o onboarding de 2 horas para 25 minutos, e mais de 30 microsserviços do core, de produtos e checkout a frete e cupons.",
       },
       melhorEnvio: {
-        title: "Desenvolvedor Sênior",
+        title: "Desenvolvedor Backend Sênior",
         summary:
-          "Motor de rastreio da Melhor Envio, com mais de 25 milhões de atualizações de entregas por mês. Integrações com 8 grandes transportadoras e um dicionário de eventos que normaliza as mensagens de cada uma em status únicos, sobre uma arquitetura orientada a eventos em AWS.",
+          "Motor de rastreio da Melhor Envio, com mais de 25 milhões de atualizações de entregas por mês. Integrações com 8 grandes transportadoras e um dicionário de eventos que normaliza as mensagens de cada uma em status únicos, sobre uma arquitetura orientada a eventos na AWS.",
+      },
+      alergocenter: {
+        title: "Consultor de Software Sênior (meio período)",
+        summary:
+          "Consultoria para uma clínica: três sistemas full stack projetados do zero para os fluxos que o software legado não cobria, de orçamentos em PDF à vacinação domiciliar e a um CRM de visitação médica. Ciclo completo como desenvolvedor único, do levantamento com os usuários internos até o deploy.",
       },
       tegra: {
-        title: "Desenvolvedor Back End",
+        title: "Desenvolvedor Full Stack Sênior",
         summary:
-          "Software house: projetos do zero, um atrás do outro. Crawlers, APIs, microsserviços, monolitos e aplicações serverless, com front end quando o projeto pedia.",
+          "Software house: sistemas feitos do zero, um atrás do outro, para clientes de vários setores. Mais de 8 sistemas entregues de ponta a ponta, entre microsserviços, monólitos modulares, aplicações serverless e crawlers, com front end em React quando o projeto pedia.",
       },
       jazida: {
-        title: "Desenvolvedor Back End",
+        title: "Desenvolvedor Backend",
         summary:
-          "Produto que centraliza os dados públicos de mineração do Brasil. Monolito Node.js e microsserviços, com coleta automatizada do Diário Oficial da União e extração de processos minerários de fontes governamentais.",
+          "Produto que centraliza os dados públicos de mineração do Brasil. NLP para identificar obrigações, multas e prazos no Diário Oficial da União, com treinamento supervisionado por especialistas, crawlers que extraem dados de PDFs e fontes governamentais, e APIs em Node.js para os assinantes.",
       },
       valeFullStack: {
-        title: "Desenvolvedor Full Stack",
+        title: "Desenvolvedor Full Stack Júnior",
         summary:
-          "Sistemas de gestão para engenheiros ferroviários e análise de dados ferroviários com Python e Pandas, em paralelo à manutenção dos sistemas .NET existentes.",
+          "Telemetria da malha ferroviária para manutenção preditiva, modernização de aplicações legadas com Node.js e React, dashboards no Power BI e análise de dados de sensores com Python e Pandas, além da manutenção dos sistemas .NET.",
       },
       valeIntern: {
-        title: "Estagiário de Desenvolvimento",
+        title: "Estagiário de Desenvolvimento de Software",
         summary:
-          "Primeiro contato profissional com desenvolvimento: aplicações em .NET Framework, interfaces em HTML, CSS e JavaScript puro, e análise de dados com Python.",
+          "Aplicações web em .NET Framework e .NET Core com HTML, CSS, JavaScript e jQuery, um sistema de controle das peças sobressalentes da ferrovia e análise de dados com Python e Pandas para os engenheiros ferroviários.",
       },
       senac: {
         title: "Professor de Desenvolvimento de Jogos",
         summary:
-          "Turmas fixas de criação de jogos do zero com Unity 3D, além de palestras sobre carreira e mercado de jogos em escolas, faculdades e shoppings.",
+          "Turmas fixas de criação de jogos do zero com Unity e C#, da lógica de programação à publicação, além de palestras sobre carreira e mercado de jogos em escolas, faculdades, shoppings e eventos.",
       },
       educvr: {
-        title: "Desenvolvedor de Jogos (freelance)",
+        title: "Desenvolvedor Unity 3D – VR (freelance)",
         summary:
-          "Cenários de realidade virtual em Unity 3D com Google Cardboard, simulando os laboratórios de Física I, II e III para uso educacional.",
+          "Mais de 9 experimentos dos laboratórios de Física I, II e III em realidade virtual, com Unity 3D e Google Cardboard, da modelagem no Blender aos scripts em C#, otimizados para rodar em celulares.",
       },
     },
   },
@@ -372,13 +373,14 @@ const en: Dict = {
   },
   s1: {
     body: [
-      "I have been building software professionally since 2017. Today I am a senior software engineer at Trafilea, an international e-commerce group with brands in the United States. There I work on a multi-tenant SaaS platform: isolated infrastructure provisioned automatically for every store, Go and TypeScript microservices on AWS, and the discipline of keeping all of it standing, from the development environment to production.",
-      "I started out in virtual reality and games, and since then I have worked in a software house, a public-data product, a mining company, logistics and e-commerce. My focus is back end and architecture: I design distributed, event-driven systems, and I take on the front end when the product calls for it.",
+      "I have been building software professionally since 2017. Today I am a senior software engineer at Trafilea, an international e-commerce group behind brands such as Shapermint. There I work on the infrastructure and core of Trafiflow, a multi-tenant e-commerce SaaS platform: isolated infrastructure provisioned automatically for each store, and microservices in Go and TypeScript on AWS and Terraform.",
+      "My focus is back end and architecture: distributed, event-driven systems, infrastructure as code, and the less visible work of keeping everything stable in production. At LWSA, I owned Melhor Envio's tracking engine, handling more than 25 million updates a month and integrations with 8 carriers.",
+      "I started out in virtual reality and games, and since then I have worked at a software house, in consulting, on a public mining-data product and in Vale's railway operations. I hold a B.S. in Computer Engineering from UEMA and completed part of an M.Sc. in Informatics at PUC-Rio, focused on machine learning.",
     ],
     features: [
       "Event-driven architecture at a scale of tens of millions of events a month",
       "AI agents in production: MCP, tool calling and orchestration",
-      "Back end in Node.js/NestJS, Golang, Python, PHP and C#",
+      "Back end in Node.js/NestJS, Go, Python, PHP and C#",
       "Large-scale collection and extraction of public data",
       "Nine positions across eight organisations since 2017",
       "Native Portuguese, advanced English, intermediate Spanish",
@@ -526,47 +528,47 @@ const en: Dict = {
       trafilea: {
         title: "Senior Software Engineer",
         summary:
-          "Trafiflow, Trafilea's multi-tenant e-commerce SaaS platform, now in its final stretch before launch. Automated store provisioning on isolated infrastructure via Terraform, which cut onboarding from 2 hours to 25 minutes, and 30+ core microservices, from products and checkout to shipping and coupons.",
-      },
-      alergocenter: {
-        title: "Senior Software Consultant",
-        summary:
-          "Consulting for a clinic: three full-stack systems designed from scratch to automate the administrative workflows the legacy software never covered, including a tool that generates and manages quotes as PDFs. The full cycle, from gathering requirements with internal users to the deploy.",
+          "Trafiflow, Trafilea's multi-tenant e-commerce SaaS platform, in its final stage before launch. Automated store provisioning on isolated infrastructure with Terraform/Terragrunt, which cut onboarding from 2 hours to 25 minutes, and more than 30 core microservices, from products and checkout to shipping and coupons.",
       },
       melhorEnvio: {
-        title: "Senior Developer",
+        title: "Senior Backend Developer",
         summary:
-          "Melhor Envio's tracking engine, processing more than 25 million shipment updates a month. Integrations with 8 major carriers and an event dictionary that normalises each one's messages into shared statuses, on an event-driven architecture on AWS.",
+          "Melhor Envio's tracking engine, with more than 25 million shipment updates a month. Integrations with 8 major carriers and an event dictionary that normalises each one's messages into unified statuses, on an event-driven architecture on AWS.",
+      },
+      alergocenter: {
+        title: "Senior Software Consultant (part-time)",
+        summary:
+          "Consulting for a clinic: three full-stack systems designed from scratch for the workflows the legacy software did not cover, from PDF quotes to home vaccination and a medical visit CRM. The full cycle as sole developer, from requirements with internal users to deployment.",
       },
       tegra: {
-        title: "Backend Developer",
+        title: "Senior Full Stack Developer",
         summary:
-          "Software house: projects from scratch, one after another. Crawlers, APIs, microservices, monoliths and serverless applications, with front end whenever the project called for it.",
+          "Software house: systems built from scratch, one after another, for clients across several industries. More than 8 systems delivered end to end, across microservices, modular monoliths, serverless applications and crawlers, with a React front end when the project called for it.",
       },
       jazida: {
         title: "Backend Developer",
         summary:
-          "A product centralising Brazil's public mining data. Node.js monolith and microservices, with automated collection from the Official Gazette and extraction of mining records from government sources.",
+          "A product that centralises Brazil's public mining data. NLP to identify obligations, fines and deadlines in the Official Gazette, with supervised training by specialists, crawlers extracting data from PDFs and government sources, and Node.js APIs for subscribers.",
       },
       valeFullStack: {
-        title: "Full Stack Developer",
+        title: "Junior Full Stack Developer",
         summary:
-          "Management systems for railway engineers and railway data analysis with Python and Pandas, alongside maintenance of the existing .NET systems.",
+          "Railway telemetry for predictive maintenance, modernisation of legacy applications with Node.js and React, Power BI dashboards and sensor data analysis with Python and Pandas, alongside maintenance of the .NET systems.",
       },
       valeIntern: {
-        title: "Development Intern",
+        title: "Software Development Intern",
         summary:
-          "First professional contact with development: .NET Framework applications, interfaces in plain HTML, CSS and JavaScript, and data analysis with Python.",
+          ".NET Framework and .NET Core web applications with HTML, CSS, JavaScript and jQuery, a system to control the railway's spare parts, and data analysis with Python and Pandas for railway engineers.",
       },
       senac: {
-        title: "Game Development Teacher",
+        title: "Game Development Instructor",
         summary:
-          "Regular classes building games from scratch with Unity 3D, plus talks on careers and the games market at schools, colleges and malls.",
+          "Regular classes building games from scratch with Unity and C#, from programming logic to publishing, plus talks on careers and the games market at schools, colleges, malls and events.",
       },
       educvr: {
-        title: "Game Developer (freelance)",
+        title: "Unity 3D VR Developer (freelance)",
         summary:
-          "Virtual reality scenes in Unity 3D with Google Cardboard, simulating the Physics I, II and III laboratories for educational use.",
+          "More than 9 experiments from the Physics I, II and III labs in virtual reality, with Unity 3D and Google Cardboard, from modelling in Blender to C# scripts, optimised to run on phones.",
       },
     },
   },
@@ -616,13 +618,14 @@ const es: Dict = {
   },
   s1: {
     body: [
-      "Construyo software profesionalmente desde 2017. Hoy soy ingeniero de software senior en Trafilea, un grupo internacional de e-commerce con marcas en Estados Unidos. Allí trabajo en una plataforma SaaS multi-tenant: infraestructura aislada aprovisionada automáticamente para cada tienda, microservicios en Go y TypeScript sobre AWS y la disciplina de mantener todo eso en pie, del entorno de desarrollo hasta producción.",
-      "Empecé con realidad virtual y juegos y, desde entonces, pasé por una software house, un producto de datos públicos, una minera, logística y e-commerce. Mi foco es el back end y la arquitectura: diseño sistemas distribuidos y orientados a eventos, y asumo el front end cuando el producto lo pide.",
+      "Construyo software profesionalmente desde 2017. Hoy soy ingeniero de software senior en Trafilea, un grupo internacional de e-commerce dueño de marcas como Shapermint. Allí trabajo en la infraestructura y el core de Trafiflow, una plataforma SaaS multi-tenant de e-commerce: infraestructura aislada provisionada automáticamente para cada tienda y microservicios en Go y TypeScript sobre AWS y Terraform.",
+      "Mi foco es el back end y la arquitectura: sistemas distribuidos y orientados a eventos, infraestructura como código y la parte menos visible de mantener todo estable en producción. En LWSA me encargué del motor de rastreo de Melhor Envio, con más de 25 millones de actualizaciones al mes e integraciones con 8 transportadoras.",
+      "Empecé con realidad virtual y videojuegos y, desde entonces, pasé por una software house, consultoría, un producto de datos públicos de minería y el sector ferroviario de Vale. Soy ingeniero en Computación por la UEMA y cursé parte de la maestría en Informática de la PUC-Rio, con foco en machine learning.",
     ],
     features: [
       "Arquitectura orientada a eventos a escala de decenas de millones de eventos al mes",
       "Agentes de IA en producción: MCP, tool calling y orquestación",
-      "Back end en Node.js/NestJS, Golang, Python, PHP y C#",
+      "Back end en Node.js/NestJS, Go, Python, PHP y C#",
       "Recolección y extracción de datos públicos a gran escala",
       "Nueve posiciones en ocho organizaciones desde 2017",
       "Portugués nativo, inglés avanzado, español intermedio",
@@ -770,47 +773,47 @@ const es: Dict = {
       trafilea: {
         title: "Ingeniero de Software Senior",
         summary:
-          "Trafiflow, la plataforma SaaS multi-tenant de e-commerce de Trafilea, en la recta final antes del lanzamiento. Aprovisionamiento automatizado de tiendas en infraestructura aislada vía Terraform, que llevó el onboarding de 2 horas a 25 minutos, y más de 30 microservicios del core, de productos y checkout a envíos y cupones.",
-      },
-      alergocenter: {
-        title: "Consultor de Software Senior",
-        summary:
-          "Consultoría para una clínica: tres sistemas full stack diseñados desde cero para automatizar los flujos administrativos que el software heredado no cubría, incluida una herramienta de generación y gestión de presupuestos en PDF. Ciclo completo, del relevamiento con los usuarios internos hasta el deploy.",
+          "Trafiflow, la plataforma SaaS multi-tenant de e-commerce de Trafilea, en su fase final antes del lanzamiento. Aprovisionamiento automatizado de tiendas en infraestructura aislada con Terraform/Terragrunt, que redujo el onboarding de 2 horas a 25 minutos, y más de 30 microservicios del core, de productos y checkout a envíos y cupones.",
       },
       melhorEnvio: {
-        title: "Desarrollador Senior",
+        title: "Desarrollador Backend Senior",
         summary:
-          "Motor de rastreo de Melhor Envio, con más de 25 millones de actualizaciones de envíos al mes. Integraciones con 8 grandes transportistas y un diccionario de eventos que normaliza los mensajes de cada uno en estados únicos, sobre una arquitectura orientada a eventos en AWS.",
+          "Motor de rastreo de Melhor Envio, con más de 25 millones de actualizaciones de envíos al mes. Integraciones con 8 grandes transportadoras y un diccionario de eventos que normaliza los mensajes de cada una en estados únicos, sobre una arquitectura orientada a eventos en AWS.",
+      },
+      alergocenter: {
+        title: "Consultor de Software Senior (medio tiempo)",
+        summary:
+          "Consultoría para una clínica: tres sistemas full stack diseñados desde cero para los flujos que el software heredado no cubría, de presupuestos en PDF a la vacunación a domicilio y un CRM de visitas médicas. Ciclo completo como desarrollador único, del relevamiento con los usuarios internos hasta el despliegue.",
       },
       tegra: {
-        title: "Desarrollador Back End",
+        title: "Desarrollador Full Stack Senior",
         summary:
-          "Software house: proyectos desde cero, uno tras otro. Crawlers, APIs, microservicios, monolitos y aplicaciones serverless, con front end cuando el proyecto lo pedía.",
+          "Software house: sistemas hechos desde cero, uno tras otro, para clientes de varios sectores. Más de 8 sistemas entregados de punta a punta, entre microservicios, monolitos modulares, aplicaciones serverless y crawlers, con front end en React cuando el proyecto lo pedía.",
       },
       jazida: {
-        title: "Desarrollador Back End",
+        title: "Desarrollador Backend",
         summary:
-          "Producto que centraliza los datos públicos de minería de Brasil. Monolito Node.js y microservicios, con recolección automatizada del Diario Oficial de la Unión y extracción de procesos mineros de fuentes gubernamentales.",
+          "Producto que centraliza los datos públicos de minería de Brasil. NLP para identificar obligaciones, multas y plazos en el Diario Oficial de la Unión, con entrenamiento supervisado por especialistas, crawlers que extraen datos de PDFs y fuentes gubernamentales, y APIs en Node.js para los suscriptores.",
       },
       valeFullStack: {
-        title: "Desarrollador Full Stack",
+        title: "Desarrollador Full Stack Junior",
         summary:
-          "Sistemas de gestión para ingenieros ferroviarios y análisis de datos ferroviarios con Python y Pandas, en paralelo al mantenimiento de los sistemas .NET existentes.",
+          "Telemetría de la red ferroviaria para mantenimiento predictivo, modernización de aplicaciones heredadas con Node.js y React, dashboards en Power BI y análisis de datos de sensores con Python y Pandas, además del mantenimiento de los sistemas .NET.",
       },
       valeIntern: {
-        title: "Pasante de Desarrollo",
+        title: "Pasante de Desarrollo de Software",
         summary:
-          "Primer contacto profesional con el desarrollo: aplicaciones en .NET Framework, interfaces en HTML, CSS y JavaScript puro, y análisis de datos con Python.",
+          "Aplicaciones web en .NET Framework y .NET Core con HTML, CSS, JavaScript y jQuery, un sistema de control de los repuestos del ferrocarril y análisis de datos con Python y Pandas para los ingenieros ferroviarios.",
       },
       senac: {
-        title: "Profesor de Desarrollo de Juegos",
+        title: "Profesor de Desarrollo de Videojuegos",
         summary:
-          "Clases regulares de creación de juegos desde cero con Unity 3D, además de charlas sobre carrera y mercado de juegos en escuelas, universidades y centros comerciales.",
+          "Clases regulares de creación de videojuegos desde cero con Unity y C#, de la lógica de programación a la publicación, además de charlas sobre carrera y mercado de videojuegos en escuelas, facultades, centros comerciales y eventos.",
       },
       educvr: {
-        title: "Desarrollador de Juegos (freelance)",
+        title: "Desarrollador Unity 3D – VR (freelance)",
         summary:
-          "Escenarios de realidad virtual en Unity 3D con Google Cardboard, simulando los laboratorios de Física I, II y III para uso educativo.",
+          "Más de 9 experimentos de los laboratorios de Física I, II y III en realidad virtual, con Unity 3D y Google Cardboard, del modelado en Blender a los scripts en C#, optimizados para celulares.",
       },
     },
   },

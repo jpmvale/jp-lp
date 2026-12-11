@@ -1,7 +1,8 @@
 /**
  * Language-independent facts. Proper nouns, dates, stacks and addresses live
  * here so they are stated once; only prose is translated.
- * Every entry is confirmed product truth (see PRODUCT.md).
+ * Every entry is confirmed product truth (see PRODUCT.md). Career facts — roles,
+ * titles, dates, stacks — follow CARREIRA.md, which the CV and LinkedIn follow too.
  */
 
 /** Facts about the person that more than one section states. */
@@ -65,29 +66,31 @@ export const ROLES: Role[] = [
     to: null,
     company: "Trafilea",
     location: "Montevidéu, UY (remoto)",
-    tech: ["Golang", "TypeScript", "gRPC", "AWS", "Terraform", "Terragrunt", "PostgreSQL", "Datadog", "Event-driven"],
+    tech: ["Go", "TypeScript", "gRPC", "AWS", "Terraform", "Terragrunt", "PostgreSQL", "Datadog", "Event-driven"],
+  },
+  {
+    // Antes da Alergocenter, embora tenha começado antes: a ordem é pela data de fim,
+    // a mesma que o LinkedIn mostra (CARREIRA.md).
+    id: "melhorEnvio",
+    initials: "LW",
+    logo: { src: "/logos/orgs/lwsa.svg", aspect: 2.76 },
+    rev: "08",
+    from: "2024-05",
+    to: "2026-03",
+    company: "LWSA",
+    location: "Pelotas, RS (remoto)",
+    tech: ["NestJS", "Go", "Laravel", "GraphQL", "PostgreSQL", "MongoDB", "Redis", "AWS", "Event-driven"],
   },
   {
     id: "alergocenter",
     initials: "AC",
     logo: { src: "/logos/orgs/alergocenter.svg", aspect: 0.94 },
-    rev: "08",
+    rev: "07",
     from: "2025-09",
     to: "2026-02",
     company: "Alergocenter",
-    location: "São Luís, MA",
-    tech: ["NestJS", "React", "PostgreSQL", "Docker"],
-  },
-  {
-    id: "melhorEnvio",
-    initials: "LW",
-    logo: { src: "/logos/orgs/lwsa.svg", aspect: 2.76 },
-    rev: "07",
-    from: "2024-05",
-    to: "2026-03",
-    company: "LWSA",
-    location: "Pelotas, RS",
-    tech: ["NestJS", "Golang", "MongoDB", "AWS", "Laravel", "Event-driven"],
+    location: "São Luís, MA (híbrido)",
+    tech: ["NestJS", "React", "PostgreSQL", "Docker", "AWS"],
   },
   {
     id: "tegra",
@@ -97,8 +100,8 @@ export const ROLES: Role[] = [
     from: "2023-05",
     to: "2024-05",
     company: "Tegra",
-    location: "São Paulo, SP",
-    tech: ["NestJS", "AWS", "PostgreSQL", "MongoDB", "React", "Serverless"],
+    location: "São Paulo, SP (remoto)",
+    tech: ["NestJS", "React", "PostgreSQL", "MongoDB", "AWS", "Serverless"],
   },
   {
     id: "jazida",
@@ -108,8 +111,8 @@ export const ROLES: Role[] = [
     from: "2021-05",
     to: "2023-05",
     company: "Jazida",
-    location: "Brasília, DF",
-    tech: ["Node.js", "Python", "Golang", "Azure", "Web scraping", "Data mining"],
+    location: "Brasília, DF (remoto)",
+    tech: ["Node.js", "Python", "Go", "SQL Server", "Azure", "NLP", "Web scraping"],
   },
   {
     id: "valeFullStack",
@@ -119,8 +122,8 @@ export const ROLES: Role[] = [
     from: "2020-01",
     to: "2021-05",
     company: "Vale S/A",
-    location: "São Luís, MA",
-    tech: ["React", "Node.js", "Python", "Pandas", "C#", ".NET"],
+    location: "São Luís, MA (presencial)",
+    tech: ["Node.js", "React", "C#", ".NET", "Python", "Pandas", "Power BI", "SQL Server"],
   },
   {
     id: "valeIntern",
@@ -130,8 +133,8 @@ export const ROLES: Role[] = [
     from: "2019-01",
     to: "2020-01",
     company: "Vale S/A",
-    location: "São Luís, MA",
-    tech: ["C#", ".NET Framework", "JavaScript", "jQuery", "Python"],
+    location: "São Luís, MA (presencial)",
+    tech: ["C#", ".NET Framework", "JavaScript", "jQuery", "Python", "SQL Server"],
   },
   {
     id: "senac",
@@ -140,8 +143,8 @@ export const ROLES: Role[] = [
     rev: "02",
     from: "2018-04",
     to: "2019-01",
-    company: "Senac",
-    location: "São Luís, MA",
+    company: "Senac Maranhão",
+    location: "São Luís, MA (presencial)",
     tech: ["Unity", "C#", "Blender"],
   },
   {
@@ -152,8 +155,8 @@ export const ROLES: Role[] = [
     from: "2017-03",
     to: "2018-11",
     company: "EducVR",
-    location: "São Luís, MA",
-    tech: ["Unity", "C#", "Google Cardboard", "VR"],
+    location: "São Luís, MA (híbrido)",
+    tech: ["Unity", "C#", "Blender", "Google Cardboard", "VR"],
   },
 ];
 
@@ -411,7 +414,7 @@ export const CHARACTERISTICS: { id: CharacteristicId; symbol: string; values: st
   {
     id: "backend",
     symbol: "BE",
-    values: ["Node.js", "NestJS", "Golang", "Python", "PHP/Laravel", "C#/.NET"],
+    values: ["Node.js", "NestJS", "Go", "Python", "PHP/Laravel", "C#/.NET", "gRPC", "GraphQL"],
   },
   {
     id: "frontend",
@@ -426,7 +429,7 @@ export const CHARACTERISTICS: { id: CharacteristicId; symbol: string; values: st
   {
     id: "infra",
     symbol: "OPS",
-    values: ["AWS", "Terraform", "Azure", "GCP", "Docker", "CI/CD", "Kafka"],
+    values: ["AWS", "Terraform", "Terragrunt", "GitHub Actions", "Docker", "Datadog", "Azure", "GCP", "Kafka"],
   },
   {
     id: "agents",

@@ -45,21 +45,15 @@ Visitors read the page on desktop and mobile, often between other tabs, sometime
 
 Real, verified facts (from the owner's own site content):
 
-**Employment history**
-- Trafilea — Senior Software Engineer (official title "AI Expert"; the owner chose on 2026-11-03 to present the role by its function, since the work is software engineering done with AI assistance), remote (Montevideo/UY, foreign company), Mar 2026 – present (confirmed by the owner 2026-11-02). Owner-supplied figures (2026-11-03): 30+ tss-svc-* microservices built or maintained (products, pricing, carts, campaigns, checkout, collections, funnels, shipping, reviews, orders, coupons); onboarding cut from 2 h to 25 min; 10 stores/RGs provisioned; 3 AWS environments; platform not yet live, so no incident metrics. Works on Trafiflow, Trafilea's multi-tenant e-commerce SaaS platform: automated store provisioning (per-store Resource Groups via GitHub Actions + Terraform/Terragrunt, readiness checks, bind integrating CloudFront SaaS Manager, ALB, ECS and auth); tenancy/onboarding orchestration service (Outbox pattern, async workers, concurrency control, pool of pre-provisioned RGs); core domain microservices (carts, pricing — BOGO, volume discounts, promotion priority —, auth with Cognito + RBAC, Shopify OAuth connector); Terraform platform stacks, ECS deploys, AWS quotas, go-live readiness; observability with Datadog/CloudWatch. Stack: Go, TypeScript/Node.js, gRPC (Buf/Protobuf), AWS, Terraform/Terragrunt, GitHub Actions, PostgreSQL, Shopify API, Datadog, EDA. Internal repository/service names are not published on the site.
-- Alergocenter — Senior Software Consultant, Sep 2025 – Feb 2026 (added to the site by the owner 2026-11-02). Three full-stack systems built from scratch automating administrative workflows the legacy software did not cover; full SDLC for 30+ internal users; automated PDF quote generation and management tool. Stack: NestJS, React, PostgreSQL, Docker.
-- LWSA (Melhor Envio) — Senior Developer, remote (Pelotas/RS), May 2024 – Mar 2026. Listed on the site and CV as "LWSA" only, by the owner's decision (2026-11-02). Tracking engine for 25M+ shipment updates a month (owner-confirmed 2026-11-02; earlier copy said "millions a day", which overstated it) across 8 carriers, with an event dictionary normalising carrier messages; event-driven architecture for asynchronous communication; robust services integrating private carrier APIs; highly scalable system. Stack: NestJS, MongoDB, AWS, Golang, Laravel, event-driven, async.
-- Tegra — Backend Developer, remote (São Paulo/SP), May 2023 – May 2024. Software house; projects from scratch; crawlers, APIs, microservices, monoliths, serverless; frontend when needed. Stack: NestJS, AWS, PostgreSQL, MongoDB, React, web scraping.
-- Jazida — Backend Developer, remote (Brasília/DF), May 2021 – May 2023. Product centralizing Brazil's public mining data; Node.js monolith plus microservices; scrapers for the Diário Oficial da União; extraction of mining-process records from government sources. Stack: Node.js, Python, Golang, Azure, web scraping, data mining.
-- Vale S/A — Full Stack Developer, São Luís/MA, Jan 2020 – May 2021. Management systems for railway engineers; railway data analysis with Python/Pandas; Node.js + React; maintenance of .NET Framework/Core systems.
-- Vale S/A — Development Intern, São Luís/MA, Jan 2019 – Jan 2020. .NET Framework applications; plain HTML/CSS/JS interfaces; applications for third parties; data analysis with Python.
-- Senac Maranhão — Game Development Teacher, São Luís/MA, Apr 2018 – Jan 2019. Unity 3D classes; talks at malls, schools and colleges; fixed classes building games from scratch.
-- EducVR — Freelance Game Developer, São Luís/MA, Mar 2017 – Nov 2018. VR scenarios in Unity 3D with Google Cardboard; Physics I/II/III lab simulations.
+**Employment history, education, languages, awards**
 
-**Background**
+The canonical record is [`CARREIRA.md`](CARREIRA.md) (pt-BR), standardized with the owner on
+2026-12-10 across the site (PT/EN/ES), the CV and LinkedIn (PT/EN): titles, dates, places, stacks,
+descriptions and the rules on what each source may say. It replaces the history that lived here.
+Change a fact there first, then in all three sources.
+
 - Self-taught developer; started Computer Engineering at UEMA in 2016; first languages C and Java; participated in game-development labs.
-- 7+ years of professional experience; 7 years of undergraduate and master's study.
-- Languages: Portuguese (native), English (advanced), Spanish (intermediate) — standardized across site and CV by the owner on 2026-11-02.
+- Professional since March 2017 (EducVR); the hero counts whole years from that date.
 
 **AI agent engineering** — confirmed by the owner in the redesign interview:
 - Has built and operates agents running in production at work.

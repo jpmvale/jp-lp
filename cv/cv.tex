@@ -29,6 +29,8 @@
 
 % Hyperref para links
 \usepackage[unicode, draft=false]{hyperref}
+% Links sem a moldura colorida que os leitores de PDF desenham em volta
+\hypersetup{hidelinks}
 \color[HTML]{110223}
 
 % Ícones sociais
@@ -42,126 +44,143 @@
 
 \begin{document}
 
-\pagestyle{empty} 
+\pagestyle{empty}
+% Espaço entre parágrafos menor que o do parskip, para o CV caber em duas páginas
+\setlength{\parskip}{3pt plus 1pt}
 
 \begin{tabularx}{\linewidth}{@{} C @{}}
 \color[HTML]{1C033C} \Huge{João Pedro Vale} \\[6pt]
 \\
-\textcolor[HTML]{371e77}{{{{\faEnvelope} jpmvale@gmail.com}} $|$}
+\textcolor[HTML]{371e77}{\href{mailto:jpmvale@gmail.com}{{\faEnvelope} jpmvale@gmail.com} $|$}
 \textcolor[HTML]{371e77}{{{\faMobile} +55 (98) 99245-1236}}
 
-\textcolor[HTML]{371e77}{\underline{{\raisebox{-0.05\height}{\faGithub} github.com/jpmvale}} $|$}
-\textcolor[HTML]{371e77}{\underline{{\raisebox{-0.05\height}{\faLinkedin} linkedin.com/in/joao-pedro-vale}}}
+\textcolor[HTML]{371e77}{\underline{\href{https://github.com/jpmvale}{{\raisebox{-0.05\height}{\faGithub} github.com/jpmvale}}} $|$}
+\textcolor[HTML]{371e77}{\underline{\href{https://www.linkedin.com/in/joao-pedro-vale/}{{\raisebox{-0.05\height}{\faLinkedin} linkedin.com/in/joao-pedro-vale}}}} $|$
+\textcolor[HTML]{371e77}{\underline{\href{https://jp-vale.dev}{{\raisebox{-0.05\height}{\faGlobe} jp-vale.dev}}}}
+
+\textcolor[HTML]{371e77}{{\faMapMarker*} São Luís, Brazil · Remote (UTC-3)}
 \end{tabularx}
 
+\section{Summary}
+\color[HTML]{1C033C}Senior software engineer and architect, building software professionally since 2017. Focused on back end and architecture: distributed, event-driven systems, infrastructure as code and keeping production stable. Currently on Trafiflow, Trafilea's multi-tenant e-commerce SaaS platform. I also build and run AI agents in production, with MCP and tool calling.
+
 \section{Skills}
-\color[HTML]{1C033C}\textbf{Languages:} Golang, TypeScript, Python, C\#, PHP, SQL \\[3pt]
-\color[HTML]{1C033C}\textbf{Technologies \& Tools:} Node.js, NestJS, gRPC, GraphQL, React (Vite/Next), .NET Core, AWS (ECS, CloudFront, Cognito, SQS, SNS, S3, RDS), Terraform/Terragrunt, GitHub Actions, DataDog, Redis/Valkey, MongoDB, PostgreSQL \\[3pt]
+\color[HTML]{1C033C}\textbf{Languages:} Go, TypeScript, Python, C\#, PHP, SQL \\[3pt]
+\color[HTML]{1C033C}\textbf{Technologies \& Tools:} Node.js, NestJS, Laravel, gRPC, GraphQL, React (Vite/Next), .NET Core, AWS (ECS, CloudFront, Cognito, SQS, SNS, EventBridge, S3, RDS, Lambda), Terraform/Terragrunt, GitHub Actions, Datadog, Redis/Valkey, PostgreSQL, MongoDB, SQL Server, Keycloak \\[3pt]
+\color[HTML]{1C033C}\textbf{AI \& Agents:} AI agents in production, MCP, tool calling, agent orchestration, RAG, evals \\[3pt]
 
 \section{Work Experience}
 
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \textbf{Trafilea} \hfill \color[HTML]{371e77} Mar 2026 - Present \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Senior Software Engineer}}\ \hfill \color[HTML]{4B28A4} \\[5pt]
+\color[HTML]{371e77}\textbf{\textit{Senior Software Engineer}}\ \hfill \color[HTML]{4B28A4} \\[2pt]
 \multicolumn{2}{@{}X@{}}{
     \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
         \item Built automated store provisioning for Trafiflow, a multi-tenant e-commerce SaaS platform in pre-launch: \textbf{10 stores} on isolated per-tenant infrastructure across \textbf{3 AWS environments}, via GitHub Actions + Terraform/Terragrunt and an end-to-end bind across CloudFront SaaS Manager, ALB and ECS.
         \item Designed the tenancy orchestration service (Outbox pattern, async workers, pool of pre-provisioned environments), cutting store onboarding from \textbf{2 hours to 25 minutes}.
         \item Built and maintain \textbf{30+ core domain microservices}: products, pricing, carts, campaigns, checkout, collections, funnels, shipping, reviews, orders and coupons, plus the Shopify OAuth integration.
-        \item Go, TypeScript/Node.js, gRPC, AWS (ECS, CloudFront, SQS, RDS), Terraform/Terragrunt, PostgreSQL, DataDog, AI-assisted development.
+        \item Go, TypeScript/Node.js, gRPC, AWS (ECS, CloudFront, SQS, RDS), Terraform/Terragrunt, GitHub Actions, PostgreSQL, Datadog, AI-assisted development.
     \end{itemize}
 }
 \end{tabularx}
 
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \textbf{LWSA} \hfill \color[HTML]{371e77} May 2024 - Mar 2026 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Senior Backend Engineer}}\ \hfill \color[HTML]{4B28A4} \\[5pt]
+\color[HTML]{371e77}\textbf{\textit{Senior Backend Developer}}\ \hfill \color[HTML]{4B28A4} \\[2pt]
 \multicolumn{2}{@{}X@{}}{
     \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
-        \item Engineered a mission-critical tracking engine processing \textbf{25M+ package updates monthly} with a 99.9\% uptime target.
+        \item Engineered Melhor Envio's mission-critical tracking engine, processing \textbf{25M+ package updates monthly} with a 99.9\% uptime target.
         \item Orchestrated API integrations for \textbf{8 major logistics carriers}, reducing data inconsistency by 15\% through a unified event normalization layer.
         \item Optimized event-driven workflows using AWS SQS/SNS, facilitating a 10\% improvement in notification delivery speed to end customers.
-        \item NestJS, GraphQL, AWS (SQS, SNS, ECS, RDS), Redis, Valkey, DataDog, Keycloak, PostgreSQL.
+        \item NestJS, Go, Laravel, GraphQL, AWS (SQS, SNS, EventBridge, ECS, RDS, Lambda), PostgreSQL, MongoDB, Redis/Valkey, Keycloak, Datadog.
     \end{itemize}
 }
 \end{tabularx}
 
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \textbf{Alergocenter} \hfill \color[HTML]{371e77} Sept 2025 - Feb 2026 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Senior Software Consultant}}\ \hfill \color[HTML]{4B28A4} \\[5pt]
+\color[HTML]{371e77}\textbf{\textit{Senior Software Consultant (part-time)}}\ \hfill \color[HTML]{4B28A4} \\[2pt]
 \multicolumn{2}{@{}X@{}}{
     \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
         \item Architected 3 custom full-stack systems from scratch, \textbf{automating 50\% of manual administrative workflows} previously unaddressed by legacy software.
         \item Led the full SDLC for 30+ internal users, resulting in a \textbf{10\% decrease in software-related support tickets} through intuitive UI/UX and robust backend logic.
         \item Reduced budgeting response time by 50\% by implementing an automated PDF generation and management tool.
-        \item NestJS, React, Cursor IDE, PostgreSQL, Docker, Software Architecture.
+        \item NestJS, React (Vite), PostgreSQL, Docker, PM2, AWS.
     \end{itemize}
 }
 \end{tabularx}
 
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \textbf{Tegra} \hfill \color[HTML]{371e77} May 2023 - May 2024 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Senior Full Stack Developer}}\ \hfill \color[HTML]{4B28A4} \\[5pt]
+\color[HTML]{371e77}\textbf{\textit{Senior Full Stack Developer}}\ \hfill \color[HTML]{4B28A4} \\[2pt]
 \multicolumn{2}{@{}X@{}}{
     \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
         \item Delivered 8+ high-impact projects for major clients like \textbf{Stix (10M+ active users)}, maintaining a 90\% on-time delivery rate in a fast-paced environment.
         \item Optimized data extraction processes by developing crawlers that handled \textbf{150k+ daily records}, increasing data availability for BI by 50\%.
         \item Reduced technical debt by 15\% through the implementation of automated testing and code review standards across cross-functional teams.
-        \item NestJS, React, AWS (ECS, S3, SQS, SNS), MongoDB, PostgreSQL.
+        \item NestJS, React, AWS (ECS, S3, SQS, SNS), serverless, PostgreSQL, MongoDB, CodeCommit.
     \end{itemize}
 }
 \end{tabularx}
 
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Jazida.com} \hfill \color[HTML]{371e77} May 2021 - May 2023 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Backend Developer}}\ \hfill \color[HTML]{4B28A4} \\[5pt]
+\textbf{Jazida} \hfill \color[HTML]{371e77} May 2021 - May 2023 \\[4pt]
+\color[HTML]{371e77}\textbf{\textit{Backend Developer}}\ \hfill \color[HTML]{4B28A4} \\[2pt]
 \multicolumn{2}{@{}X@{}}{
     \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
         \item Engineered an NLP pipeline processing \textbf{1,000+ daily gazette pages}, achieving 90\% classification accuracy and reducing manual review time by 70\%.
         \item Developed a human-in-the-loop training system that increased AI model performance by 15\% within the first 6 months of deployment.
         \item Managed high-volume data pipelines, extracting structured data from \textbf{10k+ complex PDF documents monthly}.
-        \item Node.js, NLP, Machine Learning, Web Crawlers, MongoDB, PostgreSQL.
+        \item Node.js (Express, Sequelize), Python, Go, NLP, Machine Learning, Puppeteer, SQL Server, Azure.
     \end{itemize}
 }
 \end{tabularx}
 
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Vale S/A} \hfill \color[HTML]{371e77} Jan 2019 - May 2021 \\[4pt]
-\color[HTML]{371e77}\textbf{\textit{Software Developer}}\ \hfill \color[HTML]{4B28A4} \\[5pt]
+\textbf{Vale S/A} \hfill \color[HTML]{371e77} Jan 2020 - May 2021 \\[4pt]
+\color[HTML]{371e77}\textbf{\textit{Junior Full Stack Developer}}\ \hfill \color[HTML]{4B28A4} \\[2pt]
 \multicolumn{2}{@{}X@{}}{
     \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
         \item Developed a telemetry system monitoring \textbf{100+ critical railway assets}, enabling predictive maintenance that reduced operational downtime by 15\%.
-        \item Automated inventory management for 5,000+ spare parts, decreasing stock discrepancy by 10\% through real-time tracking tools.
-        \item .NET Core, Node.js, React, Python (Pandas), PowerBI, Predictive Analytics.
+        \item Modernized legacy applications with Node.js and React, and built Power BI dashboards for maintenance management.
+        \item Node.js, React, .NET Core, C\#, Python (Pandas), Power BI, SQL Server.
     \end{itemize}
 }
 \end{tabularx}
 
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Vale S/A} \hfill \color[HTML]{371e77} Jan 2019 - Jan 2020 \\[4pt]
+\color[HTML]{371e77}\textbf{\textit{Software Development Intern}}\ \hfill \color[HTML]{4B28A4} \\[2pt]
+\multicolumn{2}{@{}X@{}}{
+    \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
+        \item Automated inventory management for 5,000+ spare parts, decreasing stock discrepancy by 10\% through real-time tracking tools.
+        \item Built .NET web applications and supported railway engineers with data analysis in Python and Pandas.
+        \item C\#, .NET Framework, .NET Core, JavaScript, jQuery, Python (Pandas), SQL Server.
+    \end{itemize}
+}
+\end{tabularx}
+
+\section{Earlier Experience}
+\begin{tabularx}{\linewidth}{ @{}X r@{} }
+\textbf{Senac Maranhão} · \textit{Game Development Instructor}: game development classes with Unity and C\#, and talks on the games market and careers. & \color[HTML]{371e77} Apr 2018 - Jan 2019 \\[3pt]
+\textbf{EducVR} · \textit{Unity 3D VR Developer (freelance)}: 9+ virtual physics lab experiments in VR with Unity 3D and Google Cardboard. & \color[HTML]{371e77} Mar 2017 - Nov 2018 \\
+\end{tabularx}
+
 \section{Education}
 \begin{tabularx}{\linewidth}{ @{}X r@{} }
-\color[HTML]{1C033C} \textbf{PUC-Rio (Pontifícia Universidade Católica do Rio de Janeiro)} & \hfill \color[HTML]{371e77} 2020 - 2022 \\
-\color[HTML]{371e77} M.Sc. in Informatics (Incomplete) & \hfill \color[HTML]{4B28A4} \\
-\multicolumn{2}{@{}X@{}}{Advanced studies in Machine Learning and Artificial Intelligence.}
-\end{tabularx}\\[3pt]
-
-\begin{tabularx}{\linewidth}{ @{}X r@{} }
-\color[HTML]{1C033C} \textbf{Universidade Estadual do Maranhão (UEMA)} & \hfill \color[HTML]{371e77} 2016 - 2020 \\
-\color[HTML]{1C033C} B.S. in Computer Engineering & \hfill \color[HTML]{4B28A4} \\
+\textbf{Universidade Estadual do Maranhão (UEMA)} · B.S. in Computer Engineering & \color[HTML]{371e77} 2016 - 2020 \\[3pt]
+\textbf{PUC-Rio} · M.Sc. in Informatics (incomplete), studies in Machine Learning and Artificial Intelligence & \color[HTML]{371e77} 2020 - 2022 \\
 \end{tabularx}
 
 \section{Languages}
-\begin{tabularx}{\linewidth}{ @{}X r@{} }
-\color[HTML]{1C033C} \textbf{Portuguese} & \hfill \color[HTML]{371e77} Native \\
-\color[HTML]{1C033C} \textbf{English} & \hfill \color[HTML]{371e77} Advanced \\
-\color[HTML]{1C033C} \textbf{Spanish} & \hfill \color[HTML]{371e77} Intermediate \\
-\end{tabularx}
+\color[HTML]{1C033C}\textbf{Portuguese} (native) · \textbf{English} (advanced) · \textbf{Spanish} (intermediate)
 
 \section{Awards, Publications \& Certifications}
 \begin{tabularx}{\linewidth}{ @{}X @{} }
     \begin{itemize}[nosep, leftmargin=2em, itemsep=2pt]
         \item \textbf{1st Place Award - SECTI-MA (2020)\textsuperscript{\href{https://www.uema.br/2020/11/projeto-sistema-de-monitoramento-e-previsao-de-falhas-de-ativos-em-ferrovias-e-premiado-na-17a-semana-nacional-de-ciencia-e-tecnologia-do-maranhao/}{[1]}}:} Best research work at the National Science and Technology Week.
-        \item \textbf{Software Intellectual Property (INPI)\textsuperscript{\href{https://busca.inpi.gov.br/pePI/servlet/ProgramaServletController?Action=detail\&CodPedido=23317}{[2]}}:} Registered author of "Pininga" (Registration: BR512018000815-1).
-        \item \textbf{Academic Publication\textsuperscript{\href{https://scholarsjournal.net/index.php/ijier/article/view/2292}{[3]}}:} "Epilepsy Detection Using Artificial Neural Networks".
+        \item \textbf{Software Intellectual Property (INPI)\textsuperscript{\href{https://busca.inpi.gov.br/pePI/servlet/ProgramaServletController?Action=detail\&CodPedido=23317}{[2]}}:} Registered author of “Pininga” (Registration: BR512018000815-1).
+        \item \textbf{Academic Publication\textsuperscript{\href{https://scholarsjournal.net/index.php/ijier/article/view/2292}{[3]}}:} “Epilepsy Detection Using Artificial Neural Networks”.
         \item \textbf{Technical Certifications:}
         \vspace{2pt}
         \begin{itemize}[label={}, leftmargin=1em, nosep]

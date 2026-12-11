@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "cv": "cd cv && xelatex -interaction=nonstopmode -halt-on-error cv.tex && cp cv.pdf ../public/cv.pdf"
+    "cv": "cd cv && tectonic -X compile cv.tex && cp cv.pdf ../public/cv.pdf"
   },
   "dependencies": {
     "next": "^15.5.29",
