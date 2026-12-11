@@ -49,11 +49,18 @@ function Card({ project }: { project: Project }) {
       <div className="cover">
         <Image src={project.logo} alt="" width={84} height={84} unoptimized />
         <span className="cover-tag">{s.category[project.category]}</span>
-        {project.url && (
+        {project.url ? (
           <span className="cover-live">
             <span className="dot-live" />
             {s.live}
           </span>
+        ) : (
+          project.private && (
+            <span className="cover-live cover-private">
+              <span className="dot-private" />
+              {s.private}
+            </span>
+          )
         )}
       </div>
       <div className="card-body">

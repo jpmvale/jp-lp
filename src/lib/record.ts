@@ -165,7 +165,7 @@ export type ProjectId =
   | "impDaw"
   | "veiculos"
   | "imoveis"
-  | "expenseAnalyzer"
+  | "financas"
   | "kindred"
   | "steamMetrics"
   | "tiro"
@@ -195,6 +195,8 @@ export interface Project {
   repo: string | null;
   /** Live production URL. Null until a real one is confirmed — never invent one. */
   url: string | null;
+  /** In production but for the owner alone, so there is no link: the cover says "private". */
+  private?: boolean;
 }
 
 /**
@@ -205,6 +207,8 @@ export interface Project {
  * the owner put the newest ones up front, each at the head of its group: imp-daw
  * right after coda, tiro opening the games; blefe joins its room-game siblings.
  * brasa and assassino (2026-12-07) follow tiro, the game whose base they share.
+ * On 2026-12-11 financas took expense-analyzer's place: it replaces it completely,
+ * and expense-analyzer was shut down.
  */
 export const PROJECTS: Project[] = [
   {
@@ -227,8 +231,8 @@ export const PROJECTS: Project[] = [
     // covers in a row on the first page, between coda's and veiculos's.
     color: "#4FC3F7",
     name: "imp-daw",
-    // No icon in the repository and the favicon is a plain square, so the logo is the
-    // wordmark the app itself draws: "imp", bold, in its accent orange.
+    // The app icon (resources/icon.png, drawn by resources/make_icon.py) redrawn as SVG
+    // from the same geometry, cropped to the squircle and without the drop shadow.
     logo: "/logos/imp-daw.svg",
     stack: ["C++20", "JUCE", "Tracktion Engine", "CMake", "TypeScript", "Vite", "Web Audio", "GitHub Actions"],
     repo: "https://github.com/jpmvale/imp-daw",
@@ -255,14 +259,17 @@ export const PROJECTS: Project[] = [
     url: "https://imoveis.imp-software.cloud",
   },
   {
-    id: "expenseAnalyzer",
+    id: "financas",
     category: "product",
-    color: "#34D399",
-    name: "expense-analyzer",
-    logo: "/logos/expense-analyzer.svg",
-    stack: ["TypeScript", "NestJS", "MongoDB", "React", "Docker"],
-    repo: "https://github.com/jpmvale/expense-analyzer",
-    url: "https://expenses.imp-software.cloud",
+    color: "#F2C14E",
+    name: "financas",
+    logo: "/logos/financas.svg",
+    stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "PostgreSQL", "Drizzle", "Pluggy", "Open Finance"],
+    repo: null,
+    // In production, but for the owner alone, behind a password and a login: a link
+    // would only open a sign-in prompt, so the card has none and its copy says why.
+    url: null,
+    private: true,
   },
   {
     id: "kindred",

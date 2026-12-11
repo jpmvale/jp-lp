@@ -70,6 +70,7 @@ export interface Dict {
     category: Record<ProjectCategory, string>;
     howItWorks: string;
     live: string;
+    private: string;
     source: string;
     privateSource: string;
     pager: { label: string; prev: string; next: string; page: string; of: string };
@@ -162,13 +163,14 @@ const pt: Dict = {
   },
   sProjects: {
     headline: "Produtos que eu mantenho no ar",
-    lead: "Projetei, construí e opero cada um deles sozinho, do modelo de domínio ao deploy. Todos estão no ar, têm usuários e seguem em desenvolvimento.",
+    lead: "Projetei, construí e opero cada um deles sozinho, do modelo de domínio ao deploy. Todos estão no ar e seguem em desenvolvimento; só um é de uso privado, os outros têm usuários.",
     newTab: "abre em nova aba",
     filterLabel: "Filtrar projetos",
     filters: { all: "Todos", product: "Produtos", game: "Jogos" },
     category: { product: "Produto", game: "Jogo" },
     howItWorks: "como funciona",
     live: "no ar",
+    private: "privado",
     source: "código",
     privateSource: "código fechado",
     pager: { label: "Páginas de projetos", prev: "Anterior", next: "Próxima", page: "Página", of: "de" },
@@ -193,10 +195,10 @@ const pt: Dict = {
           "Analytics dos jogos da Steam além do que a loja mostra: satisfação por horas jogadas e por idioma, funil de abandono pelas conquistas, impacto de cada patch em jogadores e reviews, e rankings com histórico, dos em alta aos mais vendidos no Brasil.",
         note: "Só APIs públicas da Steam, coletadas sob demanda: a página responde sempre do banco, e um worker em BullMQ atualiza cada fonte quando ela vence, por um cliente único que respeita o limite da loja e a cota das chaves. De hora em hora, uma amostra de jogadores forma a série histórica que a própria Steam não guarda.",
       },
-      expenseAnalyzer: {
+      financas: {
         summary:
-          "Dashboard de gastos de cartão de crédito: as faturas em CSV viram um banco de compras, a API agrega por mês e por categoria, e o front mostra em tabelas e gráficos como o gasto evolui.",
-        note: "O parser não é acoplado a nenhum emissor: lê qualquer CSV com data, descrição e valor. Extractor, API e front são aplicações separadas no mesmo monorepo, com a infraestrutura versionada junto.",
+          "Painel de finanças pessoais que junta num lugar só o patrimônio e o fluxo de caixa de Itaú, Nubank e Bradesco: saldos, extratos, faturas de cartão e investimentos, consolidados em reais. É privado, de uso pessoal: os bancos chegam pelo Open Finance e o painel fica atrás de login.",
+        note: "Os bancos entram pelo Open Finance, via Pluggy, só para leitura: nenhum adaptador move dinheiro. Extratos OFX e CSV cobrem o histórico antigo e os dias em que a conexão falha. O núcleo guarda dinheiro em inteiros na menor unidade da moeda, reconhece a mesma transação vinda de fontes diferentes e concilia as transferências entre contas; um worker em BullMQ sincroniza, busca a PTAX e fotografa os saldos todo dia.",
       },
       veiculos: {
         summary:
@@ -407,13 +409,14 @@ const en: Dict = {
   },
   sProjects: {
     headline: "Products I keep running",
-    lead: "I designed, built and run each one on my own, from the domain model to the deploy. They are all live, have users and are still being developed.",
+    lead: "I designed, built and run each one on my own, from the domain model to the deploy. They are all live and still being developed; only one is private, and the rest have users.",
     newTab: "opens in a new tab",
     filterLabel: "Filter projects",
     filters: { all: "All", product: "Products", game: "Games" },
     category: { product: "Product", game: "Game" },
     howItWorks: "how it works",
     live: "live",
+    private: "private",
     source: "source",
     privateSource: "closed source",
     pager: { label: "Project pages", prev: "Previous", next: "Next", page: "Page", of: "of" },
@@ -438,10 +441,10 @@ const en: Dict = {
           "Analytics for Steam games beyond what the store shows: satisfaction by hours played and by language, the drop-off funnel through achievements, the impact of each patch on players and reviews, and rankings with history, from trending games to Brazil's best sellers.",
         note: "Only Steam's public APIs, collected on demand: the page always answers from the database, and a BullMQ worker refreshes each source when it expires, through a single client that respects the store's rate limit and the keys' quota. Every hour, a sample of player counts builds the history Steam itself doesn't keep.",
       },
-      expenseAnalyzer: {
+      financas: {
         summary:
-          "A credit-card spending dashboard: CSV statements become a purchase database, the API aggregates by month and category, and the front end shows in tables and charts how the spending evolves.",
-        note: "The parser is not coupled to any issuer: it reads any CSV with a date, a description and an amount. Extractor, API and front end are separate applications in one monorepo, with the infrastructure versioned alongside them.",
+          "A personal finance dashboard that brings together the net worth and cash flow spread across Itaú, Nubank and Bradesco: balances, statements, card bills and investments, consolidated in reais. It is private, for personal use: the banks come in through Open Finance and the dashboard sits behind a login.",
+        note: "The banks come in through Open Finance, via Pluggy, read-only: no adapter ever moves money. OFX and CSV statements cover the older history and the days a connection fails. The core stores money as integers in the currency's smallest unit, recognises the same transaction arriving from different sources and reconciles transfers between accounts; a BullMQ worker syncs, fetches the PTAX rate and snapshots the balances every day.",
       },
       veiculos: {
         summary:
@@ -652,13 +655,14 @@ const es: Dict = {
   },
   sProjects: {
     headline: "Productos que mantengo en línea",
-    lead: "Diseñé, construí y opero cada uno por mi cuenta, del modelo de dominio al deploy. Todos están en línea, tienen usuarios y siguen en desarrollo.",
+    lead: "Diseñé, construí y opero cada uno por mi cuenta, del modelo de dominio al deploy. Todos están en línea y siguen en desarrollo; solo uno es de uso privado, y los demás tienen usuarios.",
     newTab: "abre en una pestaña nueva",
     filterLabel: "Filtrar proyectos",
     filters: { all: "Todos", product: "Productos", game: "Juegos" },
     category: { product: "Producto", game: "Juego" },
     howItWorks: "cómo funciona",
     live: "en línea",
+    private: "privado",
     source: "código",
     privateSource: "código cerrado",
     pager: { label: "Páginas de proyectos", prev: "Anterior", next: "Siguiente", page: "Página", of: "de" },
@@ -683,10 +687,10 @@ const es: Dict = {
           "Analítica de los juegos de Steam más allá de lo que muestra la tienda: satisfacción por horas jugadas y por idioma, embudo de abandono por logros, impacto de cada parche en jugadores y reseñas, y rankings con historial, de los que están en alza a los más vendidos en Brasil.",
         note: "Solo APIs públicas de Steam, recolectadas bajo demanda: la página responde siempre desde la base, y un worker en BullMQ actualiza cada fuente cuando vence, mediante un cliente único que respeta el límite de la tienda y la cuota de las claves. Cada hora, una muestra de jugadores forma el historial que la propia Steam no guarda.",
       },
-      expenseAnalyzer: {
+      financas: {
         summary:
-          "Panel de gastos de tarjeta de crédito: las facturas en CSV se convierten en una base de compras, la API agrega por mes y por categoría, y el front muestra en tablas y gráficos cómo evoluciona el gasto.",
-        note: "El parser no está acoplado a ningún emisor: lee cualquier CSV con fecha, descripción e importe. Extractor, API y front son aplicaciones separadas en el mismo monorepo, con la infraestructura versionada junto a ellas.",
+          "Panel de finanzas personales que reúne en un solo lugar el patrimonio y el flujo de caja de Itaú, Nubank y Bradesco: saldos, extractos, facturas de tarjeta e inversiones, consolidados en reales. Es privado, de uso personal: los bancos llegan por Open Finance y el panel está detrás de un login.",
+        note: "Los bancos entran por Open Finance, vía Pluggy, solo lectura: ningún adaptador mueve dinero. Los extractos OFX y CSV cubren el historial antiguo y los días en que la conexión falla. El núcleo guarda el dinero en enteros en la unidad mínima de la moneda, reconoce la misma transacción llegada de fuentes distintas y concilia las transferencias entre cuentas; un worker en BullMQ sincroniza, busca la cotización PTAX y fotografía los saldos cada día.",
       },
       veiculos: {
         summary:
