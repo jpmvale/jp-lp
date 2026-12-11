@@ -54,6 +54,11 @@ entre as três fontes.
 - PT: `Engenheiro de Software Sênior na Trafilea | Back end, arquitetura e agentes de IA | Go • Node.js • AWS • Terraform`
 - EN: `Senior Software Engineer at Trafilea | Back end, architecture and AI agents | Go • Node.js • AWS • Terraform`
 
+Cuidado ao editar a introdução no LinkedIn: salvar a aba English zerou a cidade (ficou só "Brasil") em
+11/12/2026. Depois de salvar, confira se o perfil ainda mostra "São Luís, Maranhão, Brasil" e se o
+título em inglês não voltou para o português. A instituição exibida no topo é a UEMA; a PUC-Rio fica
+só na formação, como incompleta.
+
 **Resumo (Sobre do LinkedIn)**
 
 PT:
@@ -87,14 +92,18 @@ EN:
 
 | idioma | nível | no LinkedIn |
 |---|---|---|
-| Português | nativo · native | Nativo ou bilíngue |
-| Inglês | avançado · advanced | Proficiência profissional completa |
-| Espanhol | intermediário · intermediate | Proficiência profissional limitada |
+| Português | nativo · native | Fluente ou nativo |
+| Inglês | avançado · advanced | Nível avançado |
+| Espanhol | intermediário · intermediate | Nível intermediário |
+
+Os rótulos da última coluna são os do LinkedIn em português, que não usa mais a escala
+"proficiência profissional". O LinkedIn mostra os idiomas do mais recente para o mais antigo e não deixa
+reordenar.
 
 ## Reconhecimentos, publicação e certificados
 
-- **1º lugar, Semana Nacional de Ciência e Tecnologia do Maranhão (SECTI-MA), 2020.** Melhor trabalho
-  de pesquisa, com o sistema de monitoramento e previsão de falhas de ativos em ferrovias.
+- **1º lugar, Semana Nacional de Ciência e Tecnologia do Maranhão (SECTI-MA), nov. 2020.** Melhor
+  trabalho de pesquisa, com o sistema de monitoramento e previsão de falhas de ativos em ferrovias.
   Fonte: notícia da UEMA, link no CV.
 - **Registro de software no INPI:** autor do "Pininga" (BR512018000815-1).
 - **Publicação:** "Epilepsy Detection Using Artificial Neural Networks", International Journal for
@@ -105,6 +114,9 @@ EN:
   - Algorithms Masterclass, Udemy;
   - Advanced C# OOP, Udemy;
   - Data Science & Extraction, Udemy.
+
+No LinkedIn, reconhecimentos, publicação e certificados não têm versão em inglês: o perfil em inglês
+mostra o mesmo texto do principal.
 
 ## Competências
 
