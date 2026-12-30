@@ -283,11 +283,6 @@ const pt: Dict = {
           "Cifras para violão, guitarra, cavaquinho, ukulele, baixo e viola caipira, com troca de tom, capotraste e rolagem automática, além de dicionário de acordes e afinador pelo microfone.",
         note: "Os desenhos dos acordes são calculados, não catalogados, então servem para qualquer afinação. A teoria musical vive num núcleo puro e testado, o som do microfone nunca sai do aparelho, e arquivos do Guitar Pro são lidos no próprio navegador com o alphaTab.",
       },
-      bongViewer: {
-        summary:
-          "Visualizador 3D de bongs de vidro: gire, dê zoom e compare os modelos lado a lado na mesma escala, com medidas em centímetros.",
-        note: "Cena em Three.js, com o vidro desenhado em tempo real no navegador. É um site estático, sem servidor de aplicação.",
-      },
       guiaImovel: {
         summary:
           "Guia da compra de imóvel em São Luís, do planejamento ao registro, com checklists, glossário e um simulador de financiamento que compara linhas de crédito.",
@@ -590,11 +585,6 @@ const en: Dict = {
           "Chord charts for acoustic and electric guitar, cavaquinho, ukulele, bass and the Brazilian viola, with transposition, capo and auto-scroll, plus a chord dictionary and a microphone tuner.",
         note: "Chord shapes are computed rather than catalogued, so they work in any tuning. The music theory lives in a pure, tested core, microphone audio never leaves the device, and Guitar Pro files are read in the browser itself with alphaTab.",
       },
-      bongViewer: {
-        summary:
-          "A 3D viewer for glass bongs: rotate, zoom and compare models side by side at the same scale, with measurements in centimetres.",
-        note: "A Three.js scene, with the glass rendered in real time in the browser. It is a static site, with no application server.",
-      },
       guiaImovel: {
         summary:
           "A guide to buying a home in São Luís, Brazil, from planning to registration, with checklists, a glossary and a mortgage simulator that compares credit lines.",
@@ -896,11 +886,6 @@ const es: Dict = {
         summary:
           "Acordes de canciones para guitarra acústica y eléctrica, cavaquinho, ukelele, bajo y viola caipira, con cambio de tono, cejilla y desplazamiento automático, además de diccionario de acordes y afinador por micrófono.",
         note: "Los diagramas de acordes se calculan, no se catalogan, así que sirven para cualquier afinación. La teoría musical vive en un núcleo puro y probado, el sonido del micrófono nunca sale del dispositivo, y los archivos de Guitar Pro se leen en el propio navegador con alphaTab.",
-      },
-      bongViewer: {
-        summary:
-          "Visualizador 3D de bongs de vidrio: gira, haz zoom y compara los modelos lado a lado a la misma escala, con medidas en centímetros.",
-        note: "Escena en Three.js, con el vidrio dibujado en tiempo real en el navegador. Es un sitio estático, sin servidor de aplicación.",
       },
       guiaImovel: {
         summary:
