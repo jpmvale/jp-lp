@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { PROJECTS, type Project, type ProjectCategory } from "@/lib/record";
+import { GAMES_LIBRARY, PROJECTS, type Project, type ProjectCategory } from "@/lib/record";
 import SectionHead from "@/components/SectionHead";
 import { evento } from "@/lib/pulso";
 
@@ -164,6 +164,14 @@ export default function Projects() {
             </button>
           ))}
         </div>
+        {filter !== "product" && (
+          <p className="library">
+            {s.library.text}{" "}
+            <a href={GAMES_LIBRARY} target="_blank" rel="noopener" {...evento("projeto", { projeto: "jogos", alvo: "biblioteca" })}>
+              {s.library.link} ↗<span className="sr"> ({s.newTab})</span>
+            </a>
+          </p>
+        )}
         <div className="grid" ref={gridRef}>
           {visible.map((p) => (
             <Card key={p.id} project={p} />

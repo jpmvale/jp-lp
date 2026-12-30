@@ -73,6 +73,8 @@ export interface Dict {
     private: string;
     source: string;
     privateSource: string;
+    /** Convite para a biblioteca dos jogos, ao lado do filtro. */
+    library: { text: string; link: string };
     pager: { label: string; prev: string; next: string; page: string; of: string };
     projects: Record<ProjectId, { summary: string; note: string }>;
   };
@@ -163,7 +165,7 @@ const pt: Dict = {
   },
   sProjects: {
     headline: "Produtos que eu mantenho no ar",
-    lead: "Projetei, construí e opero cada um deles sozinho, do modelo de domínio ao deploy. Todos estão no ar e seguem em desenvolvimento; só um é de uso privado, os outros têm usuários.",
+    lead: "Projetei, construí e opero cada um deles sozinho, do modelo de domínio ao deploy. Todos estão no ar e seguem em desenvolvimento. Quase todos são abertos a qualquer pessoa; os últimos da lista são privados, feitos para o meu uso, e por isso não têm link.",
     newTab: "abre em nova aba",
     filterLabel: "Filtrar projetos",
     filters: { all: "Todos", product: "Produtos", game: "Jogos" },
@@ -173,6 +175,7 @@ const pt: Dict = {
     private: "privado",
     source: "código",
     privateSource: "código fechado",
+    library: { text: "Só quer jogar?", link: "Biblioteca de jogos" },
     pager: { label: "Páginas de projetos", prev: "Anterior", next: "Próxima", page: "Página", of: "de" },
     projects: {
       coda: {
@@ -259,6 +262,66 @@ const pt: Dict = {
         summary:
           "Medição individualizada de gás para condomínios: cada morador acompanha o próprio consumo e o síndico vê o prédio inteiro.",
         note: "As leituras vêm dos medidores da Aépio; enquanto a API deles não está documentada, uma fonte simulada alimenta o sistema. Um worker em BullMQ sincroniza as leituras, e as regras de medição e consumo vivem num pacote de domínio.",
+      },
+      karaoke: {
+        summary:
+          "Karaokê no navegador: a pessoa pede uma música por arquivo ou link do YouTube, a voz é separada do instrumental, e o site toca a base com a letra sincronizada. Dá para controlar o volume de cada parte.",
+        note: "O site em Node guarda a fila em SQLite, e um worker em Python, num PC com placa de vídeo, busca os pedidos e separa o áudio com RoFormer e Demucs. O worker só faz requisições de saída, então nenhuma porta fica aberta no PC; com ele desligado, os pedidos esperam na fila.",
+      },
+      aiReport: {
+        summary:
+          "Acompanha as empresas de IA e responde a quatro perguntas: o que saiu de novo, quais são os melhores modelos, qual entrega mais pelo que custa e quanto custa cada um hoje.",
+        note: "Um binário em Go com SQLite faz tudo: lê os feeds de hora em hora e as notas dos benchmarks uma vez por dia, junta as notícias repetidas e serve as páginas. Toda semana relê as páginas oficiais de preço e avisa por e-mail quando alguma mudou.",
+      },
+      aquarismo: {
+        summary:
+          "Simulador de aquário em 3D: monte o tanque, ligue o filtro, veja a água circular e escolha entre 247 espécies de peixes. Uma enciclopédia acompanha, com fichas, guias e calculadoras.",
+        note: "A simulação calcula a refração em cada face do vidro, a circulação da água em 3D, a química do ciclo do nitrogênio e a temperatura. O aquário montado fica salvo no navegador de cada pessoa, sem conta nem servidor de dados.",
+      },
+      impCifras: {
+        summary:
+          "Cifras para violão, guitarra, cavaquinho, ukulele, baixo e viola caipira, com troca de tom, capotraste e rolagem automática, além de dicionário de acordes e afinador pelo microfone.",
+        note: "Os desenhos dos acordes são calculados, não catalogados, então servem para qualquer afinação. A teoria musical vive num núcleo puro e testado, o som do microfone nunca sai do aparelho, e arquivos do Guitar Pro são lidos no próprio navegador com o alphaTab.",
+      },
+      bongViewer: {
+        summary:
+          "Visualizador 3D de bongs de vidro: gire, dê zoom e compare os modelos lado a lado na mesma escala, com medidas em centímetros.",
+        note: "Cena em Three.js, com o vidro desenhado em tempo real no navegador. É um site estático, sem servidor de aplicação.",
+      },
+      guiaImovel: {
+        summary:
+          "Guia da compra de imóvel em São Luís, do planejamento ao registro, com checklists, glossário e um simulador de financiamento que compara linhas de crédito.",
+        note: "O texto vive em Markdown e vira página no build. O motor do simulador é feito de funções puras (SAC, Price, TR, seguros, amortização extra e custo efetivo total), e os testes o conferem contra os exemplos publicados no guia.",
+      },
+      sucata: {
+        summary:
+          "Jogo cooperativo para 3 pessoas, cada uma no próprio aparelho: três robôs com defeito precisam desarmar um núcleo prestes a explodir. Um não vê, um não ouve, um não fala.",
+        note: "O servidor é a única autoridade e manda a cada pessoa só o que o robô dela percebe, então nenhuma resposta vaza para o navegador errado. O motor de regras é puro e determinístico, e o mesmo código roda no navegador para o treino sozinho.",
+      },
+      tabuleiroDoCaos: {
+        summary:
+          "Jogo de tabuleiro no navegador para 3 a 10 pessoas, com bots completando a mesa: junte estrelas, abra o baú antes dos outros e dispute um minigame no fim de cada rodada.",
+        note: "O servidor decide tudo, do dado ao minigame, e o cliente só pede e desenha. Cada um dos 23 minigames é uma simulação pura com a mesma interface, compartilhada pelos dois lados, e tem o próprio bot.",
+      },
+      camaleao: {
+        summary:
+          "Esconde-esconde em 3D no navegador, de 2 a 16 pessoas: quem se esconde vira um objeto do mapa e fica imóvel, e quem caça tem quatro minutos para descobrir qual objeto é gente.",
+        note: "O servidor é a autoridade das partidas, e as regras, os mapas e o protocolo são um pacote usado pelos dois lados. Texturas, modelos e efeitos são gerados no próprio código, e a conta, opcional, guarda nível e conquistas em Postgres.",
+      },
+      tokens: {
+        summary:
+          "Mede o meu uso do Claude Code: tokens por projeto, modelo, sessão e máquina, com séries no tempo e o custo equivalente de API. É privado, de uso pessoal, e fica atrás de senha.",
+        note: "Os dados chegam por dois caminhos, a telemetria OpenTelemetry do próprio Claude Code e um agente em Go que lê o histórico de cada máquina, e viram uma linha por requisição no Postgres.",
+      },
+      fitness: {
+        summary:
+          "Painel de corrida e natação com os dados do meu relógio Garmin: treinos, carga, recuperação, evolução e um plano sugerido para a semana. É privado, porque são dados de saúde, e fica atrás de senha.",
+        note: "Feito em Node puro, sem nenhuma dependência. Um coletor busca os dados de hora em hora num container separado, o único que tem a chave da Garmin, e o site recebe tudo pronto, com os trajetos em metros a partir da largada, sem coordenadas.",
+      },
+      mangas: {
+        summary:
+          "Leitor de mangás para a minha coleção: catálogo, rolagem contínua, memória de onde parei e leitura sem internet no celular. É privado, de uso pessoal, e fica atrás de senha.",
+        note: "A coleção mora no meu PC e o servidor é um cache com limite: o PC inicia toda conversa, recebe um plano do que falta e envia um capítulo por vez, já comprimido. O que foi lido sai do servidor depois de um dia.",
       },
     },
   },
@@ -409,7 +472,7 @@ const en: Dict = {
   },
   sProjects: {
     headline: "Products I keep running",
-    lead: "I designed, built and run each one on my own, from the domain model to the deploy. They are all live and still being developed; only one is private, and the rest have users.",
+    lead: "I designed, built and run each one on my own, from the domain model to the deploy. They are all live and still being developed. Almost all are open to anyone; the last ones on the list are private, built for my own use, so they have no link.",
     newTab: "opens in a new tab",
     filterLabel: "Filter projects",
     filters: { all: "All", product: "Products", game: "Games" },
@@ -419,6 +482,7 @@ const en: Dict = {
     private: "private",
     source: "source",
     privateSource: "closed source",
+    library: { text: "Just want to play?", link: "Games library" },
     pager: { label: "Project pages", prev: "Previous", next: "Next", page: "Page", of: "of" },
     projects: {
       coda: {
@@ -505,6 +569,66 @@ const en: Dict = {
         summary:
           "Per-unit gas metering for apartment buildings: each resident follows their own consumption and the building manager sees the whole building.",
         note: "Readings come from Aépio meters; until their API is documented, a simulated source feeds the system. A BullMQ worker syncs the readings, and the metering and consumption rules live in a domain package.",
+      },
+      karaoke: {
+        summary:
+          "Karaoke in the browser: request a song from a file or a YouTube link, the vocals are split from the instrumental, and the site plays the backing track with synced lyrics. Each part has its own volume.",
+        note: "The Node site keeps the queue in SQLite, and a Python worker on a PC with a graphics card picks up the requests and separates the audio with RoFormer and Demucs. The worker only makes outgoing requests, so the PC has no open port; while it is off, requests wait in the queue.",
+      },
+      aiReport: {
+        summary:
+          "Follows the AI companies and answers four questions: what is new, which models are best, which one gives the most for its price, and what each costs today.",
+        note: "A single Go binary with SQLite does it all: it reads the feeds every hour and benchmark scores once a day, merges duplicate news and serves the pages. Every week it rereads the official pricing pages and sends an email when one has changed.",
+      },
+      aquarismo: {
+        summary:
+          "A 3D aquarium simulator: build the tank, turn on the filter, watch the water circulate and choose from 247 fish species. It comes with an encyclopedia of species sheets, guides and calculators.",
+        note: "The simulation computes refraction on each glass face, water circulation in 3D, the chemistry of the nitrogen cycle and temperature. Each person's aquarium is saved in their own browser, with no account and no data server.",
+      },
+      impCifras: {
+        summary:
+          "Chord charts for acoustic and electric guitar, cavaquinho, ukulele, bass and the Brazilian viola, with transposition, capo and auto-scroll, plus a chord dictionary and a microphone tuner.",
+        note: "Chord shapes are computed rather than catalogued, so they work in any tuning. The music theory lives in a pure, tested core, microphone audio never leaves the device, and Guitar Pro files are read in the browser itself with alphaTab.",
+      },
+      bongViewer: {
+        summary:
+          "A 3D viewer for glass bongs: rotate, zoom and compare models side by side at the same scale, with measurements in centimetres.",
+        note: "A Three.js scene, with the glass rendered in real time in the browser. It is a static site, with no application server.",
+      },
+      guiaImovel: {
+        summary:
+          "A guide to buying a home in São Luís, Brazil, from planning to registration, with checklists, a glossary and a mortgage simulator that compares credit lines.",
+        note: "The text lives in Markdown and becomes pages at build time. The simulator's engine is made of pure functions (Brazil's SAC and Price amortisation systems, index adjustment, insurance, extra payments and total effective cost), and the tests check it against the examples published in the guide.",
+      },
+      sucata: {
+        summary:
+          "A co-op game for 3 people, each on their own device: three faulty robots must defuse a core that is about to explode. One can't see, one can't hear, one can't speak.",
+        note: "The server is the only authority and sends each person just what their robot perceives, so no answer leaks to the wrong browser. The rules engine is pure and deterministic, and the same code runs in the browser for solo training.",
+      },
+      tabuleiroDoCaos: {
+        summary:
+          "A browser board game for 3 to 10 people, with bots filling the table: collect stars, open the chest before the others and compete in a minigame at the end of each round.",
+        note: "The server decides everything, from the dice to the minigame; the client only asks and draws. Each of the 23 minigames is a pure simulation with the same interface, shared by both sides, and has its own bot.",
+      },
+      camaleao: {
+        summary:
+          "3D hide-and-seek in the browser for 2 to 16 people: hiders turn into an object on the map and stay still, and hunters have four minutes to work out which object is a person.",
+        note: "The server is the authority on every match, and the rules, maps and protocol are one package used by both sides. Textures, models and effects are generated in code, and an optional account keeps levels and achievements in Postgres.",
+      },
+      tokens: {
+        summary:
+          "Measures my own Claude Code usage: tokens by project, model, session and machine, with time series and the equivalent API cost. It is private, for personal use, and sits behind a password.",
+        note: "Data arrives two ways, through Claude Code's own OpenTelemetry output and through a Go agent that reads each machine's history, and becomes one row per request in Postgres.",
+      },
+      fitness: {
+        summary:
+          "A running and swimming dashboard built on data from my Garmin watch: workouts, load, recovery, progress and a suggested plan for the week. It is private, because this is health data, and sits behind a password.",
+        note: "Written in plain Node, with no dependencies at all. A collector fetches the data every hour in a separate container, the only one holding the Garmin key, and the site receives everything ready to show, with routes in metres from the start and no coordinates.",
+      },
+      mangas: {
+        summary:
+          "A manga reader for my own collection: catalogue, continuous scrolling, a memory of where I stopped and offline reading on the phone. It is private, for personal use, and sits behind a password.",
+        note: "The collection lives on my PC and the server is a size-limited cache: the PC starts every exchange, receives a plan of what is missing and sends one chapter at a time, already compressed. Chapters leave the server a day after being read.",
       },
     },
   },
@@ -655,7 +779,7 @@ const es: Dict = {
   },
   sProjects: {
     headline: "Productos que mantengo en línea",
-    lead: "Diseñé, construí y opero cada uno por mi cuenta, del modelo de dominio al deploy. Todos están en línea y siguen en desarrollo; solo uno es de uso privado, y los demás tienen usuarios.",
+    lead: "Diseñé, construí y opero cada uno por mi cuenta, del modelo de dominio al deploy. Todos están en línea y siguen en desarrollo. Casi todos están abiertos a cualquier persona; los últimos de la lista son privados, hechos para mi uso, y por eso no tienen enlace.",
     newTab: "abre en una pestaña nueva",
     filterLabel: "Filtrar proyectos",
     filters: { all: "Todos", product: "Productos", game: "Juegos" },
@@ -665,6 +789,7 @@ const es: Dict = {
     private: "privado",
     source: "código",
     privateSource: "código cerrado",
+    library: { text: "¿Solo quieres jugar?", link: "Biblioteca de juegos" },
     pager: { label: "Páginas de proyectos", prev: "Anterior", next: "Siguiente", page: "Página", of: "de" },
     projects: {
       coda: {
@@ -751,6 +876,66 @@ const es: Dict = {
         summary:
           "Medición individual de gas para edificios: cada residente sigue su propio consumo y el administrador ve todo el edificio.",
         note: "Las lecturas vienen de los medidores de Aépio; mientras su API no esté documentada, una fuente simulada alimenta el sistema. Un worker en BullMQ sincroniza las lecturas, y las reglas de medición y consumo viven en un paquete de dominio.",
+      },
+      karaoke: {
+        summary:
+          "Karaoke en el navegador: la persona pide una canción con un archivo o un enlace de YouTube, la voz se separa del instrumental y el sitio reproduce la base con la letra sincronizada. Se puede controlar el volumen de cada parte.",
+        note: "El sitio en Node guarda la cola en SQLite, y un worker en Python, en un PC con tarjeta gráfica, busca los pedidos y separa el audio con RoFormer y Demucs. El worker solo hace solicitudes de salida, así que el PC no abre ningún puerto; si está apagado, los pedidos esperan en la cola.",
+      },
+      aiReport: {
+        summary:
+          "Sigue a las empresas de IA y responde a cuatro preguntas: qué hay de nuevo, cuáles son los mejores modelos, cuál rinde más por lo que cuesta y cuánto cuesta cada uno hoy.",
+        note: "Un binario en Go con SQLite lo hace todo: lee los feeds cada hora y las notas de los benchmarks una vez al día, junta las noticias repetidas y sirve las páginas. Cada semana relee las páginas oficiales de precios y avisa por correo cuando alguna cambió.",
+      },
+      aquarismo: {
+        summary:
+          "Simulador de acuario en 3D: arma el tanque, enciende el filtro, mira circular el agua y elige entre 247 especies de peces. Lo acompaña una enciclopedia con fichas, guías y calculadoras.",
+        note: "La simulación calcula la refracción en cada cara del vidrio, la circulación del agua en 3D, la química del ciclo del nitrógeno y la temperatura. El acuario de cada persona se guarda en su navegador, sin cuenta ni servidor de datos.",
+      },
+      impCifras: {
+        summary:
+          "Acordes de canciones para guitarra acústica y eléctrica, cavaquinho, ukelele, bajo y viola caipira, con cambio de tono, cejilla y desplazamiento automático, además de diccionario de acordes y afinador por micrófono.",
+        note: "Los diagramas de acordes se calculan, no se catalogan, así que sirven para cualquier afinación. La teoría musical vive en un núcleo puro y probado, el sonido del micrófono nunca sale del dispositivo, y los archivos de Guitar Pro se leen en el propio navegador con alphaTab.",
+      },
+      bongViewer: {
+        summary:
+          "Visualizador 3D de bongs de vidrio: gira, haz zoom y compara los modelos lado a lado a la misma escala, con medidas en centímetros.",
+        note: "Escena en Three.js, con el vidrio dibujado en tiempo real en el navegador. Es un sitio estático, sin servidor de aplicación.",
+      },
+      guiaImovel: {
+        summary:
+          "Guía para comprar una vivienda en São Luís, Brasil, de la planificación al registro, con listas de verificación, glosario y un simulador de financiación que compara líneas de crédito.",
+        note: "El texto vive en Markdown y se convierte en páginas en el build. El motor del simulador está hecho de funciones puras (los sistemas SAC y Price, indexación, seguros, amortización extra y costo efectivo total), y las pruebas lo verifican contra los ejemplos publicados en la guía.",
+      },
+      sucata: {
+        summary:
+          "Juego cooperativo para 3 personas, cada una en su propio dispositivo: tres robots averiados deben desactivar un núcleo a punto de explotar. Uno no ve, uno no oye, uno no habla.",
+        note: "El servidor es la única autoridad y envía a cada persona solo lo que percibe su robot, así que ninguna respuesta se filtra al navegador equivocado. El motor de reglas es puro y determinista, y el mismo código corre en el navegador para el entrenamiento en solitario.",
+      },
+      tabuleiroDoCaos: {
+        summary:
+          "Juego de tablero en el navegador para 3 a 10 personas, con bots que completan la mesa: junta estrellas, abre el cofre antes que los demás y compite en un minijuego al final de cada ronda.",
+        note: "El servidor lo decide todo, del dado al minijuego, y el cliente solo pide y dibuja. Cada uno de los 23 minijuegos es una simulación pura con la misma interfaz, compartida por ambos lados, y tiene su propio bot.",
+      },
+      camaleao: {
+        summary:
+          "Escondite en 3D en el navegador, de 2 a 16 personas: quien se esconde se convierte en un objeto del mapa y se queda inmóvil, y quien caza tiene cuatro minutos para descubrir qué objeto es una persona.",
+        note: "El servidor es la autoridad de las partidas, y las reglas, los mapas y el protocolo son un paquete usado por ambos lados. Texturas, modelos y efectos se generan en el propio código, y la cuenta, opcional, guarda nivel y logros en Postgres.",
+      },
+      tokens: {
+        summary:
+          "Mide mi uso de Claude Code: tokens por proyecto, modelo, sesión y máquina, con series en el tiempo y el costo equivalente de API. Es privado, de uso personal, y está detrás de una contraseña.",
+        note: "Los datos llegan por dos caminos, la telemetría OpenTelemetry del propio Claude Code y un agente en Go que lee el historial de cada máquina, y se convierten en una fila por solicitud en Postgres.",
+      },
+      fitness: {
+        summary:
+          "Panel de carrera y natación con los datos de mi reloj Garmin: entrenamientos, carga, recuperación, evolución y un plan sugerido para la semana. Es privado, porque son datos de salud, y está detrás de una contraseña.",
+        note: "Hecho en Node puro, sin ninguna dependencia. Un recolector busca los datos cada hora en un contenedor separado, el único que tiene la clave de Garmin, y el sitio recibe todo listo, con los recorridos en metros desde la salida, sin coordenadas.",
+      },
+      mangas: {
+        summary:
+          "Lector de mangas para mi colección: catálogo, desplazamiento continuo, memoria de dónde me quedé y lectura sin internet en el móvil. Es privado, de uso personal, y está detrás de una contraseña.",
+        note: "La colección vive en mi PC y el servidor es una caché con límite: el PC inicia toda conversación, recibe un plan de lo que falta y envía un capítulo a la vez, ya comprimido. Lo leído sale del servidor después de un día.",
       },
     },
   },

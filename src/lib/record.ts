@@ -177,7 +177,19 @@ export type ProjectId =
   | "fronteiras"
   | "blefe"
   | "piano"
-  | "gas";
+  | "gas"
+  | "karaoke"
+  | "aiReport"
+  | "aquarismo"
+  | "impCifras"
+  | "bongViewer"
+  | "guiaImovel"
+  | "sucata"
+  | "tabuleiroDoCaos"
+  | "camaleao"
+  | "tokens"
+  | "fitness"
+  | "mangas";
 
 export type ProjectCategory = "product" | "game";
 
@@ -209,6 +221,9 @@ export interface Project {
  * brasa and assassino (2026-12-07) follow tiro, the game whose base they share.
  * On 2026-12-11 financas took expense-analyzer's place: it replaces it completely,
  * and expense-analyzer was shut down.
+ * On 2026-12-29 the owner added everything else in production: the open products close
+ * the products block, the new games follow assassino, and the private ones (financas
+ * included) moved to the end of the list, where their copy says they are private.
  */
 export const PROJECTS: Project[] = [
   {
@@ -259,19 +274,6 @@ export const PROJECTS: Project[] = [
     url: "https://imoveis.imp-software.cloud",
   },
   {
-    id: "financas",
-    category: "product",
-    color: "#F2C14E",
-    name: "financas",
-    logo: "/logos/financas.svg",
-    stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "PostgreSQL", "Drizzle", "Pluggy", "Open Finance"],
-    repo: null,
-    // In production, but for the owner alone, behind a password and a login: a link
-    // would only open a sign-in prompt, so the card has none and its copy says why.
-    url: null,
-    private: true,
-  },
-  {
     id: "kindred",
     category: "product",
     color: "#6366F1",
@@ -290,6 +292,66 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "Redis", "PostgreSQL", "Drizzle", "Recharts"],
     repo: null,
     url: "https://steam-metrics.imp-software.cloud",
+  },
+  {
+    id: "karaoke",
+    category: "product",
+    color: "#FF3D7F",
+    name: "karaoke",
+    logo: "/logos/karaoke.svg",
+    stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "Python", "RoFormer", "Demucs"],
+    repo: "https://github.com/jpmvale/karaoke",
+    url: "https://karaoke.imp-software.cloud",
+  },
+  {
+    id: "guiaImovel",
+    category: "product",
+    color: "#F2C14E",
+    name: "guia-imovel",
+    logo: "/logos/guia-imovel.svg",
+    stack: ["TypeScript", "React", "Vite", "Recharts", "Markdown"],
+    repo: null,
+    url: "https://guia-imovel.imp-software.cloud",
+  },
+  {
+    id: "aquarismo",
+    category: "product",
+    color: "#FF8A4C",
+    name: "aquarismo",
+    logo: "/logos/aquarismo.svg",
+    stack: ["JavaScript", "Three.js", "Vite", "Vitest"],
+    repo: null,
+    url: "https://aquarismo.imp-software.cloud",
+  },
+  {
+    id: "impCifras",
+    category: "product",
+    color: "#F2C14E",
+    name: "imp-cifras",
+    logo: "/logos/imp-cifras.svg",
+    stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "Web Audio", "alphaTab"],
+    repo: null,
+    url: "https://imp-cifras.imp-software.cloud",
+  },
+  {
+    id: "bongViewer",
+    category: "product",
+    color: "#7FE3FF",
+    name: "bong-viewer",
+    logo: "/logos/bong-viewer.svg",
+    stack: ["JavaScript", "Three.js", "Vite"],
+    repo: "https://github.com/jpmvale/bong-viewer",
+    url: "https://bong-viewer.imp-software.cloud",
+  },
+  {
+    id: "aiReport",
+    category: "product",
+    color: "#3F9BD8",
+    name: "ai-report",
+    logo: "/logos/ai-report.svg",
+    stack: ["Go", "SQLite", "htmx", "ECharts", "Docker"],
+    repo: null,
+    url: "https://ai-report.imp-software.cloud",
   },
   {
     id: "tiro",
@@ -326,6 +388,37 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "WebRTC", "Web Audio", "Docker"],
     repo: null,
     url: "https://assassino.imp-software.cloud",
+  },
+  {
+    id: "sucata",
+    category: "game",
+    color: "#FF6A2B",
+    name: "sucata",
+    logo: "/logos/sucata.svg",
+    stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Zod"],
+    repo: "https://github.com/jpmvale/sucata",
+    url: "https://sucata.imp-software.cloud",
+  },
+  {
+    // The game ships only an inline favicon; this logo is the one the games library uses.
+    id: "tabuleiroDoCaos",
+    category: "game",
+    color: "#A78BFA",
+    name: "tabuleiro-do-caos",
+    logo: "/logos/tabuleiro-do-caos.svg",
+    stack: ["JavaScript", "Node.js", "WebSocket", "Canvas 2D", "Web Audio", "Docker"],
+    repo: "https://github.com/jpmvale/tabuleiro-do-caos",
+    url: "https://tabuleiro-do-caos.imp-software.cloud",
+  },
+  {
+    id: "camaleao",
+    category: "game",
+    color: "#3CC48A",
+    name: "camaleao",
+    logo: "/logos/camaleao.svg",
+    stack: ["TypeScript", "Express", "WebSocket", "Three.js", "Vite", "PostgreSQL"],
+    repo: null,
+    url: "https://camaleao.imp-software.cloud",
   },
   {
     id: "fdp",
@@ -404,7 +497,57 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/jpmvale/gas-individualizado",
     url: "https://gas.imp-software.cloud",
   },
+  {
+    id: "financas",
+    category: "product",
+    color: "#F2C14E",
+    name: "financas",
+    logo: "/logos/financas.svg",
+    stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "PostgreSQL", "Drizzle", "Pluggy", "Open Finance"],
+    repo: null,
+    // In production, but for the owner alone, behind a password and a login: a link
+    // would only open a sign-in prompt, so the card has none and its copy says why.
+    url: null,
+    private: true,
+  },
+  {
+    // The logo is white bars on graphite: a cool grey keeps the cover from washing out.
+    id: "tokens",
+    category: "product",
+    color: "#AEB8C8",
+    name: "tokens",
+    logo: "/logos/tokens.svg",
+    stack: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Drizzle", "Go", "OpenTelemetry", "Recharts"],
+    repo: null,
+    url: null,
+    private: true,
+  },
+  {
+    id: "fitness",
+    category: "product",
+    color: "#F47230",
+    name: "fitness",
+    logo: "/logos/fitness.svg",
+    stack: ["JavaScript", "Node.js", "HTML/CSS", "Garmin API", "Open-Meteo", "Docker"],
+    repo: null,
+    url: null,
+    private: true,
+  },
+  {
+    id: "mangas",
+    category: "product",
+    color: "#8B95FF",
+    name: "mangas",
+    logo: "/logos/mangas.svg",
+    stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "sharp", "PWA"],
+    repo: null,
+    url: null,
+    private: true,
+  },
 ];
+
+/** The library that gathers the browser games; a link in the section, not a card. */
+export const GAMES_LIBRARY = "https://jogos.imp-software.cloud";
 
 /** Products per page in the section; the first page is the owner's top five. */
 

@@ -63,7 +63,8 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
 4. **Projetos**: filtro Todos / Produtos / Jogos e grade de duas colunas, paginada de 4 em 4
    para a seção não exigir uma rolagem longa.
    Cada cartão inclina sob o cursor, mostra o "como funciona" sob demanda e leva ao app no ar e ao
-   código quando ele é público.
+   código quando ele é público. Os privados fecham a lista, sem link e com a explicação no texto;
+   a biblioteca de jogos é uma linha com link, não um cartão.
 5. **Stack**: linhas por função, com a linha de idiomas no fim.
 6. **Trajetória**: linha do tempo que se preenche com a rolagem; a posição atual começa aberta.
 7. **Contato**: chamada grande, e-mail com botão de copiar e os outros canais.
@@ -152,7 +153,7 @@ interessa com `evento()` (`src/lib/pulso.ts`). Eventos:
 | `secao` | `secao` | a seção entra nos dois terços de cima da tela, uma vez por visita |
 | `cta` | `alvo`: `contato`, `cv`, `projetos` | botões da hero |
 | `menu` | `secao` | link do menu |
-| `projeto` | `projeto` (id), `alvo`: `card`, `site`, `codigo`, `detalhes` | card e links de cada produto |
+| `projeto` | `projeto` (id), `alvo`: `card`, `site`, `codigo`, `detalhes`, `biblioteca` | card e links de cada produto; `biblioteca` é o link para os jogos (`projeto`: `jogos`) |
 | `filtro` | `filtro` | filtro da grade de projetos |
 | `cargo` | `cargo` (id) | abrir um cargo na trajetória |
 | `contato` | `canal`: `email`, `copiar-email`, `whatsapp`, `linkedin`, `github`, `cv` | canais de contato |

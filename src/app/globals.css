@@ -850,6 +850,15 @@ button {
   color: var(--bg);
 }
 
+.library {
+  margin: -10px 0 26px;
+  color: var(--muted);
+}
+
+.library a {
+  color: var(--accent);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1103,6 +1112,7 @@ button {
 
 .pager-pages {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -1480,6 +1490,20 @@ button {
 }
 
 @media (max-width: 560px) {
+  /* Anterior e próxima dividem a linha de cima; os números ocupam a de baixo inteira. */
+  .pager-pages {
+    order: 1;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .pager-pages button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0;
+  }
+
   .channels {
     grid-template-columns: minmax(0, 1fr);
   }
