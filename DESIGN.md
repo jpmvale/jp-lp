@@ -65,7 +65,7 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
    Cada cartão inclina sob o cursor, mostra o "como funciona" sob demanda e leva ao app no ar e ao
    código quando ele é público. Os privados fecham a lista, sem link e com a explicação no texto;
    a biblioteca de jogos é uma linha com link, não um cartão.
-   Sete produtos têm um vídeo curto na capa, no lugar do logo (ver "Vídeos dos projetos").
+   Todos têm um vídeo curto na capa, no lugar do logo (ver "Vídeos dos projetos").
 5. **Stack**: linhas por função, com a linha de idiomas no fim.
 6. **Trajetória**: linha do tempo que se preenche com a rolagem; a posição atual começa aberta.
 7. **Contato**: chamada grande, e-mail com botão de copiar e os outros canais.
@@ -128,8 +128,8 @@ blocos, `trail.ts` das caudas e `particles.ts` das faíscas e dos clarões.
 
 ## Vídeos dos projetos
 
-coda, imp-daw, aquarismo, kindred, veiculos, imoveis e karaoke têm um comercial de 10 a 15 segundos
-na capa (pedido do dono em 2026-12-30). Os outros cartões seguem com o logo.
+Todos os projetos têm um comercial de 9 a 15 segundos na capa (pedido do dono em 2026-12-30: primeiro
+sete produtos, depois os outros 21). Projeto novo entra com o logo e ganha vídeo depois.
 
 - **Um por vez.** No PC toca o cartão em que o mouse (ou o foco do teclado) parou, e ele continua
   depois que o mouse sai; no celular, o que está mais perto do meio da tela durante a rolagem. Capa
@@ -142,9 +142,15 @@ na capa (pedido do dono em 2026-12-30). Os outros cartões seguem com o logo.
   som, 1280×640 (a proporção da capa), 30 qps.
 - **Movimento é opcional.** Com `prefers-reduced-motion` ou economia de dados nada toca sozinho, e o
   botão na capa toca e pausa.
-- **Nada de dado pessoal na tela.** coda, kindred e imoveis foram gravados em cópias locais com
-  pessoas, notas e imóveis fictícios (fotos do Unsplash); o karaoke, com um catálogo de músicas em
-  domínio público; veiculos, aquarismo e imp-daw, no site público.
+- **Nada de dado pessoal na tela.** Site público só onde não há conta nem pessoa: veiculos, aquarismo,
+  imp-daw, steam-metrics, ai-report e guia-imovel. O resto foi gravado em cópias locais:
+  - coda, kindred e imoveis, com pessoas, notas e imóveis fictícios (fotos do Unsplash); gas, com o
+    condomínio de demonstração do próprio repositório; karaoke e piano, com músicas em domínio público;
+    imp-cifras, com o acervo do repositório, que só tem harmonia.
+  - Jogos, em partidas contra bots.
+  - Privados (financas, tokens, fitness, mangas), sempre com dado inventado: lançamentos e saldos
+    gerados, a semente sintética do tokens, os dados de exemplo do fitness e quadrinhos desenhados só
+    para o vídeo. Nunca gravar a versão real de nenhum deles.
 
 ## Favicon
 

@@ -215,11 +215,21 @@ const pt: Dict = {
         summary:
           "Analytics dos jogos da Steam além do que a loja mostra: satisfação por horas jogadas e por idioma, funil de abandono pelas conquistas, impacto de cada patch em jogadores e reviews, e rankings com histórico, dos em alta aos mais vendidos no Brasil.",
         note: "Só APIs públicas da Steam, coletadas sob demanda: a página responde sempre do banco, e um worker em BullMQ atualiza cada fonte quando ela vence, por um cliente único que respeita o limite da loja e a cota das chaves. De hora em hora, uma amostra de jogadores forma a série histórica que a própria Steam não guarda.",
+        captions: [
+          "O que a Steam está jogando agora",
+          "Quem gosta depois de 50 horas?",
+          "O que vende em cada país",
+        ],
       },
       financas: {
         summary:
           "Painel de finanças pessoais que junta num lugar só o patrimônio e o fluxo de caixa de Itaú, Nubank e Bradesco: saldos, extratos, faturas de cartão e investimentos, consolidados em reais. É privado, de uso pessoal: os bancos chegam pelo Open Finance e o painel fica atrás de login.",
         note: "Os bancos entram pelo Open Finance, via Pluggy, só para leitura: nenhum adaptador move dinheiro. Extratos OFX e CSV cobrem o histórico antigo e os dias em que a conexão falha. O núcleo guarda dinheiro em inteiros na menor unidade da moeda, reconhece a mesma transação vinda de fontes diferentes e concilia as transferências entre contas; um worker em BullMQ sincroniza, busca a PTAX e fotografa os saldos todo dia.",
+        captions: [
+          "Todas as contas num número só",
+          "Para onde o dinheiro foi no mês",
+          "E quanto rende o que ficou",
+        ],
       },
       veiculos: {
         summary:
@@ -245,51 +255,100 @@ const pt: Dict = {
         summary:
           "FPS multiplayer no navegador, rápido e low-poly: oito mapas, modos como captura de bandeira, dominação e corrida armamentista, bots completando as salas e controle por toque no celular.",
         note: "O servidor é autoritativo e roda a 60 Hz: posição, munição e dano são calculados nele, com compensação de lag nos tiros, enquanto o cliente prevê o próprio movimento e se corrige pelo servidor. Física, armas e mapas são o mesmo código nos dois lados, todo o som é sintetizado na hora, e um deploy devolve cada jogador à mesma sala.",
+        captions: [
+          "Tiro em primeira pessoa no navegador",
+          "Capture a bandeira com o seu time",
+          "Ou seja o último de pé",
+        ],
       },
       brasa: {
         summary:
           "Jogo de sobrevivência noturna no navegador, sozinho ou com até 6 pessoas: manter a fogueira acesa noite após noite numa mata brasileira com folclore próprio, chefes a cada dez noites e o Vulto, que aprende a cada fuga.",
         note: "A simulação é o mesmo código no servidor e no cliente: a partida cooperativa roda no servidor, e o cliente prevê o próprio movimento. Tudo é gerado no código, sem nenhum arquivo de imagem ou de som, da mata e dos bonecos animados à trilha de viola e zabumba, que muda de clima sozinha quando o perigo chega.",
+        captions: [
+          "Mantenha a Brasa acesa",
+          "De dia, explore a mata",
+          "De noite, algo vem até você",
+        ],
       },
       assassino: {
         summary:
           "Jogo de dedução em primeira pessoa no navegador: inocentes, policiais e assassinos numa fazenda à noite ou num subúrbio. Cada rodada sorteia papéis e codinomes, então ninguém sabe quem é quem, e quem morre vira fantasma.",
         note: "Mesma base do tiro, com outra divisão de autoridade: o movimento vem do cliente, e o servidor confere a velocidade e corrige teleportes, enquanto facadas, arremessos, tiros e itens são decididos no servidor. A voz por proximidade é WebRTC direto entre os navegadores, com o volume caindo com a distância e vindo do lado de quem fala.",
+        captions: [
+          "Um de vocês é o assassino",
+          "Ninguém sabe quem é",
+          "Repare em quem anda por perto",
+        ],
       },
       fdp: {
         summary:
           "Jogo de cartas de vazas, aposta e blefe para 2 a 8 pessoas, cada uma no próprio aparelho, numa sala com código de convite. Da família do Fodinha: a soma das apostas nunca fecha com as vazas, então alguém sempre se dá mal.",
         note: "O servidor é a única autoridade: motor de regras puro e determinístico, salas em Redis que atravessam um reinício exatamente onde estavam, bots em quatro dificuldades e contas com SSO e histórico em Postgres.",
+        captions: [
+          "Todos veem a sua carta, menos você",
+          "Aposte quantas mãos vai levar",
+          "Errou a conta, perdeu vida",
+        ],
       },
       domino: {
         summary:
           "Dominó com os amigos no navegador, de 2 a 4 pessoas, em dupla ou cada um por si, nos modos Batida e Múltiplo de 5. Sala com link de convite que chega no WhatsApp como cartão.",
         note: "Mesma arquitetura do FDP: HTTP e WebSocket num processo só, bots em três níveis decidindo com a mesma visão do jogador, reconexão sozinha e um bot que assume o assento de quem sai no meio da mão.",
+        captions: [
+          "Dominó em dupla, direto no navegador",
+          "Feche o jogo com o seu parceiro",
+          "Falta alguém? Um bot completa",
+        ],
       },
       omiBomba: {
         summary:
           "Jogo de bombas em arena para 2 a 5 pessoas no navegador: solte bombas, quebre caixas, pegue itens e seja o último em pé. Oito personagens próprios, arena nova a cada rodada e controle por teclado ou toque.",
         note: "O servidor simula a arena a 20 quadros por segundo e transmite pelo WebSocket. O motor é puro e determinístico, e os bots enxergam exatamente o que a pessoa enxerga.",
+        captions: [
+          "Solte a bomba e saia de perto",
+          "Quebre caixas e pegue poderes",
+          "O último de pé vence a rodada",
+        ],
       },
       fronteiras: {
         summary:
           "Jogo de estratégia por turnos no navegador, de 2 a 6 generais: o mapa-múndi repartido em 43 territórios, objetivos secretos ou dominação, e bots completando a mesa, numa sala com link de convite.",
         note: "Mesma arquitetura do FDP e do dominó. Cada pessoa recebe a sala já projetada para ela, então o objetivo e as cartas dos outros nunca saem do servidor, e os bots decidem sobre essa mesma visão. O mapa é desenhado em SVG, e um teste confere que as fronteiras do desenho batem com as do motor.",
+        captions: [
+          "O mundo em disputa na sua mesa",
+          "Escolha a cara do mapa",
+          "Ataque, conquiste e avance",
+        ],
       },
       blefe: {
         summary:
           "Jogo de cartas de blefe no navegador, de 2 a 6 pessoas: cada um tem duas cartas viradas e diz ser o personagem que quiser. Quem duvida errado perde, e quem é pego no blefe também. Sala com link de convite, chat e bots.",
         note: "Mesma arquitetura do dominó e do fronteiras. A vez é uma máquina de estados com janelas de resposta simultâneas, em que todos podem duvidar ou bloquear ao mesmo tempo, e toda decisão tem prazo, então a partida nunca trava. Os testes jogam mil partidas aleatórias conferindo que nenhuma carta oculta vaza para a visão de outro jogador.",
+        captions: [
+          "Diga que tem a carta. Tenha ou não",
+          "Alguém blefou? Duvide",
+          "Perdeu as duas cartas, está fora",
+        ],
       },
       piano: {
         summary:
           "Um \"Guitar Hero do piano\" para iniciantes: as notas caem sobre o teclado, com controle total da linha do tempo, modo espera e entrada pelo teclado do computador, pela tela ou por um teclado MIDI.",
         note: "Músicas novas entram por arquivo .mid ou por áudio de piano solo, transcrito no servidor com Transkun. O jogo desenha tudo em Canvas 2D e toca com amostras reais de piano.",
+        captions: [
+          "As notas caem na tecla certa",
+          "Uma cor para cada mão",
+        ],
       },
       gas: {
         summary:
           "Medição individualizada de gás para condomínios: cada morador acompanha o próprio consumo e o síndico vê o prédio inteiro.",
         note: "As leituras vêm dos medidores da Aépio; enquanto a API deles não está documentada, uma fonte simulada alimenta o sistema. Um worker em BullMQ sincroniza as leituras, e as regras de medição e consumo vivem num pacote de domínio.",
+        captions: [
+          "Seu consumo de gás, dia a dia",
+          "O síndico vê o prédio inteiro",
+          "Do mês até a hora",
+        ],
       },
       karaoke: {
         summary:
@@ -305,6 +364,11 @@ const pt: Dict = {
         summary:
           "Acompanha as empresas de IA e responde a quatro perguntas: o que saiu de novo, quais são os melhores modelos, qual entrega mais pelo que custa e quanto custa cada um hoje.",
         note: "Um binário em Go com SQLite faz tudo: lê os feeds de hora em hora e as notas dos benchmarks uma vez por dia, junta as notícias repetidas e serve as páginas. Toda semana relê as páginas oficiais de preço e avisa por e-mail quando alguma mudou.",
+        captions: [
+          "Dois anos de lançamentos de IA",
+          "Qual modelo é melhor em cada tarefa",
+          "E quanto custa cada um",
+        ],
       },
       aquarismo: {
         summary:
@@ -321,41 +385,81 @@ const pt: Dict = {
         summary:
           "Cifras para violão, guitarra, cavaquinho, ukulele, baixo e viola caipira, com troca de tom, capotraste e rolagem automática, além de dicionário de acordes e afinador pelo microfone.",
         note: "Os desenhos dos acordes são calculados, não catalogados, então servem para qualquer afinação. A teoria musical vive num núcleo puro e testado, o som do microfone nunca sai do aparelho, e arquivos do Guitar Pro são lidos no próprio navegador com o alphaTab.",
+        captions: [
+          "A cifra rola sozinha enquanto você toca",
+          "Todo acorde, em todas as posições",
+          "Ache a música e comece",
+        ],
       },
       guiaImovel: {
         summary:
           "Guia da compra de imóvel em São Luís, do planejamento ao registro, com checklists, glossário e um simulador de financiamento que compara linhas de crédito.",
         note: "O texto vive em Markdown e vira página no build. O motor do simulador é feito de funções puras (SAC, Price, TR, seguros, amortização extra e custo efetivo total), e os testes o conferem contra os exemplos publicados no guia.",
+        captions: [
+          "Simule a parcela antes de visitar",
+          "Onze etapas, do orçamento à escritura",
+          "Cada regra com a sua fonte",
+        ],
       },
       sucata: {
         summary:
           "Jogo cooperativo para 3 pessoas, cada uma no próprio aparelho: três robôs com defeito precisam desarmar um núcleo prestes a explodir. Um não vê, um não ouve, um não fala.",
         note: "O servidor é a única autoridade e manda a cada pessoa só o que o robô dela percebe, então nenhuma resposta vaza para o navegador errado. O motor de regras é puro e determinístico, e o mesmo código roda no navegador para o treino sozinho.",
+        captions: [
+          "Um robô vê, mas não ouve",
+          "Outro mexe nos fios, mas não vê",
+          "O terceiro tem o manual e não fala",
+        ],
       },
       tabuleiroDoCaos: {
         summary:
           "Jogo de tabuleiro no navegador para 3 a 10 pessoas, com bots completando a mesa: junte estrelas, abra o baú antes dos outros e dispute um minigame no fim de cada rodada.",
         note: "O servidor decide tudo, do dado ao minigame, e o cliente só pede e desenha. Cada um dos 23 minigames é uma simulação pura com a mesma interface, compartilhada pelos dois lados, e tem o próprio bot.",
+        captions: [
+          "Um tabuleiro para a turma toda",
+          "Role o dado e corra para o baú",
+          "E um minigame a cada rodada",
+        ],
       },
       camaleao: {
         summary:
           "Esconde-esconde em 3D no navegador, de 2 a 16 pessoas: quem se esconde vira um objeto do mapa e fica imóvel, e quem caça tem quatro minutos para descobrir qual objeto é gente.",
         note: "O servidor é a autoridade das partidas, e as regras, os mapas e o protocolo são um pacote usado pelos dois lados. Texturas, modelos e efeitos são gerados no próprio código, e a conta, opcional, guarda nível e conquistas em Postgres.",
+        captions: [
+          "Vire um objeto do cenário",
+          "Ache um bom lugar e fique parado",
+          "O caçador já está vindo",
+        ],
       },
       tokens: {
         summary:
           "Mede o meu uso do Claude Code: tokens por projeto, modelo, sessão e máquina, com séries no tempo e o custo equivalente de API. É privado, de uso pessoal, e fica atrás de senha.",
         note: "Os dados chegam por dois caminhos, a telemetria OpenTelemetry do próprio Claude Code e um agente em Go que lê o histórico de cada máquina, e viram uma linha por requisição no Postgres.",
+        captions: [
+          "Quanto o Claude Code consome",
+          "Que modelo pesa em cada dia",
+          "E o resumo do mês, pronto",
+        ],
       },
       fitness: {
         summary:
           "Painel de corrida e natação com os dados do meu relógio Garmin: treinos, carga, recuperação, evolução e um plano sugerido para a semana. É privado, porque são dados de saúde, e fica atrás de senha.",
         note: "Feito em Node puro, sem nenhuma dependência. Um coletor busca os dados de hora em hora num container separado, o único que tem a chave da Garmin, e o site recebe tudo pronto, com os trajetos em metros a partir da largada, sem coordenadas.",
+        captions: [
+          "O dia inteiro num relógio só",
+          "Um ano de treinos, dia por dia",
+          "E a corrida, semana a semana",
+        ],
       },
       mangas: {
         summary:
           "Leitor de mangás para a minha coleção: catálogo, rolagem contínua, memória de onde parei e leitura sem internet no celular. É privado, de uso pessoal, e fica atrás de senha.",
         note: "A coleção mora no meu PC e o servidor é um cache com limite: o PC inicia toda conversa, recebe um plano do que falta e envia um capítulo por vez, já comprimido. O que foi lido sai do servidor depois de um dia.",
+        captions: [
+          "A coleção inteira na estante",
+          "Role como num celular",
+          "Ou vire página por página",
+        ],
       },
     },
   },
@@ -554,11 +658,21 @@ const en: Dict = {
         summary:
           "Analytics for Steam games beyond what the store shows: satisfaction by hours played and by language, the drop-off funnel through achievements, the impact of each patch on players and reviews, and rankings with history, from trending games to Brazil's best sellers.",
         note: "Only Steam's public APIs, collected on demand: the page always answers from the database, and a BullMQ worker refreshes each source when it expires, through a single client that respects the store's rate limit and the keys' quota. Every hour, a sample of player counts builds the history Steam itself doesn't keep.",
+        captions: [
+          "What Steam is playing right now",
+          "Who still likes it after 50 hours?",
+          "What sells in each country",
+        ],
       },
       financas: {
         summary:
           "A personal finance dashboard that brings together the net worth and cash flow spread across Itaú, Nubank and Bradesco: balances, statements, card bills and investments, consolidated in reais. It is private, for personal use: the banks come in through Open Finance and the dashboard sits behind a login.",
         note: "The banks come in through Open Finance, via Pluggy, read-only: no adapter ever moves money. OFX and CSV statements cover the older history and the days a connection fails. The core stores money as integers in the currency's smallest unit, recognises the same transaction arriving from different sources and reconciles transfers between accounts; a BullMQ worker syncs, fetches the PTAX rate and snapshots the balances every day.",
+        captions: [
+          "Every account in a single number",
+          "Where the money went this month",
+          "And what the rest is earning",
+        ],
       },
       veiculos: {
         summary:
@@ -584,51 +698,100 @@ const en: Dict = {
         summary:
           "A fast, low-poly multiplayer FPS in the browser: eight maps, modes such as capture the flag, domination and gun game, bots filling the rooms, and touch controls on phones.",
         note: "The server is authoritative and runs at 60 Hz: position, ammo and damage are computed there, with lag compensation on shots, while the client predicts its own movement and reconciles with the server. Physics, weapons and maps are the same code on both sides, every sound is synthesized on the fly, and a deploy puts each player back in the same room.",
+        captions: [
+          "A first-person shooter in the browser",
+          "Capture the flag with your team",
+          "Or be the last one standing",
+        ],
       },
       brasa: {
         summary:
           "A night-survival game in the browser, solo or with up to 6 people: keep the campfire burning night after night in a Brazilian forest with its own folklore, a boss every ten nights, and the Vulto, a shadow that learns from every retreat.",
         note: "The simulation is the same code on server and client: the co-op match runs on the server, and the client predicts its own movement. Everything is generated in code, with no image or sound files, from the forest and the animated characters to a viola-and-zabumba soundtrack that changes mood on its own when danger comes near.",
+        captions: [
+          "Keep the ember burning",
+          "By day, explore the woods",
+          "By night, something comes for you",
+        ],
       },
       assassino: {
         summary:
           "A first-person deduction game in the browser: innocents, police and murderers on a farm at night or in a suburb. Each round draws roles and code names, so nobody knows who is who, and the dead become ghosts.",
         note: "Built on tiro's base with a different split of authority: movement comes from the client, with the server checking speed and correcting teleports, while stabs, throws, shots and items are decided on the server. Proximity voice is WebRTC directly between browsers, with volume falling off with distance and coming from the speaker's side.",
+        captions: [
+          "One of you is the murderer",
+          "Nobody knows who",
+          "Watch who is walking near you",
+        ],
       },
       fdp: {
         summary:
           "A trick-taking card game of bidding and bluffing for 2 to 8 players, each on their own device, in a room joined by invite code. From the Fodinha family: the bids can never add up to the tricks, so someone always loses.",
         note: "The server is the only authority: a pure, deterministic rules engine, Redis-backed rooms that survive a restart exactly where they were, bots at four difficulty levels, and accounts with SSO and history in Postgres.",
+        captions: [
+          "Everyone sees your card but you",
+          "Bet how many tricks you will take",
+          "Miss the count and lose a life",
+        ],
       },
       domino: {
         summary:
           "Dominoes with friends in the browser, 2 to 4 players, in pairs or every player for themselves, in Batida and Multiples-of-5 modes. Rooms share an invite link that unfurls as a card on WhatsApp.",
         note: "The same architecture as FDP: HTTP and WebSocket in a single process, bots at three levels deciding from the player's own view, automatic reconnection, and a bot that takes over the seat of anyone who leaves mid-hand.",
+        captions: [
+          "Dominoes in pairs, in the browser",
+          "Close the game with your partner",
+          "Short a player? A bot fills in",
+        ],
       },
       omiBomba: {
         summary:
           "A bomb arena game for 2 to 5 players in the browser: drop bombs, break crates, grab power-ups and be the last one standing. Eight original characters, a fresh arena every round, keyboard or touch controls.",
         note: "The server simulates the arena at 20 ticks a second and streams it over WebSocket. The engine is pure and deterministic, and the bots see exactly what a person sees.",
+        captions: [
+          "Drop the bomb and get clear",
+          "Break crates and grab power-ups",
+          "Last one standing wins the round",
+        ],
       },
       fronteiras: {
         summary:
           "A turn-based strategy game in the browser for 2 to 6 generals: the world map split into 43 territories, secret objectives or domination, and bots filling the table, in a room joined by invite link.",
         note: "The same architecture as FDP and domino. Each player receives the room already projected for them, so other players' objectives and cards never leave the server, and the bots decide from that same view. The map is drawn in SVG, and a test checks that the borders in the drawing match the engine's.",
+        captions: [
+          "The world is up for grabs",
+          "Pick how your map looks",
+          "Attack, conquer and advance",
+        ],
       },
       blefe: {
         summary:
           "A bluffing card game in the browser for 2 to 6 people: everyone holds two face-down cards and claims to be whichever character they like. Call a bluff wrongly and you lose; get caught bluffing and you lose too. Invite-link rooms, chat and bots.",
         note: "The same architecture as domino and fronteiras. Each turn is a state machine with simultaneous response windows, where anyone can challenge or block at once, and every decision has a deadline, so a match never stalls. The tests play a thousand random matches, checking that no hidden card leaks into another player's view.",
+        captions: [
+          "Say you have the card. True or not",
+          "Think it is a bluff? Call it",
+          "Lose both cards and you are out",
+        ],
       },
       piano: {
         summary:
           "A \"Guitar Hero for piano\" for beginners: notes fall onto the keyboard, with full timeline control, a wait mode, and input from the computer keyboard, the screen or a MIDI keyboard.",
         note: "New songs come in as .mid files or as solo-piano audio, transcribed on the server with Transkun. The game draws everything in Canvas 2D and plays real piano samples.",
+        captions: [
+          "Notes fall onto the right key",
+          "One color for each hand",
+        ],
       },
       gas: {
         summary:
           "Per-unit gas metering for apartment buildings: each resident follows their own consumption and the building manager sees the whole building.",
         note: "Readings come from Aépio meters; until their API is documented, a simulated source feeds the system. A BullMQ worker syncs the readings, and the metering and consumption rules live in a domain package.",
+        captions: [
+          "Your gas use, day by day",
+          "The manager sees the whole building",
+          "From the month down to the hour",
+        ],
       },
       karaoke: {
         summary:
@@ -644,6 +807,11 @@ const en: Dict = {
         summary:
           "Follows the AI companies and answers four questions: what is new, which models are best, which one gives the most for its price, and what each costs today.",
         note: "A single Go binary with SQLite does it all: it reads the feeds every hour and benchmark scores once a day, merges duplicate news and serves the pages. Every week it rereads the official pricing pages and sends an email when one has changed.",
+        captions: [
+          "Two years of AI launches",
+          "Which model is best at each task",
+          "And what each one costs",
+        ],
       },
       aquarismo: {
         summary:
@@ -660,41 +828,81 @@ const en: Dict = {
         summary:
           "Chord charts for acoustic and electric guitar, cavaquinho, ukulele, bass and the Brazilian viola, with transposition, capo and auto-scroll, plus a chord dictionary and a microphone tuner.",
         note: "Chord shapes are computed rather than catalogued, so they work in any tuning. The music theory lives in a pure, tested core, microphone audio never leaves the device, and Guitar Pro files are read in the browser itself with alphaTab.",
+        captions: [
+          "The chart scrolls while you play",
+          "Every chord, in every position",
+          "Find the song and start",
+        ],
       },
       guiaImovel: {
         summary:
           "A guide to buying a home in São Luís, Brazil, from planning to registration, with checklists, a glossary and a mortgage simulator that compares credit lines.",
         note: "The text lives in Markdown and becomes pages at build time. The simulator's engine is made of pure functions (Brazil's SAC and Price amortisation systems, index adjustment, insurance, extra payments and total effective cost), and the tests check it against the examples published in the guide.",
+        captions: [
+          "Work out the payment before you visit",
+          "Eleven steps, from budget to deed",
+          "Every rule with its source",
+        ],
       },
       sucata: {
         summary:
           "A co-op game for 3 people, each on their own device: three faulty robots must defuse a core that is about to explode. One can't see, one can't hear, one can't speak.",
         note: "The server is the only authority and sends each person just what their robot perceives, so no answer leaks to the wrong browser. The rules engine is pure and deterministic, and the same code runs in the browser for solo training.",
+        captions: [
+          "One robot sees but cannot hear",
+          "One can touch the wires but not see",
+          "The third has the manual and no voice",
+        ],
       },
       tabuleiroDoCaos: {
         summary:
           "A browser board game for 3 to 10 people, with bots filling the table: collect stars, open the chest before the others and compete in a minigame at the end of each round.",
         note: "The server decides everything, from the dice to the minigame; the client only asks and draws. Each of the 23 minigames is a pure simulation with the same interface, shared by both sides, and has its own bot.",
+        captions: [
+          "A board for the whole crew",
+          "Roll the dice and race to the chest",
+          "And a minigame every round",
+        ],
       },
       camaleao: {
         summary:
           "3D hide-and-seek in the browser for 2 to 16 people: hiders turn into an object on the map and stay still, and hunters have four minutes to work out which object is a person.",
         note: "The server is the authority on every match, and the rules, maps and protocol are one package used by both sides. Textures, models and effects are generated in code, and an optional account keeps levels and achievements in Postgres.",
+        captions: [
+          "Turn into an object in the room",
+          "Find a good spot and stay still",
+          "The hunter is on the way",
+        ],
       },
       tokens: {
         summary:
           "Measures my own Claude Code usage: tokens by project, model, session and machine, with time series and the equivalent API cost. It is private, for personal use, and sits behind a password.",
         note: "Data arrives two ways, through Claude Code's own OpenTelemetry output and through a Go agent that reads each machine's history, and becomes one row per request in Postgres.",
+        captions: [
+          "How much Claude Code uses",
+          "Which model weighs on each day",
+          "And the monthly summary, ready",
+        ],
       },
       fitness: {
         summary:
           "A running and swimming dashboard built on data from my Garmin watch: workouts, load, recovery, progress and a suggested plan for the week. It is private, because this is health data, and sits behind a password.",
         note: "Written in plain Node, with no dependencies at all. A collector fetches the data every hour in a separate container, the only one holding the Garmin key, and the site receives everything ready to show, with routes in metres from the start and no coordinates.",
+        captions: [
+          "The whole day on a single clock",
+          "A year of training, day by day",
+          "And the running, week by week",
+        ],
       },
       mangas: {
         summary:
           "A manga reader for my own collection: catalogue, continuous scrolling, a memory of where I stopped and offline reading on the phone. It is private, for personal use, and sits behind a password.",
         note: "The collection lives on my PC and the server is a size-limited cache: the PC starts every exchange, receives a plan of what is missing and sends one chapter at a time, already compressed. Chapters leave the server a day after being read.",
+        captions: [
+          "The whole collection on the shelf",
+          "Scroll it like a feed",
+          "Or turn it page by page",
+        ],
       },
     },
   },
@@ -893,11 +1101,21 @@ const es: Dict = {
         summary:
           "Analítica de los juegos de Steam más allá de lo que muestra la tienda: satisfacción por horas jugadas y por idioma, embudo de abandono por logros, impacto de cada parche en jugadores y reseñas, y rankings con historial, de los que están en alza a los más vendidos en Brasil.",
         note: "Solo APIs públicas de Steam, recolectadas bajo demanda: la página responde siempre desde la base, y un worker en BullMQ actualiza cada fuente cuando vence, mediante un cliente único que respeta el límite de la tienda y la cuota de las claves. Cada hora, una muestra de jugadores forma el historial que la propia Steam no guarda.",
+        captions: [
+          "Lo que Steam juega ahora mismo",
+          "¿A quién le gusta tras 50 horas?",
+          "Lo que se vende en cada país",
+        ],
       },
       financas: {
         summary:
           "Panel de finanzas personales que reúne en un solo lugar el patrimonio y el flujo de caja de Itaú, Nubank y Bradesco: saldos, extractos, facturas de tarjeta e inversiones, consolidados en reales. Es privado, de uso personal: los bancos llegan por Open Finance y el panel está detrás de un login.",
         note: "Los bancos entran por Open Finance, vía Pluggy, solo lectura: ningún adaptador mueve dinero. Los extractos OFX y CSV cubren el historial antiguo y los días en que la conexión falla. El núcleo guarda el dinero en enteros en la unidad mínima de la moneda, reconoce la misma transacción llegada de fuentes distintas y concilia las transferencias entre cuentas; un worker en BullMQ sincroniza, busca la cotización PTAX y fotografía los saldos cada día.",
+        captions: [
+          "Todas las cuentas en un solo número",
+          "A dónde se fue el dinero del mes",
+          "Y cuánto rinde lo que quedó",
+        ],
       },
       veiculos: {
         summary:
@@ -923,51 +1141,100 @@ const es: Dict = {
         summary:
           "FPS multijugador en el navegador, rápido y low-poly: ocho mapas, modos como captura la bandera, dominación y carrera de armas, bots que completan las salas y controles táctiles en el móvil.",
         note: "El servidor es autoritativo y corre a 60 Hz: posición, munición y daño se calculan en él, con compensación de lag en los disparos, mientras el cliente predice su propio movimiento y se corrige con el servidor. Física, armas y mapas son el mismo código en ambos lados, todo el sonido se sintetiza al momento y un deploy devuelve a cada jugador a la misma sala.",
+        captions: [
+          "Disparos en primera persona en el navegador",
+          "Captura la bandera con tu equipo",
+          "O sé el último en pie",
+        ],
       },
       brasa: {
         summary:
           "Juego de supervivencia nocturna en el navegador, en solitario o con hasta 6 personas: mantener la hoguera encendida noche tras noche en un bosque brasileño con folclore propio, jefes cada diez noches y el Vulto, una sombra que aprende de cada huida.",
         note: "La simulación es el mismo código en el servidor y en el cliente: la partida cooperativa corre en el servidor, y el cliente predice su propio movimiento. Todo se genera en el código, sin ningún archivo de imagen ni de sonido, desde el bosque y los personajes animados hasta la banda sonora de viola y zabumba, que cambia de clima sola cuando llega el peligro.",
+        captions: [
+          "Mantén la brasa encendida",
+          "De día, explora el monte",
+          "De noche, algo viene por ti",
+        ],
       },
       assassino: {
         summary:
           "Juego de deducción en primera persona en el navegador: inocentes, policías y asesinos en una hacienda de noche o en un suburbio. Cada ronda sortea papeles y nombres en clave, así que nadie sabe quién es quién, y quien muere se vuelve fantasma.",
         note: "La misma base que tiro, con otro reparto de autoridad: el movimiento viene del cliente y el servidor verifica la velocidad y corrige teletransportes, mientras que puñaladas, lanzamientos, disparos e ítems se deciden en el servidor. La voz por proximidad es WebRTC directo entre los navegadores, con el volumen cayendo con la distancia y llegando desde el lado de quien habla.",
+        captions: [
+          "Uno de ustedes es el asesino",
+          "Nadie sabe quién es",
+          "Fíjate en quién anda cerca",
+        ],
       },
       fdp: {
         summary:
           "Juego de cartas de bazas, apuestas y blufeo para 2 a 8 personas, cada una en su propio dispositivo, en una sala con código de invitación. De la familia del Fodinha: la suma de las apuestas nunca cierra con las bazas, así que siempre alguien pierde.",
         note: "El servidor es la única autoridad: motor de reglas puro y determinista, salas en Redis que sobreviven a un reinicio exactamente donde estaban, bots en cuatro dificultades y cuentas con SSO e historial en Postgres.",
+        captions: [
+          "Todos ven tu carta, menos tú",
+          "Apuesta cuántas manos ganarás",
+          "Si fallas la cuenta, pierdes vida",
+        ],
       },
       domino: {
         summary:
           "Dominó con amigos en el navegador, de 2 a 4 personas, en parejas o cada uno por su cuenta, en los modos Batida y Múltiplo de 5. Sala con enlace de invitación que llega a WhatsApp como tarjeta.",
         note: "La misma arquitectura que FDP: HTTP y WebSocket en un solo proceso, bots en tres niveles que deciden con la misma vista del jugador, reconexión automática y un bot que ocupa el asiento de quien sale a mitad de la mano.",
+        captions: [
+          "Dominó en pareja, en el navegador",
+          "Cierra la partida con tu compañero",
+          "¿Falta alguien? Entra un bot",
+        ],
       },
       omiBomba: {
         summary:
           "Juego de bombas en arena para 2 a 5 personas en el navegador: suelta bombas, rompe cajas, toma ítems y sé el último en pie. Ocho personajes propios, arena nueva en cada ronda y control por teclado o táctil.",
         note: "El servidor simula la arena a 20 ciclos por segundo y la transmite por WebSocket. El motor es puro y determinista, y los bots ven exactamente lo que ve la persona.",
+        captions: [
+          "Suelta la bomba y aléjate",
+          "Rompe cajas y toma poderes",
+          "El último en pie gana la ronda",
+        ],
       },
       fronteiras: {
         summary:
           "Juego de estrategia por turnos en el navegador, de 2 a 6 generales: el mapamundi repartido en 43 territorios, objetivos secretos o dominación, y bots que completan la mesa, en una sala con enlace de invitación.",
         note: "La misma arquitectura que FDP y dominó. Cada persona recibe la sala ya proyectada para ella, así que los objetivos y las cartas de los demás nunca salen del servidor, y los bots deciden con esa misma vista. El mapa se dibuja en SVG, y una prueba verifica que las fronteras del dibujo coinciden con las del motor.",
+        captions: [
+          "El mundo en disputa en tu mesa",
+          "Elige el aspecto del mapa",
+          "Ataca, conquista y avanza",
+        ],
       },
       blefe: {
         summary:
           "Juego de cartas de farol en el navegador, de 2 a 6 personas: cada uno tiene dos cartas boca abajo y dice ser el personaje que quiera. Quien duda sin razón pierde, y quien es descubierto en un farol, también. Sala con enlace de invitación, chat y bots.",
         note: "La misma arquitectura que el dominó y fronteiras. Cada turno es una máquina de estados con ventanas de respuesta simultáneas, en las que todos pueden dudar o bloquear a la vez, y cada decisión tiene un plazo, así que la partida nunca se traba. Las pruebas juegan mil partidas aleatorias verificando que ninguna carta oculta se filtre a la vista de otro jugador.",
+        captions: [
+          "Di que tienes la carta. Sea o no verdad",
+          "¿Alguien miente? Duda",
+          "Sin tus dos cartas, estás fuera",
+        ],
       },
       piano: {
         summary:
           "Un \"Guitar Hero del piano\" para principiantes: las notas caen sobre el teclado, con control total de la línea de tiempo, modo espera y entrada por el teclado de la computadora, la pantalla o un teclado MIDI.",
         note: "Las canciones nuevas entran como archivo .mid o como audio de piano solo, transcrito en el servidor con Transkun. El juego dibuja todo en Canvas 2D y suena con muestras reales de piano.",
+        captions: [
+          "Las notas caen en la tecla correcta",
+          "Un color para cada mano",
+        ],
       },
       gas: {
         summary:
           "Medición individual de gas para edificios: cada residente sigue su propio consumo y el administrador ve todo el edificio.",
         note: "Las lecturas vienen de los medidores de Aépio; mientras su API no esté documentada, una fuente simulada alimenta el sistema. Un worker en BullMQ sincroniza las lecturas, y las reglas de medición y consumo viven en un paquete de dominio.",
+        captions: [
+          "Tu consumo de gas, día a día",
+          "El administrador ve todo el edificio",
+          "Del mes hasta la hora",
+        ],
       },
       karaoke: {
         summary:
@@ -983,6 +1250,11 @@ const es: Dict = {
         summary:
           "Sigue a las empresas de IA y responde a cuatro preguntas: qué hay de nuevo, cuáles son los mejores modelos, cuál rinde más por lo que cuesta y cuánto cuesta cada uno hoy.",
         note: "Un binario en Go con SQLite lo hace todo: lee los feeds cada hora y las notas de los benchmarks una vez al día, junta las noticias repetidas y sirve las páginas. Cada semana relee las páginas oficiales de precios y avisa por correo cuando alguna cambió.",
+        captions: [
+          "Dos años de lanzamientos de IA",
+          "Qué modelo es mejor en cada tarea",
+          "Y cuánto cuesta cada uno",
+        ],
       },
       aquarismo: {
         summary:
@@ -999,41 +1271,81 @@ const es: Dict = {
         summary:
           "Acordes de canciones para guitarra acústica y eléctrica, cavaquinho, ukelele, bajo y viola caipira, con cambio de tono, cejilla y desplazamiento automático, además de diccionario de acordes y afinador por micrófono.",
         note: "Los diagramas de acordes se calculan, no se catalogan, así que sirven para cualquier afinación. La teoría musical vive en un núcleo puro y probado, el sonido del micrófono nunca sale del dispositivo, y los archivos de Guitar Pro se leen en el propio navegador con alphaTab.",
+        captions: [
+          "El cifrado avanza solo mientras tocas",
+          "Cada acorde, en todas las posiciones",
+          "Encuentra la canción y empieza",
+        ],
       },
       guiaImovel: {
         summary:
           "Guía para comprar una vivienda en São Luís, Brasil, de la planificación al registro, con listas de verificación, glosario y un simulador de financiación que compara líneas de crédito.",
         note: "El texto vive en Markdown y se convierte en páginas en el build. El motor del simulador está hecho de funciones puras (los sistemas SAC y Price, indexación, seguros, amortización extra y costo efectivo total), y las pruebas lo verifican contra los ejemplos publicados en la guía.",
+        captions: [
+          "Simula la cuota antes de visitar",
+          "Once etapas, del presupuesto a la escritura",
+          "Cada regla con su fuente",
+        ],
       },
       sucata: {
         summary:
           "Juego cooperativo para 3 personas, cada una en su propio dispositivo: tres robots averiados deben desactivar un núcleo a punto de explotar. Uno no ve, uno no oye, uno no habla.",
         note: "El servidor es la única autoridad y envía a cada persona solo lo que percibe su robot, así que ninguna respuesta se filtra al navegador equivocado. El motor de reglas es puro y determinista, y el mismo código corre en el navegador para el entrenamiento en solitario.",
+        captions: [
+          "Un robot ve, pero no oye",
+          "Otro toca los cables, pero no ve",
+          "El tercero tiene el manual y no habla",
+        ],
       },
       tabuleiroDoCaos: {
         summary:
           "Juego de tablero en el navegador para 3 a 10 personas, con bots que completan la mesa: junta estrellas, abre el cofre antes que los demás y compite en un minijuego al final de cada ronda.",
         note: "El servidor lo decide todo, del dado al minijuego, y el cliente solo pide y dibuja. Cada uno de los 23 minijuegos es una simulación pura con la misma interfaz, compartida por ambos lados, y tiene su propio bot.",
+        captions: [
+          "Un tablero para todo el grupo",
+          "Tira el dado y corre al cofre",
+          "Y un minijuego en cada ronda",
+        ],
       },
       camaleao: {
         summary:
           "Escondite en 3D en el navegador, de 2 a 16 personas: quien se esconde se convierte en un objeto del mapa y se queda inmóvil, y quien caza tiene cuatro minutos para descubrir qué objeto es una persona.",
         note: "El servidor es la autoridad de las partidas, y las reglas, los mapas y el protocolo son un paquete usado por ambos lados. Texturas, modelos y efectos se generan en el propio código, y la cuenta, opcional, guarda nivel y logros en Postgres.",
+        captions: [
+          "Conviértete en un objeto del lugar",
+          "Busca un buen sitio y quédate quieto",
+          "El cazador ya viene",
+        ],
       },
       tokens: {
         summary:
           "Mide mi uso de Claude Code: tokens por proyecto, modelo, sesión y máquina, con series en el tiempo y el costo equivalente de API. Es privado, de uso personal, y está detrás de una contraseña.",
         note: "Los datos llegan por dos caminos, la telemetría OpenTelemetry del propio Claude Code y un agente en Go que lee el historial de cada máquina, y se convierten en una fila por solicitud en Postgres.",
+        captions: [
+          "Cuánto consume Claude Code",
+          "Qué modelo pesa cada día",
+          "Y el resumen del mes, listo",
+        ],
       },
       fitness: {
         summary:
           "Panel de carrera y natación con los datos de mi reloj Garmin: entrenamientos, carga, recuperación, evolución y un plan sugerido para la semana. Es privado, porque son datos de salud, y está detrás de una contraseña.",
         note: "Hecho en Node puro, sin ninguna dependencia. Un recolector busca los datos cada hora en un contenedor separado, el único que tiene la clave de Garmin, y el sitio recibe todo listo, con los recorridos en metros desde la salida, sin coordenadas.",
+        captions: [
+          "El día entero en un solo reloj",
+          "Un año de entrenos, día por día",
+          "Y la carrera, semana a semana",
+        ],
       },
       mangas: {
         summary:
           "Lector de mangas para mi colección: catálogo, desplazamiento continuo, memoria de dónde me quedé y lectura sin internet en el móvil. Es privado, de uso personal, y está detrás de una contraseña.",
         note: "La colección vive en mi PC y el servidor es una caché con límite: el PC inicia toda conversación, recibe un plan de lo que falta y envía un capítulo a la vez, ya comprimido. Lo leído sale del servidor después de un día.",
+        captions: [
+          "Toda la colección en la estantería",
+          "Desliza para leer",
+          "O pasa página por página",
+        ],
       },
     },
   },

@@ -238,6 +238,7 @@ export interface Project {
  * On 2026-12-30 the owner chose seven products to get a video and asked for more
  * visibility for aquarismo: they lead the list in the order they were named. ai-report
  * then moved ahead of guia-imovel, which keeps the two yellow covers from touching.
+ * Later that day he asked for a video on every other project; the order did not change.
  */
 export const PROJECTS: Project[] = [
   {
@@ -333,6 +334,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "Redis", "PostgreSQL", "Drizzle", "Recharts"],
     repo: null,
     url: "https://steam-metrics.imp-software.cloud",
+    video: { src: "/videos/steam-metrics", cues: [0, 2.86, 5.62], end: 8.58 },
   },
   {
     id: "aiReport",
@@ -343,6 +345,7 @@ export const PROJECTS: Project[] = [
     stack: ["Go", "SQLite", "htmx", "ECharts", "Docker"],
     repo: null,
     url: "https://ai-report.imp-software.cloud",
+    video: { src: "/videos/ai-report", cues: [0, 2.75, 5.81], end: 8.57 },
   },
   {
     id: "guiaImovel",
@@ -353,6 +356,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "React", "Vite", "Recharts", "Markdown"],
     repo: null,
     url: "https://guia-imovel.imp-software.cloud",
+    video: { src: "/videos/guia-imovel", cues: [0, 4.26, 6.92], end: 9.38 },
   },
   {
     id: "impCifras",
@@ -363,6 +367,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "Web Audio", "alphaTab"],
     repo: null,
     url: "https://imp-cifras.imp-software.cloud",
+    video: { src: "/videos/imp-cifras", cues: [0, 4.06, 7.42], end: 11.58 },
   },
   {
     id: "tiro",
@@ -376,6 +381,7 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "Web Audio", "SQLite", "Docker"],
     repo: null,
     url: "https://tiro.imp-software.cloud",
+    video: { src: "/videos/tiro", cues: [0, 3.26, 6.02], end: 8.68 },
   },
   {
     id: "brasa",
@@ -386,6 +392,7 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "Web Audio", "Docker"],
     repo: null,
     url: "https://brasa.imp-software.cloud",
+    video: { src: "/videos/brasa", cues: [0, 2.86, 5.92], end: 9.28 },
   },
   {
     id: "assassino",
@@ -399,6 +406,7 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Node.js", "WebSocket", "Three.js", "WebRTC", "Web Audio", "Docker"],
     repo: null,
     url: "https://assassino.imp-software.cloud",
+    video: { src: "/videos/assassino", cues: [0, 3.06, 6.12], end: 9.38 },
   },
   {
     id: "sucata",
@@ -409,6 +417,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Zod"],
     repo: "https://github.com/jpmvale/sucata",
     url: "https://sucata.imp-software.cloud",
+    video: { src: "/videos/sucata", cues: [0, 2.76, 5.52], end: 8.38 },
   },
   {
     // The game ships only an inline favicon; this logo is the one the games library uses.
@@ -420,6 +429,7 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Node.js", "WebSocket", "Canvas 2D", "Web Audio", "Docker"],
     repo: "https://github.com/jpmvale/tabuleiro-do-caos",
     url: "https://tabuleiro-do-caos.imp-software.cloud",
+    video: { src: "/videos/tabuleiro-do-caos", cues: [0, 3.26, 6.92], end: 10.58 },
   },
   {
     id: "camaleao",
@@ -430,6 +440,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Express", "WebSocket", "Three.js", "Vite", "PostgreSQL"],
     repo: null,
     url: "https://camaleao.imp-software.cloud",
+    video: { src: "/videos/camaleao", cues: [0, 3.46, 6.32], end: 9.78 },
   },
   {
     id: "fdp",
@@ -440,6 +451,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Node.js", "WebSocket", "React", "Vite", "Redis", "PostgreSQL"],
     repo: "https://github.com/jpmvale/fdp",
     url: "https://fdp.imp-software.cloud",
+    video: { src: "/videos/fdp", cues: [0, 3.46, 6.72], end: 9.78 },
   },
   {
     id: "domino",
@@ -450,6 +462,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Redis"],
     repo: "https://github.com/jpmvale/domino",
     url: "https://domino.imp-software.cloud",
+    video: { src: "/videos/domino", cues: [0, 3.26, 6.32], end: 9.58 },
   },
   {
     id: "omiBomba",
@@ -460,6 +473,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Node.js", "WebSocket", "React", "Vite", "Redis"],
     repo: "https://github.com/jpmvale/omi-bomba",
     url: "https://omi-bomba.imp-software.cloud",
+    video: { src: "/videos/omi-bomba", cues: [0, 3.36, 6.42], end: 9.48 },
   },
   {
     // The repository and the subdomain say `guerra`; the game calls itself Fronteiras,
@@ -475,6 +489,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Redis", "SVG"],
     repo: null,
     url: "https://guerra.imp-software.cloud",
+    video: { src: "/videos/fronteiras", cues: [0, 3.06, 6.12], end: 8.98 },
   },
   {
     id: "blefe",
@@ -487,6 +502,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "WebSocket", "React", "Vite", "Redis", "Zod"],
     repo: "https://github.com/jpmvale/blefe",
     url: "https://blefe.imp-software.cloud",
+    video: { src: "/videos/blefe", cues: [0, 2.76, 5.82], end: 8.88 },
   },
   {
     id: "piano",
@@ -497,6 +513,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Vite", "Canvas 2D", "Web MIDI", "Python", "Transkun"],
     repo: "https://github.com/jpmvale/piano",
     url: "https://piano.imp-software.cloud",
+    video: { src: "/videos/piano", cues: [0, 4.06], end: 7.72 },
   },
   {
     id: "gas",
@@ -507,6 +524,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "PostgreSQL", "Drizzle"],
     repo: "https://github.com/jpmvale/gas-individualizado",
     url: "https://gas.imp-software.cloud",
+    video: { src: "/videos/gas", cues: [0, 4.16, 7.22], end: 9.68 },
   },
   {
     id: "financas",
@@ -519,6 +537,7 @@ export const PROJECTS: Project[] = [
     // In production, but for the owner alone, behind a password and a login: a link
     // would only open a sign-in prompt, so the card has none and its copy says why.
     url: null,
+    video: { src: "/videos/financas", cues: [0, 3.02, 6.08], end: 9.54 },
     private: true,
   },
   {
@@ -531,6 +550,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Drizzle", "Go", "OpenTelemetry", "Recharts"],
     repo: null,
     url: null,
+    video: { src: "/videos/tokens", cues: [0, 2.66, 6.12], end: 8.58 },
     private: true,
   },
   {
@@ -542,6 +562,7 @@ export const PROJECTS: Project[] = [
     stack: ["JavaScript", "Node.js", "HTML/CSS", "Garmin API", "Open-Meteo", "Docker"],
     repo: null,
     url: null,
+    video: { src: "/videos/fitness", cues: [0, 2.71, 5.17], end: 8.43 },
     private: true,
   },
   {
@@ -553,6 +574,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "sharp", "PWA"],
     repo: null,
     url: null,
+    video: { src: "/videos/mangas", cues: [0, 2.46, 5.82], end: 8.98 },
     private: true,
   },
 ];
