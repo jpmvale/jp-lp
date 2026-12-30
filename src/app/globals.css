@@ -905,6 +905,94 @@ button {
   transform: translateY(-6px) scale(1.06) rotate(-3deg);
 }
 
+/* Com vídeo: o primeiro quadro fica embaixo e o vídeo aparece por cima quando começa a tocar. */
+.cover .cover-poster,
+.card:hover .cover .cover-poster,
+.cover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+  transform: none;
+}
+
+.cover-video {
+  opacity: 0;
+}
+
+.cover-video[data-ready="true"] {
+  opacity: 1;
+}
+
+/* Os cards que esperam a vez ficam um pouco apagados: o olho vai para o que está tocando. */
+.cover-poster {
+  opacity: 0.72;
+}
+
+.cover-has-video .cover-tag,
+.cover-has-video .cover-live {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: rgba(10, 12, 16, 0.78);
+  transition: opacity 0.3s;
+}
+
+/* Os selos saem de cima do app enquanto o vídeo está na tela. */
+.cover-video[data-ready="true"] ~ :is(.cover-tag, .cover-live) {
+  opacity: 0;
+}
+
+.cover-caption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 48px 64px 16px 18px;
+  background: linear-gradient(transparent, rgba(6, 8, 12, 0.82) 48px, rgba(6, 8, 12, 0.94));
+  color: #fff;
+  font-weight: 650;
+  font-stretch: 108%;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  animation: caption-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Acima do link que cobre o card, como os outros controles de dentro. */
+.cover-toggle {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+}
+
+.cover-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(10, 12, 16, 0.78);
+}
+
+.cover-toggle:hover {
+  color: var(--accent);
+}
+
 .cover-tag {
   position: absolute;
   top: 14px;
@@ -985,6 +1073,14 @@ button {
   font-stretch: 110%;
   font-size: 26px;
   letter-spacing: -0.02em;
+}
+
+.card-body h3 img {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  vertical-align: -4px;
 }
 
 .card-body p {

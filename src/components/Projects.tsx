@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { GAMES_LIBRARY, PROJECTS, type Project, type ProjectCategory } from "@/lib/record";
+import ProjectVideo from "@/components/ProjectVideo";
 import SectionHead from "@/components/SectionHead";
 import { evento } from "@/lib/pulso";
+import { useVideoDaVez } from "@/lib/useVideoDaVez";
 
 type Filter = "all" | ProjectCategory;
 
@@ -36,18 +38,47 @@ function useTilt() {
   };
 }
 
-function Card({ project }: { project: Project }) {
+function Card({ project, vez }: { project: Project; vez: ReturnType<typeof useVideoDaVez> }) {
   const { d } = useLanguage();
   const s = d.sProjects;
   const copy = s.projects[project.id];
   const [open, setOpen] = useState(false);
   const tilt = useTilt();
+  const { registrarCapa } = vez;
+  const coverRef = useCallback(
+    (el: HTMLDivElement | null) => registrarCapa(project.id, el),
+    [registrarCapa, project.id],
+  );
+  const active = vez.ativo === project.id;
+  const playing = active && vez.ligado;
   const noteId = `nota-${project.id}`;
 
   return (
-    <article className="card" style={{ "--c": project.color } as React.CSSProperties} {...tilt}>
-      <div className="cover">
-        <Image src={project.logo} alt="" width={84} height={84} unoptimized />
+    <article
+      className="card"
+      style={{ "--c": project.color } as React.CSSProperties}
+      {...tilt}
+      {...(project.video && {
+        onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && vez.apontar(project.id),
+        onPointerLeave: (e: React.PointerEvent<HTMLElement>) => {
+          tilt.onPointerLeave(e);
+          vez.sair();
+        },
+        onFocus: () => vez.focar(project.id),
+      })}
+    >
+      <div className={project.video ? "cover cover-has-video" : "cover"} ref={project.video ? coverRef : undefined}>
+        {project.video ? (
+          <ProjectVideo
+            video={project.video}
+            captions={copy.captions ?? []}
+            active={active}
+            on={vez.ligado}
+            onBlocked={vez.bloqueado}
+          />
+        ) : (
+          <Image src={project.logo} alt="" width={84} height={84} unoptimized />
+        )}
         <span className="cover-tag">{s.category[project.category]}</span>
         {project.url ? (
           <span className="cover-live">
@@ -62,9 +93,24 @@ function Card({ project }: { project: Project }) {
             </span>
           )
         )}
+        {project.video && (
+          <button
+            className="cover-toggle"
+            type="button"
+            aria-label={`${playing ? s.video.pause : s.video.play} ${project.name}`}
+            onClick={() => vez.alternar(project.id)}
+            {...(!playing && evento("projeto", { projeto: project.id, alvo: "video" }))}
+          >
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              <path d={playing ? "M2 1h3v10H2zM7 1h3v10H7z" : "M2.5 1v10l8-5z"} fill="currentColor" />
+            </svg>
+          </button>
+        )}
       </div>
       <div className="card-body">
         <h3>
+          {/* Com vídeo, a capa mostra o app: o logo desce para junto do nome. */}
+          {project.video && <Image src={project.logo} alt="" width={28} height={28} unoptimized />}
           {project.url ? (
             // O link do título cobre o card inteiro (::after): clicar em qualquer ponto abre o
             // produto em outra aba. Botões e links de dentro ficam por cima e seguem funcionando.
@@ -132,6 +178,7 @@ export default function Projects() {
   const shown = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
   const pages = Math.ceil(shown.length / PER_PAGE);
   const visible = shown.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+  const vez = useVideoDaVez(visible.map((p) => p.id).join());
 
   const choose = (f: Filter) => {
     setFilter(f);
@@ -174,7 +221,7 @@ export default function Projects() {
         )}
         <div className="grid" ref={gridRef}>
           {visible.map((p) => (
-            <Card key={p.id} project={p} />
+            <Card key={p.id} project={p} vez={vez} />
           ))}
         </div>
         {pages > 1 && (

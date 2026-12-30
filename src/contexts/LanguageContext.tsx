@@ -76,7 +76,9 @@ export interface Dict {
     /** Convite para a biblioteca dos jogos, ao lado do filtro. */
     library: { text: string; link: string };
     pager: { label: string; prev: string; next: string; page: string; of: string };
-    projects: Record<ProjectId, { summary: string; note: string }>;
+    /** `captions`: uma legenda por cena do vídeo, na ordem de `Project.video.cues`. */
+    projects: Record<ProjectId, { summary: string; note: string; captions?: string[] }>;
+    video: { play: string; pause: string };
   };
   s3: {
     headline: string;
@@ -177,21 +179,37 @@ const pt: Dict = {
     privateSource: "código fechado",
     library: { text: "Só quer jogar?", link: "Biblioteca de jogos" },
     pager: { label: "Páginas de projetos", prev: "Anterior", next: "Próxima", page: "Página", of: "de" },
+    video: { play: "Tocar o vídeo de", pause: "Pausar o vídeo de" },
     projects: {
       coda: {
         summary:
           "Rede social de avaliação de mídias, um Letterboxd da música. Notas de 0,0 a 10,0, resenhas e o histórico de como a sua opinião sobre uma obra muda com o tempo, num feed do que quem você segue está avaliando.",
         note: "API e worker em NestJS compartilhando os mesmos módulos de domínio, front em Next.js. O catálogo é canônico e cresce guiado por interesse real: importa discografias da MusicBrainz sob demanda e enriquece com capas e biografias. Métricas e logs em Grafana Alloy.",
+        captions: [
+          "Dê nota de 0,0 a 10,0 ao que você ouve",
+          "Mudou de ideia? O histórico guarda",
+          "O ranking de quem ouve com você",
+        ],
       },
       impDaw: {
         summary:
           "DAW de código aberto para macOS, Windows e Linux, com o essencial do FL Studio e do Ableton num app gratuito: piano roll, step sequencer, sintetizadores, efeitos, plugins VST3 e AU, gravação e exportação. Uma versão leve roda no navegador e abre os mesmos projetos.",
         note: "Feito em C++ sobre o JUCE e o Tracktion Engine. Os instrumentos e os kits de bateria são gerados pelo próprio app, sem amostras de terceiros, e os testes renderizam áudio de verdade e conferem o resultado. A cada push, o CI compila os três sistemas e publica a versão web, em TypeScript sobre Web Audio, no GitHub Pages.",
+        captions: [
+          "Um estúdio inteiro, aberto no navegador",
+          "Monte a batida passo a passo",
+          "Escolha um estilo e saia tocando",
+        ],
       },
       kindred: {
         summary:
           "Cadastro de pessoas e dos vínculos entre elas. A partir de uma pessoa central, calcula sozinho o grau de parentesco de todo mundo (avó, tio, primo em 2º grau), desenha a árvore genealógica navegável e reúne os aniversários num calendário.",
         note: "O cálculo de parentesco é o coração do domínio e roda sobre um grafo de vínculos em PostgreSQL. Monorepo com o schema e o contrato da API isolados em pacotes compartilhados entre a API e o front.",
+        captions: [
+          "A família inteira numa árvore só",
+          "O parentesco de cada um, calculado sozinho",
+          "Nenhum aniversário esquecido",
+        ],
       },
       steamMetrics: {
         summary:
@@ -207,11 +225,21 @@ const pt: Dict = {
         summary:
           "Dados de carros do mercado de massa brasileiro num lugar só: preço FIPE e sua variação, consumo do PBEV/Inmetro e ficha técnica, cruzados em métricas como autonomia por tanque, custo por km e quais modelos seguram valor gastando pouco.",
         note: "Um worker em BullMQ coleta a FIPE todo dia e o PBEV toda semana, com 36 meses de histórico. O leitor do PDF do Inmetro e o casamento do mesmo carro entre as três fontes vivem num pacote de domínio compartilhado pela API e pelo worker.",
+        captions: [
+          "Os carros do Brasil num lugar só",
+          "Quem gasta pouco e segura valor",
+          "Veja quanto cada um perde por ano",
+        ],
       },
       imoveis: {
         summary:
           "Centralizador de imóveis à venda: cadastro, tabela com busca e ordenação, e um mapa com cada imóvel plotado pela sua coordenada.",
         note: "API em NestJS e front em Next.js sobre Postgres com Drizzle, no mesmo formato de monorepo dos projetos irmãos. O cadastro é manual hoje e o modelo de dados já foi desenhado para receber um crawler depois.",
+        captions: [
+          "Os imóveis da sua busca, lado a lado",
+          "Todos no mapa, com preço e metragem",
+          "O histórico de preço de cada um",
+        ],
       },
       tiro: {
         summary:
@@ -267,6 +295,11 @@ const pt: Dict = {
         summary:
           "Karaokê no navegador: a pessoa pede uma música por arquivo ou link do YouTube, a voz é separada do instrumental, e o site toca a base com a letra sincronizada. Dá para controlar o volume de cada parte.",
         note: "O site em Node guarda a fila em SQLite, e um worker em Python, num PC com placa de vídeo, busca os pedidos e separa o áudio com RoFormer e Demucs. O worker só faz requisições de saída, então nenhuma porta fica aberta no PC; com ele desligado, os pedidos esperam na fila.",
+        captions: [
+          "A letra acompanha a música",
+          "Suba o tom e tire a voz original",
+          "Escolha a próxima e cante",
+        ],
       },
       aiReport: {
         summary:
@@ -277,6 +310,12 @@ const pt: Dict = {
         summary:
           "Simulador de aquário em 3D: monte o tanque, ligue o filtro, veja a água circular e escolha entre 247 espécies de peixes. Uma enciclopédia acompanha, com fichas, guias e calculadoras.",
         note: "A simulação calcula a refração em cada face do vidro, a circulação da água em 3D, a química do ciclo do nitrogênio e a temperatura. O aquário montado fica salvo no navegador de cada pessoa, sem conta nem servidor de dados.",
+        captions: [
+          "Um aquário vivo, em 3D",
+          "Do plantado ao recife em um clique",
+          "Luz, água e cardume simulados",
+          "247 espécies para conhecer",
+        ],
       },
       impCifras: {
         summary:
@@ -479,21 +518,37 @@ const en: Dict = {
     privateSource: "closed source",
     library: { text: "Just want to play?", link: "Games library" },
     pager: { label: "Project pages", prev: "Previous", next: "Next", page: "Page", of: "of" },
+    video: { play: "Play the video of", pause: "Pause the video of" },
     projects: {
       coda: {
         summary:
           "A social network for rating media, a Letterboxd for music. Scores from 0.0 to 10.0, reviews, and the history of how your opinion on a work changes over time, in a feed of what the people you follow are rating.",
         note: "A NestJS API and worker sharing the same domain modules, with a Next.js front end. The catalogue is canonical and grows on real demand: it imports discographies from MusicBrainz on request and enriches them with covers and biographies. Metrics and logs through Grafana Alloy.",
+        captions: [
+          "Rate what you hear from 0.0 to 10.0",
+          "Changed your mind? The history remembers",
+          "Charts made by people who listen like you",
+        ],
       },
       impDaw: {
         summary:
           "An open-source DAW for macOS, Windows and Linux, with the essentials of FL Studio and Ableton in a free app: piano roll, step sequencer, synths, effects, VST3 and AU plugins, recording and export. A lighter version runs in the browser and opens the same projects.",
         note: "Written in C++ on JUCE and Tracktion Engine. The instruments and drum kits are generated by the app itself, with no third-party samples, and the tests render real audio and check the result. On every push, CI builds all three platforms and publishes the web version, TypeScript on Web Audio, to GitHub Pages.",
+        captions: [
+          "A whole studio, right in your browser",
+          "Build the beat step by step",
+          "Pick a style and start playing",
+        ],
       },
       kindred: {
         summary:
           "A register of people and the ties between them. From one central person it works out everyone's degree of kinship on its own (grandmother, uncle, second cousin), draws the navigable family tree, and gathers every birthday into a calendar.",
         note: "The kinship calculation is the heart of the domain and runs over a graph of relationships in PostgreSQL. A monorepo with the schema and the API contract isolated in packages shared by the API and the front end.",
+        captions: [
+          "The whole family in a single tree",
+          "Every relationship, worked out for you",
+          "No birthday forgotten",
+        ],
       },
       steamMetrics: {
         summary:
@@ -509,11 +564,21 @@ const en: Dict = {
         summary:
           "Data on Brazil's mass-market cars in one place: FIPE prices and how they move, PBEV/Inmetro fuel economy and spec sheets, crossed into metrics such as range per tank, cost per km and which models hold their value while spending little.",
         note: "A BullMQ worker collects FIPE daily and PBEV weekly, with 36 months of history. The Inmetro PDF reader and the matching of the same car across all three sources live in a domain package shared by the API and the worker.",
+        captions: [
+          "Brazil's cars, all in one place",
+          "Which ones sip fuel and hold value",
+          "See how much each one loses per year",
+        ],
       },
       imoveis: {
         summary:
           "A hub for properties for sale: listings, a table with search and sorting, and a map with every property plotted at its coordinates.",
         note: "NestJS API and Next.js front end over Postgres with Drizzle, in the same monorepo shape as its sibling projects. Listings are entered by hand today, and the data model was designed to take a crawler later.",
+        captions: [
+          "Every home in your search, side by side",
+          "All on the map, with price and size",
+          "The price history of each one",
+        ],
       },
       tiro: {
         summary:
@@ -569,6 +634,11 @@ const en: Dict = {
         summary:
           "Karaoke in the browser: request a song from a file or a YouTube link, the vocals are split from the instrumental, and the site plays the backing track with synced lyrics. Each part has its own volume.",
         note: "The Node site keeps the queue in SQLite, and a Python worker on a PC with a graphics card picks up the requests and separates the audio with RoFormer and Demucs. The worker only makes outgoing requests, so the PC has no open port; while it is off, requests wait in the queue.",
+        captions: [
+          "The lyrics follow the music",
+          "Raise the key, drop the original vocals",
+          "Pick the next song and sing",
+        ],
       },
       aiReport: {
         summary:
@@ -579,6 +649,12 @@ const en: Dict = {
         summary:
           "A 3D aquarium simulator: build the tank, turn on the filter, watch the water circulate and choose from 247 fish species. It comes with an encyclopedia of species sheets, guides and calculators.",
         note: "The simulation computes refraction on each glass face, water circulation in 3D, the chemistry of the nitrogen cycle and temperature. Each person's aquarium is saved in their own browser, with no account and no data server.",
+        captions: [
+          "A living aquarium, in 3D",
+          "From planted tank to reef in one click",
+          "Light, water and shoals, all simulated",
+          "247 species to discover",
+        ],
       },
       impCifras: {
         summary:
@@ -781,21 +857,37 @@ const es: Dict = {
     privateSource: "código cerrado",
     library: { text: "¿Solo quieres jugar?", link: "Biblioteca de juegos" },
     pager: { label: "Páginas de proyectos", prev: "Anterior", next: "Siguiente", page: "Página", of: "de" },
+    video: { play: "Reproducir el video de", pause: "Pausar el video de" },
     projects: {
       coda: {
         summary:
           "Red social de evaluación de medios, un Letterboxd de la música. Notas de 0,0 a 10,0, reseñas y el historial de cómo tu opinión sobre una obra cambia con el tiempo, en un feed de lo que evalúa la gente que sigues.",
         note: "API y worker en NestJS compartiendo los mismos módulos de dominio, front en Next.js. El catálogo es canónico y crece guiado por interés real: importa discografías de MusicBrainz bajo demanda y las enriquece con portadas y biografías. Métricas y logs en Grafana Alloy.",
+        captions: [
+          "Ponle nota de 0,0 a 10,0 a lo que escuchas",
+          "¿Cambiaste de idea? El historial lo guarda",
+          "El ranking de quienes escuchan contigo",
+        ],
       },
       impDaw: {
         summary:
           "DAW de código abierto para macOS, Windows y Linux, con lo esencial de FL Studio y Ableton en una app gratuita: piano roll, step sequencer, sintetizadores, efectos, plugins VST3 y AU, grabación y exportación. Una versión ligera corre en el navegador y abre los mismos proyectos.",
         note: "Hecho en C++ sobre JUCE y Tracktion Engine. Los instrumentos y los kits de batería los genera la propia app, sin muestras de terceros, y las pruebas renderizan audio real y verifican el resultado. En cada push, el CI compila los tres sistemas y publica la versión web, en TypeScript sobre Web Audio, en GitHub Pages.",
+        captions: [
+          "Un estudio entero, en tu navegador",
+          "Arma el ritmo paso a paso",
+          "Elige un estilo y empieza a tocar",
+        ],
       },
       kindred: {
         summary:
           "Registro de personas y de los vínculos entre ellas. A partir de una persona central calcula solo el grado de parentesco de todos (abuela, tío, primo en segundo grado), dibuja el árbol genealógico navegable y reúne los cumpleaños en un calendario.",
         note: "El cálculo de parentesco es el corazón del dominio y corre sobre un grafo de vínculos en PostgreSQL. Monorepo con el esquema y el contrato de la API aislados en paquetes compartidos entre la API y el front.",
+        captions: [
+          "Toda la familia en un solo árbol",
+          "El parentesco de cada uno, calculado solo",
+          "Ningún cumpleaños olvidado",
+        ],
       },
       steamMetrics: {
         summary:
@@ -811,11 +903,21 @@ const es: Dict = {
         summary:
           "Datos de los autos del mercado masivo brasileño en un solo lugar: precio FIPE y su variación, consumo del PBEV/Inmetro y ficha técnica, cruzados en métricas como autonomía por tanque, costo por km y qué modelos conservan valor gastando poco.",
         note: "Un worker en BullMQ recolecta la FIPE cada día y el PBEV cada semana, con 36 meses de historial. El lector del PDF del Inmetro y el emparejamiento del mismo auto entre las tres fuentes viven en un paquete de dominio compartido por la API y el worker.",
+        captions: [
+          "Los autos de Brasil en un solo lugar",
+          "Cuáles gastan poco y mantienen su valor",
+          "Mira cuánto pierde cada uno por año",
+        ],
       },
       imoveis: {
         summary:
           "Centralizador de inmuebles en venta: registro, tabla con búsqueda y orden, y un mapa con cada inmueble ubicado por su coordenada.",
         note: "API en NestJS y front en Next.js sobre Postgres con Drizzle, con el mismo formato de monorepo que sus proyectos hermanos. El registro hoy es manual y el modelo de datos ya está pensado para recibir un crawler más adelante.",
+        captions: [
+          "Los inmuebles de tu búsqueda, lado a lado",
+          "Todos en el mapa, con precio y metros",
+          "El historial de precio de cada uno",
+        ],
       },
       tiro: {
         summary:
@@ -871,6 +973,11 @@ const es: Dict = {
         summary:
           "Karaoke en el navegador: la persona pide una canción con un archivo o un enlace de YouTube, la voz se separa del instrumental y el sitio reproduce la base con la letra sincronizada. Se puede controlar el volumen de cada parte.",
         note: "El sitio en Node guarda la cola en SQLite, y un worker en Python, en un PC con tarjeta gráfica, busca los pedidos y separa el audio con RoFormer y Demucs. El worker solo hace solicitudes de salida, así que el PC no abre ningún puerto; si está apagado, los pedidos esperan en la cola.",
+        captions: [
+          "La letra sigue la música",
+          "Sube el tono y quita la voz original",
+          "Elige la próxima y canta",
+        ],
       },
       aiReport: {
         summary:
@@ -881,6 +988,12 @@ const es: Dict = {
         summary:
           "Simulador de acuario en 3D: arma el tanque, enciende el filtro, mira circular el agua y elige entre 247 especies de peces. Lo acompaña una enciclopedia con fichas, guías y calculadoras.",
         note: "La simulación calcula la refracción en cada cara del vidrio, la circulación del agua en 3D, la química del ciclo del nitrógeno y la temperatura. El acuario de cada persona se guarda en su navegador, sin cuenta ni servidor de datos.",
+        captions: [
+          "Un acuario vivo, en 3D",
+          "Del plantado al arrecife en un clic",
+          "Luz, agua y cardumen simulados",
+          "247 especies por conocer",
+        ],
       },
       impCifras: {
         summary:

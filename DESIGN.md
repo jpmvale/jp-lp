@@ -65,6 +65,7 @@ O nome no hero escala para a linha "JOÃO PEDRO" caber na largura da tela, do ce
    Cada cartão inclina sob o cursor, mostra o "como funciona" sob demanda e leva ao app no ar e ao
    código quando ele é público. Os privados fecham a lista, sem link e com a explicação no texto;
    a biblioteca de jogos é uma linha com link, não um cartão.
+   Sete produtos têm um vídeo curto na capa, no lugar do logo (ver "Vídeos dos projetos").
 5. **Stack**: linhas por função, com a linha de idiomas no fim.
 6. **Trajetória**: linha do tempo que se preenche com a rolagem; a posição atual começa aberta.
 7. **Contato**: chamada grande, e-mail com botão de copiar e os outros canais.
@@ -125,6 +126,26 @@ blocos, `trail.ts` das caudas e `particles.ts` das faíscas e dos clarões.
 - `prefers-reduced-motion`: a cena desenha um quadro parado, a inclinação dos cartões desliga e as
   animações de CSS ficam instantâneas.
 
+## Vídeos dos projetos
+
+coda, imp-daw, aquarismo, kindred, veiculos, imoveis e karaoke têm um comercial de 10 a 15 segundos
+na capa (pedido do dono em 2026-12-30). Os outros cartões seguem com o logo.
+
+- **Um por vez.** No PC toca o cartão em que o mouse (ou o foco do teclado) parou, e ele continua
+  depois que o mouse sai; no celular, o que está mais perto do meio da tela durante a rolagem. Capa
+  fora da tela perde a vez. A regra vive em [useVideoDaVez.ts](src/lib/useVideoDaVez.ts).
+- **Começa no app.** O primeiro quadro já é uma tela real, e é ele a imagem parada dos cartões que
+  esperam a vez. A marca só aparece no cartão final, que se dissolve no primeiro quadro e fecha o loop.
+- **Legenda é texto da página**, nos três idiomas (`captions` no dicionário), trocada nos tempos de
+  `Project.video.cues`. Ao reeditar um vídeo, atualizar `cues` e `end`.
+- **Só o vídeo da vez é baixado.** AV1 em WebM primeiro, H.264 em MP4 para quem não toca AV1. Sem
+  som, 1280×640 (a proporção da capa), 30 qps.
+- **Movimento é opcional.** Com `prefers-reduced-motion` ou economia de dados nada toca sozinho, e o
+  botão na capa toca e pausa.
+- **Nada de dado pessoal na tela.** coda, kindred e imoveis foram gravados em cópias locais com
+  pessoas, notas e imóveis fictícios (fotos do Unsplash); o karaoke, com um catálogo de músicas em
+  domínio público; veiculos, aquarismo e imp-daw, no site público.
+
 ## Favicon
 
 "j com ponto" ([favicon.svg](public/favicon.svg)): a inicial do "jpvale._" com o pingo do j
@@ -153,7 +174,7 @@ interessa com `evento()` (`src/lib/pulso.ts`). Eventos:
 | `secao` | `secao` | a seção entra nos dois terços de cima da tela, uma vez por visita |
 | `cta` | `alvo`: `contato`, `cv`, `projetos` | botões da hero |
 | `menu` | `secao` | link do menu |
-| `projeto` | `projeto` (id), `alvo`: `card`, `site`, `codigo`, `detalhes`, `biblioteca` | card e links de cada produto; `biblioteca` é o link para os jogos (`projeto`: `jogos`) |
+| `projeto` | `projeto` (id), `alvo`: `card`, `site`, `codigo`, `detalhes`, `video`, `biblioteca` | card e links de cada produto; `video` é o botão de tocar da capa; `biblioteca` é o link para os jogos (`projeto`: `jogos`) |
 | `filtro` | `filtro` | filtro da grade de projetos |
 | `cargo` | `cargo` (id) | abrir um cargo na trajetória |
 | `contato` | `canal`: `email`, `copiar-email`, `whatsapp`, `linkedin`, `github`, `cv` | canais de contato |

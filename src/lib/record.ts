@@ -192,6 +192,16 @@ export type ProjectId =
 
 export type ProjectCategory = "product" | "game";
 
+/** Short silent loop of the real app, shown on the card's cover. See DESIGN.md, "Vídeos". */
+export interface ProjectVideo {
+  /** Path without extension: `.webm` (AV1), `.mp4` (H.264) and `.webp` (first frame). */
+  src: string;
+  /** Second at which each scene starts; the captions follow the same order. */
+  cues: number[];
+  /** Second at which the closing brand card takes over, with no caption. */
+  end: number;
+}
+
 export interface Project {
   id: ProjectId;
   /** Drives the filter on the projects section. */
@@ -206,6 +216,8 @@ export interface Project {
   repo: string | null;
   /** Live production URL. Null until a real one is confirmed — never invent one. */
   url: string | null;
+  /** Cards without one keep the logo on the cover. */
+  video?: ProjectVideo;
   /** In production but for the owner alone, so there is no link: the cover says "private". */
   private?: boolean;
 }
@@ -223,6 +235,9 @@ export interface Project {
  * On 2026-12-29 the owner added everything else in production: the open products close
  * the products block, the new games follow assassino, and the private ones (financas
  * included) moved to the end of the list, where their copy says they are private.
+ * On 2026-12-30 the owner chose seven products to get a video and asked for more
+ * visibility for aquarismo: they lead the list in the order they were named. ai-report
+ * then moved ahead of guia-imovel, which keeps the two yellow covers from touching.
  */
 export const PROJECTS: Project[] = [
   {
@@ -234,6 +249,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "NestJS", "Next.js", "Worker", "Docker", "Grafana Alloy", "MusicBrainz"],
     repo: null,
     url: "https://coda.imp-software.cloud",
+    video: { src: "/videos/coda", cues: [0, 2.66, 7.07], end: 9.23 },
   },
   {
     // A desktop DAW, so it is the one product that does not run on the VPS: the link
@@ -241,8 +257,8 @@ export const PROJECTS: Project[] = [
     // as releases on the repository.
     id: "impDaw",
     category: "product",
-    // The app's theme has two accents, orange and blue. Orange would put three warm
-    // covers in a row on the first page, between coda's and veiculos's.
+    // The app's theme has two accents, orange and blue. Orange would sit beside
+    // coda's and aquarismo's on the first page.
     color: "#4FC3F7",
     name: "imp-daw",
     // The app icon (resources/icon.png, drawn by resources/make_icon.py) redrawn as SVG
@@ -251,26 +267,18 @@ export const PROJECTS: Project[] = [
     stack: ["C++20", "JUCE", "Tracktion Engine", "CMake", "TypeScript", "Vite", "Web Audio", "GitHub Actions"],
     repo: "https://github.com/jpmvale/imp-daw",
     url: "https://jpmvale.github.io/imp-daw/",
+    video: { src: "/videos/imp-daw", cues: [0, 3.16, 5.73], end: 8.19 },
   },
   {
-    id: "veiculos",
+    id: "aquarismo",
     category: "product",
-    color: "#C2410C",
-    name: "veiculos",
-    logo: "/logos/veiculos.svg",
-    stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "Redis", "PostgreSQL", "Drizzle"],
+    color: "#FF8A4C",
+    name: "aquarismo",
+    logo: "/logos/aquarismo.svg",
+    stack: ["JavaScript", "Three.js", "Vite", "Vitest"],
     repo: null,
-    url: "https://veiculos.imp-software.cloud",
-  },
-  {
-    id: "imoveis",
-    category: "product",
-    color: "#059669",
-    name: "imoveis",
-    logo: "/logos/imoveis.svg",
-    stack: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Drizzle", "Tailwind"],
-    repo: null,
-    url: "https://imoveis.imp-software.cloud",
+    url: "https://aquarismo.imp-software.cloud",
+    video: { src: "/videos/aquarismo", cues: [0, 2.86, 5.77, 9.03], end: 12.69 },
   },
   {
     id: "kindred",
@@ -281,6 +289,40 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "NestJS", "Prisma", "PostgreSQL", "React", "Vite"],
     repo: "https://github.com/jpmvale/kindred",
     url: "https://kindred.imp-software.cloud",
+    video: { src: "/videos/kindred", cues: [0, 4.36, 6.82], end: 9.08 },
+  },
+  {
+    id: "veiculos",
+    category: "product",
+    color: "#C2410C",
+    name: "veiculos",
+    logo: "/logos/veiculos.svg",
+    stack: ["TypeScript", "NestJS", "Next.js", "BullMQ", "Redis", "PostgreSQL", "Drizzle"],
+    repo: null,
+    url: "https://veiculos.imp-software.cloud",
+    video: { src: "/videos/veiculos", cues: [0, 2.86, 6.12], end: 9.08 },
+  },
+  {
+    id: "imoveis",
+    category: "product",
+    color: "#059669",
+    name: "imoveis",
+    logo: "/logos/imoveis.svg",
+    stack: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Drizzle", "Tailwind"],
+    repo: null,
+    url: "https://imoveis.imp-software.cloud",
+    video: { src: "/videos/imoveis", cues: [0, 2.66, 5.92], end: 8.68 },
+  },
+  {
+    id: "karaoke",
+    category: "product",
+    color: "#FF3D7F",
+    name: "karaoke",
+    logo: "/logos/karaoke.svg",
+    stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "Python", "RoFormer", "Demucs"],
+    repo: "https://github.com/jpmvale/karaoke",
+    url: "https://karaoke.imp-software.cloud",
+    video: { src: "/videos/karaoke", cues: [0, 3.16, 6.02], end: 8.48 },
   },
   {
     id: "steamMetrics",
@@ -293,14 +335,14 @@ export const PROJECTS: Project[] = [
     url: "https://steam-metrics.imp-software.cloud",
   },
   {
-    id: "karaoke",
+    id: "aiReport",
     category: "product",
-    color: "#FF3D7F",
-    name: "karaoke",
-    logo: "/logos/karaoke.svg",
-    stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "Python", "RoFormer", "Demucs"],
-    repo: "https://github.com/jpmvale/karaoke",
-    url: "https://karaoke.imp-software.cloud",
+    color: "#3F9BD8",
+    name: "ai-report",
+    logo: "/logos/ai-report.svg",
+    stack: ["Go", "SQLite", "htmx", "ECharts", "Docker"],
+    repo: null,
+    url: "https://ai-report.imp-software.cloud",
   },
   {
     id: "guiaImovel",
@@ -313,16 +355,6 @@ export const PROJECTS: Project[] = [
     url: "https://guia-imovel.imp-software.cloud",
   },
   {
-    id: "aquarismo",
-    category: "product",
-    color: "#FF8A4C",
-    name: "aquarismo",
-    logo: "/logos/aquarismo.svg",
-    stack: ["JavaScript", "Three.js", "Vite", "Vitest"],
-    repo: null,
-    url: "https://aquarismo.imp-software.cloud",
-  },
-  {
     id: "impCifras",
     category: "product",
     color: "#F2C14E",
@@ -331,16 +363,6 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "Web Audio", "alphaTab"],
     repo: null,
     url: "https://imp-cifras.imp-software.cloud",
-  },
-  {
-    id: "aiReport",
-    category: "product",
-    color: "#3F9BD8",
-    name: "ai-report",
-    logo: "/logos/ai-report.svg",
-    stack: ["Go", "SQLite", "htmx", "ECharts", "Docker"],
-    repo: null,
-    url: "https://ai-report.imp-software.cloud",
   },
   {
     id: "tiro",

@@ -54,7 +54,14 @@ const nextConfig: NextConfig = {
   // endpoint /_next/image deixa de existir, e com ele a classe de falhas que já deu RCE.
   images: { unoptimized: true },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Sem isto, cada volta do mouse a um card revalidaria o vídeo no servidor.
+      {
+        source: "/videos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
   },
   // Um endereço só: o www servia o mesmo site com 200, o que divide a reputação nos buscadores
   // e as contas nas métricas. 308 permanente, mantendo caminho e query. Na Vercel isto vira
