@@ -182,7 +182,6 @@ export type ProjectId =
   | "aiReport"
   | "aquarismo"
   | "impCifras"
-  | "bongViewer"
   | "guiaImovel"
   | "sucata"
   | "tabuleiroDoCaos"
@@ -332,16 +331,6 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Hono", "React", "Vite", "SQLite", "Web Audio", "alphaTab"],
     repo: null,
     url: "https://imp-cifras.imp-software.cloud",
-  },
-  {
-    id: "bongViewer",
-    category: "product",
-    color: "#7FE3FF",
-    name: "bong-viewer",
-    logo: "/logos/bong-viewer.svg",
-    stack: ["JavaScript", "Three.js", "Vite"],
-    repo: "https://github.com/jpmvale/bong-viewer",
-    url: "https://bong-viewer.imp-software.cloud",
   },
   {
     id: "aiReport",
