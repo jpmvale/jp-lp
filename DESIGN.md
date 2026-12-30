@@ -150,7 +150,8 @@ sete produtos, depois os outros 21). Projeto novo entra com o logo e ganha víde
   - Jogos, em partidas contra bots.
   - Privados (financas, tokens, fitness, mangas), sempre com dado inventado: lançamentos e saldos
     gerados, a semente sintética do tokens, os dados de exemplo do fitness e quadrinhos desenhados só
-    para o vídeo. Nunca gravar a versão real de nenhum deles.
+    para o vídeo. Nunca gravar a versão real de nenhum deles. As legendas do
+    financas dizem "dados de exemplo", para ninguém ler o saldo como real (pedido do dono).
 
 ## Favicon
 

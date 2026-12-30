@@ -226,9 +226,9 @@ const pt: Dict = {
           "Painel de finanças pessoais que junta num lugar só o patrimônio e o fluxo de caixa de Itaú, Nubank e Bradesco: saldos, extratos, faturas de cartão e investimentos, consolidados em reais. É privado, de uso pessoal: os bancos chegam pelo Open Finance e o painel fica atrás de login.",
         note: "Os bancos entram pelo Open Finance, via Pluggy, só para leitura: nenhum adaptador move dinheiro. Extratos OFX e CSV cobrem o histórico antigo e os dias em que a conexão falha. O núcleo guarda dinheiro em inteiros na menor unidade da moeda, reconhece a mesma transação vinda de fontes diferentes e concilia as transferências entre contas; um worker em BullMQ sincroniza, busca a PTAX e fotografa os saldos todo dia.",
         captions: [
-          "Todas as contas num número só",
-          "Para onde o dinheiro foi no mês",
-          "E quanto rende o que ficou",
+          "Tudo num saldo só (dados de exemplo)",
+          "O mês, gasto a gasto (dados de exemplo)",
+          "E quanto rende o resto (dados de exemplo)",
         ],
       },
       veiculos: {
@@ -669,9 +669,9 @@ const en: Dict = {
           "A personal finance dashboard that brings together the net worth and cash flow spread across Itaú, Nubank and Bradesco: balances, statements, card bills and investments, consolidated in reais. It is private, for personal use: the banks come in through Open Finance and the dashboard sits behind a login.",
         note: "The banks come in through Open Finance, via Pluggy, read-only: no adapter ever moves money. OFX and CSV statements cover the older history and the days a connection fails. The core stores money as integers in the currency's smallest unit, recognises the same transaction arriving from different sources and reconciles transfers between accounts; a BullMQ worker syncs, fetches the PTAX rate and snapshots the balances every day.",
         captions: [
-          "Every account in a single number",
-          "Where the money went this month",
-          "And what the rest is earning",
+          "All in one balance (sample data)",
+          "The month, by expense (sample data)",
+          "And what the rest earns (sample data)",
         ],
       },
       veiculos: {
@@ -1112,9 +1112,9 @@ const es: Dict = {
           "Panel de finanzas personales que reúne en un solo lugar el patrimonio y el flujo de caja de Itaú, Nubank y Bradesco: saldos, extractos, facturas de tarjeta e inversiones, consolidados en reales. Es privado, de uso personal: los bancos llegan por Open Finance y el panel está detrás de un login.",
         note: "Los bancos entran por Open Finance, vía Pluggy, solo lectura: ningún adaptador mueve dinero. Los extractos OFX y CSV cubren el historial antiguo y los días en que la conexión falla. El núcleo guarda el dinero en enteros en la unidad mínima de la moneda, reconoce la misma transacción llegada de fuentes distintas y concilia las transferencias entre cuentas; un worker en BullMQ sincroniza, busca la cotización PTAX y fotografía los saldos cada día.",
         captions: [
-          "Todas las cuentas en un solo número",
-          "A dónde se fue el dinero del mes",
-          "Y cuánto rinde lo que quedó",
+          "Todo en un solo saldo (datos de ejemplo)",
+          "El mes, gasto a gasto (datos de ejemplo)",
+          "Y cuánto rinde el resto (datos de ejemplo)",
         ],
       },
       veiculos: {
